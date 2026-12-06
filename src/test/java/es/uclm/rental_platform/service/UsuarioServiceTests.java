@@ -41,16 +41,23 @@ class UsuarioServiceTests {
     @Test
     void rechazarCadaCampoObligatorioVacio() {
         String[] valoresVacios = {null, "", "   "};
+        //De la S6
+        String mensaje = "Todos los campos son obligatorios.";
 
         for (String valorVacio : valoresVacios) {
-            assertThrows(IllegalArgumentException.class, () ->
+            //De la S6
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarUsuario(valorVacio, "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarUsuario("ana@example.com", valorVacio, "García", "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarUsuario("ana@example.com", "Ana", valorVacio, "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarUsuario("ana@example.com", "Ana", "García", "DNI", "ES", valorVacio, CONTRASENA));
+            assertEquals(mensaje, error.getMessage());
         }
 
         assertEquals(0, usuarioRepository.count());
