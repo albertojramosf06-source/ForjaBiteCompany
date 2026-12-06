@@ -13,10 +13,10 @@
 
 - **Equipo / empresa:** ForjaBiteCompany  
 - **Repositorio:** [albertojramosf06-source/ForjaBiteCompany](https://github.com/albertojramosf06-source/ForjaBiteCompany)  
-- **Versión del documento:** 0.1  
+- **Versión del documento:** 0.2  
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas  
 - **Sprint / iteración actual:** Iteración 4 (propuesta en #34, pendiente de acuerdo del equipo)  
-- **Última actualización:** 08/11/2026  
+- **Última actualización:** 06/12/2026  
 
 ---
 
@@ -26,7 +26,7 @@
 
 > Indicar brevemente qué pretende conseguir el equipo con las pruebas automatizadas y qué comportamientos considera prioritario proteger.
 
-Proteger el registro de usuarios (#10), único flujo funcional integrado en `main`: que un alta correcta se guarda y se recupera, y que los datos vacíos, duplicados o incorrectos se rechazan con un error controlado y sin guardar nada.
+Proteger los flujos integrados en `main`: registro de usuarios (#10), registro de propietarios (#11) e inicio de sesión (#12). Que un alta correcta se guarda con su rol y se recupera; que los datos vacíos, duplicados o incorrectos se rechazan con un error controlado y sin guardar nada; y que solo se accede con credenciales correctas, con la contraseña guardada cifrada.
 
 ### Prioridades actuales
 
@@ -43,7 +43,7 @@ Proteger el registro de usuarios (#10), único flujo funcional integrado en `mai
 |---|---|---|
 | Unitaria | Para comprobar una clase, método o regla de negocio de forma aislada | `UsuarioControllerErrorTests` (controlador con el servicio simulado con Mockito, sin Spring) |
 | Integración | Para comprobar la colaboración entre varios componentes o con persistencia | `UsuarioServiceTests` y `UsuarioRepositoryTests` (Spring + base H2 de prueba) |
-| Web / controlador | Para comprobar rutas, formularios o respuestas cuando aporte valor | `UsuarioControllerTests` (formulario `/usuarios/registro` con MockMvc) |
+| Web / controlador | Para comprobar rutas, formularios o respuestas cuando aporte valor | `UsuarioControllerTests` (formularios `/usuarios/registro` y `/propietarios/registro` con MockMvc) y `SesionControllerTests` (`/iniciar-sesion`) |
 
 > El equipo no tiene que utilizar todos los tipos de prueba en todas las funcionalidades. Debe seleccionar el nivel de prueba adecuado al comportamiento que quiere proteger.
 
@@ -55,9 +55,9 @@ Proteger el registro de usuarios (#10), único flujo funcional integrado en `mai
 
 | ID | Funcionalidad / comportamiento | Issue o requisito relacionado | Motivo de prioridad | Estado de pruebas |
 |---|---|---|---|---|
-| FP-01 | Registro de usuarios | #10 y ampliación de validaciones #36 | Único flujo integrado en `main`; reglas de negocio, datos propensos a fallo (vacíos, duplicados, límites) y persistencia | Cubierto |
-| FP-02 | Registro de propietarios | #11 (pruebas en la PR #39, sin integrar) | Reutiliza el registro y añade el rol | Pendiente |
-| FP-03 | Inicio de sesión | #12 (pruebas en la PR #40, sin integrar) | Credenciales y contraseña cifrada | Pendiente |
+| FP-01 | Registro de usuarios | #10 y ampliación de validaciones #36 | Primer flujo integrado en `main`; reglas de negocio, datos propensos a fallo (vacíos, duplicados, límites) y persistencia | Cubierto |
+| FP-02 | Registro de propietarios | #11 (PR #39, integrada en `main`) | Reutiliza el registro y añade el rol; no debe cambiar el registro de usuarios | Cubierto |
+| FP-03 | Inicio de sesión | #12 (PR #40, integrada en `main`) | Credenciales, mensaje de error claro y contraseña cifrada | Cubierto |
 
 ---
 
@@ -85,6 +85,20 @@ Proteger el registro de usuarios (#10), único flujo funcional integrado en `mai
 | CP-16 | Registro de usuarios | #36: email hasta 255 caracteres | Límite | Email de 255 y de 256 caracteres | 255 se acepta; 256 se rechaza | Media |
 | CP-17 | Registro de usuarios | #36: parte local del email hasta 64 caracteres | Límite | Parte local de 64 y de 65 caracteres | 64 se acepta; 65 se rechaza | Media |
 | CP-18 | Registro de usuarios | #36: pasaporte de 1 a 32 caracteres | Límite | Pasaporte de 1, 32 y 33 caracteres | 1 y 32 se aceptan; 33 se rechaza | Media |
+| CP-19 | Registro de propietarios | #11: el propietario queda guardado y se puede recuperar | Válido | BD vacía; datos válidos de propietario (`pedro@example.com`, `12345678Z`) | Se guarda con id y rol `PROPIETARIO` y se recupera con los mismos datos | Alta |
+| CP-20 | Registro de propietarios | #11: el propietario introduce sus datos de registro | Válido | BD vacía; mismos datos enviados desde el formulario `/propietarios/registro` | Redirige, muestra "Te has registrado como propietario correctamente." y hay 1 usuario con rol `PROPIETARIO` | Alta |
+| CP-21 | Registro de usuarios | #11 no cambia el registro de usuarios | Regresión | BD vacía; alta desde `registrarUsuario` y formulario `/usuarios/registro` | Se guarda con rol `INQUILINO` y el formulario de usuarios sigue igual | Media |
+| CP-22 | Registro de propietarios | #11: no se permiten datos obligatorios vacíos | Inválido | BD vacía; cada obligatorio `null`, vacío o solo espacios | Error "Todos los campos son obligatorios.", conserva los datos en el formulario y no se guarda nada | Alta |
+| CP-23 | Registro de propietarios | #11: no se permiten dos propietarios con el mismo email | Inválido | Ya existe el propietario `pedro@example.com`; otro propietario con ese email | Error "Ya existe un usuario con ese email." y sigue habiendo 1 usuario | Alta |
+| CP-24 | Registro de propietarios | #11 (riesgo): sin doble rol hasta que responda el cliente (#15) | Inválido | Ya existe el inquilino `ana@example.com`; propietario con ese email | Error y sigue habiendo 1 usuario | Media |
+| CP-25 | Inicio de sesión | #12: con credenciales correctas se permite el acceso | Válido | Usuario registrado; email en mayúsculas o con espacios y contraseña correcta | Devuelve el usuario con su rol (`INQUILINO` o `PROPIETARIO`) | Alta |
+| CP-26 | Inicio de sesión | #12: el usuario introduce sus credenciales | Válido | Propietario registrado; credenciales correctas desde el formulario `/iniciar-sesion` | Redirige a `/`, muestra "Has iniciado sesión como Pedro." y guarda el rol en la sesión | Alta |
+| CP-27 | Inicio de sesión | #12: credenciales incorrectas rechazadas con un mensaje claro | Inválido | Usuario registrado; contraseña incorrecta | Error "El email o la contraseña no son correctos.", sin sesión y conservando el email | Alta |
+| CP-28 | Inicio de sesión | #12: no se permite el acceso a un usuario no registrado | Inválido | BD vacía; email no registrado | Error "El email o la contraseña no son correctos." y sin sesión | Alta |
+| CP-29 | Inicio de sesión | #12: el usuario introduce sus credenciales | Inválido | Email o contraseña `null`, vacíos o solo espacios | Error y no se inicia sesión | Media |
+| CP-30 | Registro de usuarios | #12 (riesgo): "almacenamiento inseguro de contraseñas" | Válido | BD vacía; alta con contraseña `secreta123` | Se guarda el hash de BCrypt, nunca la contraseña, y no se devuelve en el formulario tras un error | Alta |
+| CP-31 | Registro de usuarios | #12: contraseña de 8 a 72 caracteres | Inválido | BD vacía; contraseña vacía, corta (`corta`) o demasiado larga | Error y no se guarda nada | Media |
+| CP-32 | Registro de usuarios | #12: contraseña de 8 a 72 caracteres | Límite | Contraseña de 8 y 72 caracteres; de 73 caracteres; 37 "ñ" (74 bytes) | 8 y 72 se aceptan; 73 caracteres y 74 bytes se rechazan | Media |
 
 ### Convención
 
@@ -108,6 +122,9 @@ Proteger el registro de usuarios (#10), único flujo funcional integrado en `mai
 | DNI | Ocho cifras y letra correcta, no registrado | Letra incorrecta o longitud mala; ya registrado | CP-01, CP-10, CP-11 |
 | Pasaporte | País válido y de 1 a 32 letras o cifras | Sin país; país inexistente; espacios o signos; repetido en el mismo país | CP-03, CP-12, CP-13 |
 | Tipo de documento | `DNI` o `PASAPORTE` | Vacío u otro tipo (`NIE`) | CP-01, CP-14 |
+| Rol | `registrarUsuario` guarda `INQUILINO`; `registrarPropietario` guarda `PROPIETARIO` | Email ya registrado con el otro rol | CP-19, CP-21, CP-24 |
+| Contraseña al registrar | De 8 a 72 caracteres, hasta 72 bytes (límite de BCrypt) | Vacía; menos de 8 caracteres; más de 72 bytes | CP-30, CP-31, CP-32 |
+| Credenciales al iniciar sesión | Email registrado y contraseña correcta | Contraseña incorrecta; email no registrado; vacíos | CP-25, CP-27, CP-28, CP-29 |
 
 ### Valores límite
 
@@ -117,6 +134,7 @@ Proteger el registro de usuarios (#10), único flujo funcional integrado en `mai
 | Email completo | 255 / 256 caracteres | 255 se acepta; 256 se rechaza | CP-16 |
 | Parte local del email | 64 / 65 caracteres | 64 se acepta; 65 se rechaza | CP-17 |
 | Número de pasaporte | 1 y 32 / 33 caracteres | 1 y 32 se aceptan; 33 se rechaza | CP-18 |
+| Contraseña | 8 y 72 caracteres / 73 caracteres y 74 bytes | 8 y 72 se aceptan; 73 caracteres y 74 bytes se rechazan | CP-32 |
 
 ---
 
@@ -144,6 +162,20 @@ Proteger el registro de usuarios (#10), único flujo funcional integrado en `mai
 | CP-16 | `UsuarioServiceTests.aceptarEmailEnLimiteYRechazarElSiguienteCaracter` | Integración | Límite del email | Implementada |
 | CP-17 | `UsuarioServiceTests.aceptarEmailEnLimiteYRechazarElSiguienteCaracter`, `UsuarioServiceTests.rechazarEmailDemasiadoLargo` | Integración | Límite de la parte local del email | Implementada |
 | CP-18 | `UsuarioServiceTests.aceptarLimitesDePasaporteYRechazarTipoDesconocido`, `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Integración | Límite del pasaporte | Implementada |
+| CP-19 | `UsuarioServiceTests.registrarPropietarioConDatosCorrectos`, `UsuarioRepositoryTests.guardarYRecuperarPropietarioConSuRol` | Integración | Alta de propietario guardada con su rol y recuperada | Implementada |
+| CP-20 | `UsuarioControllerTests.registrarPropietarioDesdeFormularioYMostrarConfirmacion`, `UsuarioControllerTests.mostrarFormularioDePropietario` | Web | Alta de propietario desde el formulario con confirmación | Implementada |
+| CP-21 | `UsuarioServiceTests.registrarUsuarioGuardaRolInquilino`, `UsuarioControllerTests.formularioDeUsuariosNoCambia` | Integración y Web | El registro de usuarios sigue guardando `INQUILINO` | Implementada |
+| CP-22 | `UsuarioServiceTests.rechazarPropietarioConCampoObligatorioVacio`, `UsuarioControllerTests.rechazarCamposVaciosDePropietarioYConservarDatos` | Integración y Web | Obligatorios vacíos de propietario rechazados sin guardar | Implementada |
+| CP-23 | `UsuarioServiceTests.rechazarPropietarioConEmailRepetido` | Integración | Email de propietario repetido rechazado | Implementada |
+| CP-24 | `UsuarioServiceTests.rechazarPropietarioConEmailDeInquilino` | Integración | Sin doble rol con el mismo email | Implementada |
+| CP-25 | `UsuarioServiceTests.iniciarSesionConCredencialesCorrectas`, `UsuarioServiceTests.propietarioIniciaSesionConSuRol`, `UsuarioRepositoryTests.buscarUsuarioPorEmailSinDistinguirMayusculas` | Integración | Acceso con credenciales correctas y rol del usuario | Implementada |
+| CP-26 | `SesionControllerTests.iniciarSesionCorrectaGuardaUsuarioYRolEnLaSesion`, `SesionControllerTests.mostrarFormularioDeInicioSesion`, `SesionControllerTests.inicioEnlazaAlInicioDeSesion` | Web | Inicio de sesión desde el formulario con el rol en la sesión | Implementada |
+| CP-27 | `UsuarioServiceTests.rechazarContrasenaIncorrecta`, `SesionControllerTests.rechazarContrasenaIncorrectaYConservarEmail` | Integración y Web | Contraseña incorrecta rechazada con mensaje genérico | Implementada |
+| CP-28 | `UsuarioServiceTests.rechazarUsuarioNoRegistrado`, `SesionControllerTests.rechazarUsuarioNoRegistrado` | Integración y Web | Usuario no registrado rechazado | Implementada |
+| CP-29 | `UsuarioServiceTests.rechazarCredencialesVacias` | Integración | Credenciales vacías rechazadas | Implementada |
+| CP-30 | `UsuarioServiceTests.guardarContrasenaCifrada`, `UsuarioControllerTests.noDevolverLaContrasenaTrasUnError`, `UsuarioControllerTests.formularioDeRegistroPideContrasena` | Integración y Web | Contraseña guardada cifrada y no devuelta en el formulario | Implementada |
+| CP-31 | `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Integración | Contraseña no válida rechazada sin guardar | Implementada |
+| CP-32 | `UsuarioServiceTests.aceptarContrasenaEnLosLimites`, `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Integración | Límites de la contraseña | Implementada |
 
 ### Criterios de diseño
 
@@ -180,7 +212,10 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 | Prueba | Problema detectado | Decisión | Estado |
 |---|---|---|---|
-| `UsuarioServiceTests.rechazarCadaCampoObligatorioVacio` | Solo comprueba el tipo de excepción. Con email o documento vacíos, el error puede venir de la validación de formato y no de la de obligatorios, y la prueba no lo distingue | Modificar | Pendiente |
+| `UsuarioServiceTests.rechazarCadaCampoObligatorioVacio` | Solo comprueba el tipo de excepción. Con email o documento vacíos, el error puede venir de la validación de formato y no de la de obligatorios, y la prueba no lo distingue | Modificar: ahora comprueba también el mensaje "Todos los campos son obligatorios." | Corregida (06/12/2026) y comprobada con el defecto deliberado (§8) |
+| `UsuarioServiceTests.rechazarPropietarioConCampoObligatorioVacio` | Mismo problema que la anterior: solo comprueba el tipo de excepción | Modificar | Pendiente |
+| `UsuarioServiceTests.rechazarCredencialesVacias` | Solo comprueba el tipo de excepción: no distingue el error de credenciales vacías ("Introduce tu email y tu contraseña.") del de credenciales incorrectas | Modificar | Pendiente |
+| `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Solo comprueba el tipo de excepción y mezcla dos errores: obligatorios (contraseña vacía) y longitud de la contraseña | Modificar | Pendiente |
 | `UsuarioServiceTests.rechazarDniIncorrectoYDuplicado` | Mezcla dos objetivos: DNI incorrecto y DNI duplicado | Dividir | Pendiente |
 | `UsuarioServiceTests.aceptarLimitesDePasaporteYRechazarTipoDesconocido` | Mezcla dos objetivos: límites del pasaporte y tipo de documento desconocido | Dividir | Pendiente |
 | `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` | No comprueba que no se guarde nada después de los rechazos | Modificar | Pendiente |
@@ -192,13 +227,15 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 > Durante S6 el equipo debe introducir de forma controlada al menos un defecto para comprobar si una prueba es capaz de detectarlo.
 
-- **Prueba seleccionada:**  
-- **Comportamiento protegido:**  
-- **Defecto introducido:**  
-- **Resultado esperado:**  
-- **¿La prueba falló?:** Sí / No  
-- **Corrección realizada:**  
-- **Resultado después de corregir:**  
+- **Prueba seleccionada:** `UsuarioServiceTests.rechazarCadaCampoObligatorioVacio` (CP-06)  
+- **Comportamiento protegido:** #10, no se permiten datos obligatorios vacíos. Un email, nombre, apellidos o documento `null`, vacío o con solo espacios se rechaza con "Todos los campos son obligatorios." y no se guarda nada.  
+- **Defecto introducido:** en `UsuarioService.estaVacio` se cambia `valor.isBlank()` por `valor.isEmpty()`: un valor con solo espacios ya no cuenta como vacío. La prueba no se toca.  
+- **Resultado esperado:** la prueba falla con el email `"   "`, porque llega el error de formato del email y no el de obligatorios.  
+- **¿La prueba falló?:** Sí. `rechazarCadaCampoObligatorioVacio:51 expected: <Todos los campos son obligatorios.> but was: <Introduce un email válido, por ejemplo nombre@dominio.com.>`  
+- **Corrección realizada:** se vuelve a poner `valor.isBlank()`; `git status` sin cambios en el código de producción.  
+- **Resultado después de corregir:** la prueba vuelve a pasar y `clean verify` termina en BUILD SUCCESS.  
+
+Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con este defecto también habría fallado, pero más tarde (con el nombre `"   "` se guarda el usuario y no salta ninguna excepción) y sin decir por qué. Comprobando el mensaje, falla en el primer dato afectado y el error dice el motivo.
 
 ### Evidencia de ejecución
 
@@ -207,9 +244,10 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 .\mvnw.cmd verify
 ```
 
-- **Resultado antes del defecto:**  
-- **Resultado con el defecto:**  
-- **Resultado tras la corrección:**  
+- **Resultado antes del defecto:** `.\mvnw.cmd test "-Dtest=UsuarioServiceTests#rechazarCadaCampoObligatorioVacio"` → Tests run: 1, Failures: 0, Errors: 0 · BUILD SUCCESS (06/12/2026 12:24)  
+- **Resultado con el defecto:** mismo comando → Tests run: 1, Failures: 1, Errors: 0 · BUILD FAILURE (06/12/2026 12:26)  
+- **Resultado tras la corrección:** `.\mvnw.cmd clean verify` → Tests run: 55, Failures: 0, Errors: 0, Skipped: 0 · BUILD SUCCESS  
+- **Evidencia / enlace:** capturas de las tres ejecuciones en la PR #42  
 
 > La finalidad no es romper el proyecto sin motivo, sino demostrar que la prueba puede detectar el defecto que afirma proteger.
 
@@ -233,9 +271,9 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 ### Última ejecución
 
-- **Fecha:**  8/11/2026
-- **Resultado:** BUILD SUCCESS  Tests run: 29, Failures: 0, Errors: 0, Skipped: 0
-- **Incidencias:**  Ninguna
+- **Fecha:** 06/12/2026
+- **Resultado:** BUILD SUCCESS  Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
+- **Incidencias:** el primer `.\mvnw.cmd clean verify` en `main` dio 15 errores en `UsuarioControllerTests`: no se pudo cargar el contexto porque faltaba `UsuarioRepository.class` en `target/classes`. Al repetirlo sin tocar archivos pasó. Lo atribuimos a que VS Code compilaba a la vez en `target`; no es un fallo del código.
 
 ---
 
@@ -315,10 +353,11 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 | Pendiente / mejora | Motivo | Prioridad | Responsable | Estado |
 |---|---|---|---|---|
-| Defecto deliberado (§8) | Exigido en S6 para demostrar que una prueba detecta el defecto que protege | Alta | Carlos | Pendiente |
-| Corregir las pruebas débiles de §7 | Deben fallar por la razón correcta | Media | Carlos | Pendiente |
-| Añadir casos y pruebas del registro de propietarios (FP-02) | Sus pruebas están en la PR #39, sin integrar en `main` | Alta | Carlos | Pendiente |
-| Añadir casos y pruebas del inicio de sesión (FP-03) | Sus pruebas están en la PR #40, sin integrar en `main` | Alta | Carlos | Pendiente |
+| Defecto deliberado (§8) | Exigido en S6 para demostrar que una prueba detecta el defecto que protege | Alta | Carlos | Hecho (06/12/2026) |
+| Corregir las pruebas débiles de §7 | Deben fallar por la razón correcta | Media | Carlos | En progreso: 1 corregida, el resto pendiente |
+| Añadir casos y pruebas del registro de propietarios (FP-02) | #11 integrada en `main` | Alta | Carlos | Hecho: CP-19 a CP-24 |
+| Añadir casos y pruebas del inicio de sesión (FP-03) | #12 integrada en `main` | Alta | Carlos | Hecho: CP-25 a CP-32 |
+| Hito 2: prueba propuesta por la IA, revisada y mejorada por el equipo (`docs/ai/AI-02-hito-pruebas-verificacion.md`) | Exigido en S6 y S7 | Alta | Carlos | Pendiente (en otra issue) |
 | Selector de documento con JavaScript | Las pruebas web usan MockMvc, sin navegador | Baja | Equipo | Pendiente |
 | Revisar los casos si el cliente cambia los datos obligatorios o el documento | Modelo de usuario provisional, pendiente de #15 | Media | Equipo | Pendiente |
 
@@ -340,8 +379,8 @@ El plan debe actualizarse cuando:
 
 > Completar en 3–5 líneas y mantenerlo actualizado.
 
-- **Principales comportamientos protegidos:** registro de usuarios (#10 y #36): obligatorios, email y documento únicos, formato y límites de los datos, y persistencia.  
-- **Pruebas automatizadas relevantes:** 29 pruebas en `UsuarioServiceTests`, `UsuarioRepositoryTests`, `UsuarioControllerTests`, `UsuarioControllerErrorTests` y `RentalPlatformApplicationTests`.  
-- **Carencias actuales:** pruebas que mezclan objetivos o no comprueban el mensaje (§7); defecto deliberado sin hacer; registro de propietarios e inicio de sesión sin integrar.  
-- **Próxima prioridad de pruebas:** defecto deliberado (§8) y corrección de las pruebas débiles de §7.  
+- **Principales comportamientos protegidos:** registro de usuarios (#10 y #36), registro de propietarios (#11) e inicio de sesión (#12): obligatorios, email y documento únicos, formato y límites de los datos, rol, credenciales, contraseña cifrada y persistencia.  
+- **Pruebas automatizadas relevantes:** 55 pruebas en `UsuarioServiceTests`, `UsuarioRepositoryTests`, `UsuarioControllerTests`, `SesionControllerTests`, `UsuarioControllerErrorTests` y `RentalPlatformApplicationTests`.  
+- **Carencias actuales:** pruebas que mezclan objetivos o solo comprueban el tipo de excepción (§7); cobertura sin medir.  
+- **Próxima prioridad de pruebas:** Hito 2 (AI-02), corrección de las pruebas débiles de §7 y, en S7, Surefire y JaCoCo.  
 - **Estado general:** En progreso
