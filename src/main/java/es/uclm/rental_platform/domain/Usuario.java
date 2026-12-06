@@ -34,18 +34,28 @@ public class Usuario {
 
     @Column(name = "numero_documento", nullable = false, length = 32)
     private String numeroDocumento;
+    
+    //Linea añadida para #11
+    @Column(nullable = false, length = 20)
+    private String rol;
+
+    //Añadido nuevo para #12
+    @Column(nullable = false, length = 100)
+    private String contrasena;
 
     protected Usuario() {
         // JPA necesita un constructor sin argumentos para recuperar las entidades.
     }
 
-    public Usuario(String email, String nombre, String apellidos, String tipoDocumento, String paisEmisor, String numeroDocumento) {
+        public Usuario(String email, String nombre, String apellidos, String tipoDocumento, String paisEmisor, String numeroDocumento, String rol, String contrasena) { //Añadido nuevo para #12
         this.email = email;
+        this.rol = rol; //Linea añadida para #11
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.tipoDocumento = tipoDocumento;
         this.paisEmisor = paisEmisor;
         this.numeroDocumento = numeroDocumento;
+        this.contrasena = contrasena; //Añadido nuevo para #12
     }
 
     public Long getId() {
@@ -81,4 +91,8 @@ public class Usuario {
     public String getPaisEmisor() { return paisEmisor; }
 
     public String getNumeroDocumento() { return numeroDocumento; }
+
+    public String getRol() { return rol; } //Linea añadida para #11
+
+    public String getContrasena() { return contrasena; } //Añadido nuevo para #12
 }
