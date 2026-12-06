@@ -138,7 +138,7 @@ Ejecutar las pruebas y la verificación completa:
 .\mvnw.cmd verify
 ```
 
-Flujo probado: registro de usuarios (#10). Casos, pruebas implementadas y pendientes en el [Plan de Pruebas](docs/testing/TEST_PLAN.md).
+Flujos probados: registro de usuarios (#10), registro de propietarios (#11) e inicio de sesión (#12). Casos, pruebas implementadas, defecto deliberado y pendientes en el [Plan de Pruebas](docs/testing/TEST_PLAN.md).
 
 Limitación: las pruebas web usan MockMvc, sin navegador; el selector de documento con JavaScript no se prueba.
 
