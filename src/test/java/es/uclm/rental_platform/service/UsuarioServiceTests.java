@@ -283,6 +283,42 @@ class UsuarioServiceTests {
         assertEquals(2, usuarioRepository.count());
     }
 
+    @Test
+    void rechazarContrasenaDeSieteCaracteresSinGuardarUsuario() {
+        String contrasena = "abcdefg";
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
+                        "DNI", "ES", "12345678Z", contrasena));
+
+        assertEquals("La contraseña debe tener entre 8 y 72 caracteres.", error.getMessage());
+        assertEquals(0, usuarioRepository.count());
+    }
+
+    @Test
+    void aceptarContrasenaDeOchoCaracteresYRecuperarUsuario() {
+        Usuario usuario = usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
+                "DNI", "ES", "12345678Z", "abcdefgh");
+
+        assertNotNull(usuario.getId());
+        Usuario recuperado = usuarioRepository.findById(usuario.getId()).orElseThrow();
+        assertEquals("ana@example.com", recuperado.getEmail());
+        assertEquals("INQUILINO", recuperado.getRol());
+        assertEquals(1, usuarioRepository.count());
+    }
+
+    @Test
+    void aceptarContrasenaDeNueveCaracteresYRecuperarUsuario() {
+        Usuario usuario = usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
+                "DNI", "ES", "12345678Z", "abcdefghi");
+
+        assertNotNull(usuario.getId());
+        Usuario recuperado = usuarioRepository.findById(usuario.getId()).orElseThrow();
+        assertEquals("ana@example.com", recuperado.getEmail());
+        assertEquals("INQUILINO", recuperado.getRol());
+        assertEquals(1, usuarioRepository.count());
+    }
+
     //Añadido nuevo para #12
     @Test
     void iniciarSesionConCredencialesCorrectas() {

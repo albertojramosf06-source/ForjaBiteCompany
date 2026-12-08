@@ -16,7 +16,7 @@
 - **Versión del documento:** 0.2  
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas  
 - **Sprint / iteración actual:** Iteración 4 (propuesta en #34, pendiente de acuerdo del equipo)  
-- **Última actualización:** 06/12/2026  
+- **Última actualización:** 08/12/2026 (ampliación local #43, pendiente de revisión e integración)
 
 ---
 
@@ -98,7 +98,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-29 | Inicio de sesión | #12: el usuario introduce sus credenciales | Inválido | Email o contraseña `null`, vacíos o solo espacios | Error y no se inicia sesión | Media |
 | CP-30 | Registro de usuarios | #12 (riesgo): "almacenamiento inseguro de contraseñas" | Válido | BD vacía; alta con contraseña `secreta123` | Se guarda el hash de BCrypt, nunca la contraseña, y no se devuelve en el formulario tras un error | Alta |
 | CP-31 | Registro de usuarios | #12: contraseña de 8 a 72 caracteres | Inválido | BD vacía; contraseña vacía, corta (`corta`) o demasiado larga | Error y no se guarda nada | Media |
-| CP-32 | Registro de usuarios | #12: contraseña de 8 a 72 caracteres | Límite | Contraseña de 8 y 72 caracteres; de 73 caracteres; 37 "ñ" (74 bytes) | 8 y 72 se aceptan; 73 caracteres y 74 bytes se rechazan | Media |
+| CP-32 | Registro de usuarios | #12: mínimo 8 caracteres y máximo 72 bytes | Límite | Contraseñas ASCII de 7, 8, 9, 72 y 73 caracteres; 37 "ñ" (74 bytes) | 7 se rechaza con "La contraseña debe tener entre 8 y 72 caracteres." y sin guardar; 8, 9 y 72 se aceptan; 73 caracteres ASCII y 74 bytes se rechazan | Media |
 
 ### Convención
 
@@ -134,7 +134,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | Email completo | 255 / 256 caracteres | 255 se acepta; 256 se rechaza | CP-16 |
 | Parte local del email | 64 / 65 caracteres | 64 se acepta; 65 se rechaza | CP-17 |
 | Número de pasaporte | 1 y 32 / 33 caracteres | 1 y 32 se aceptan; 33 se rechaza | CP-18 |
-| Contraseña | 8 y 72 caracteres / 73 caracteres y 74 bytes | 8 y 72 se aceptan; 73 caracteres y 74 bytes se rechazan | CP-32 |
+| Contraseña | 7 / 8 / 9 caracteres ASCII en el mínimo; 72 / 73 caracteres ASCII y 74 bytes en el máximo | 7 se rechaza; 8, 9 y 72 se aceptan; 73 caracteres ASCII y 74 bytes se rechazan. El mínimo tiene ambos vecinos; no se declara completado el análisis pesado del máximo | CP-32 |
 
 ---
 
@@ -175,7 +175,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-29 | `UsuarioServiceTests.rechazarCredencialesVacias` | Integración | Credenciales vacías rechazadas | Implementada |
 | CP-30 | `UsuarioServiceTests.guardarContrasenaCifrada`, `UsuarioControllerTests.noDevolverLaContrasenaTrasUnError`, `UsuarioControllerTests.formularioDeRegistroPideContrasena` | Integración y Web | Contraseña guardada cifrada y no devuelta en el formulario | Implementada |
 | CP-31 | `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Integración | Contraseña no válida rechazada sin guardar | Implementada |
-| CP-32 | `UsuarioServiceTests.aceptarContrasenaEnLosLimites`, `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Integración | Límites de la contraseña | Implementada |
+| CP-32 | `UsuarioServiceTests.aceptarContrasenaEnLosLimites`, `rechazarContrasenaNoValidaAlRegistrar`, `rechazarContrasenaDeSieteCaracteresSinGuardarUsuario`, `aceptarContrasenaDeOchoCaracteresYRecuperarUsuario`, `aceptarContrasenaDeNueveCaracteresYRecuperarUsuario` | Integración | Límites de la contraseña; 7 con mensaje exacto y cero filas; 8 y 9 con recuperación y rol | Ampliación local #43, pendiente de revisión |
 
 ### Criterios de diseño
 
@@ -357,7 +357,7 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 | Corregir las pruebas débiles de §7 | Deben fallar por la razón correcta | Media | Carlos | En progreso: 1 corregida, el resto pendiente |
 | Añadir casos y pruebas del registro de propietarios (FP-02) | #11 integrada en `main` | Alta | Carlos | Hecho: CP-19 a CP-24 |
 | Añadir casos y pruebas del inicio de sesión (FP-03) | #12 integrada en `main` | Alta | Carlos | Hecho: CP-25 a CP-32 |
-| Hito 2: prueba propuesta por la IA, revisada y mejorada por el equipo (`docs/ai/AI-02-hito-pruebas-verificacion.md`) | Exigido en S6 y S7 | Alta | Carlos | Pendiente (en otra issue) |
+| Hito 2: prueba propuesta por la IA, revisada y mejorada por el equipo (`docs/ai/AI-02-hito-pruebas-verificacion.md`) | Exigido en S6 y S7 | Alta | Carlos | #43: parte S6 preparada localmente por Codex con decisiones de Jorge, pendiente de revisión; S7 pendiente |
 | Selector de documento con JavaScript | Las pruebas web usan MockMvc, sin navegador | Baja | Equipo | Pendiente |
 | Revisar los casos si el cliente cambia los datos obligatorios o el documento | Modelo de usuario provisional, pendiente de #15 | Media | Equipo | Pendiente |
 
@@ -380,7 +380,17 @@ El plan debe actualizarse cuando:
 > Completar en 3–5 líneas y mantenerlo actualizado.
 
 - **Principales comportamientos protegidos:** registro de usuarios (#10 y #36), registro de propietarios (#11) e inicio de sesión (#12): obligatorios, email y documento únicos, formato y límites de los datos, rol, credenciales, contraseña cifrada y persistencia.  
-- **Pruebas automatizadas relevantes:** 55 pruebas en `UsuarioServiceTests`, `UsuarioRepositoryTests`, `UsuarioControllerTests`, `SesionControllerTests`, `UsuarioControllerErrorTests` y `RentalPlatformApplicationTests`.  
+- **Pruebas automatizadas relevantes:** 58 en esta rama local tras #43 (55 en main); mismas seis clases, con tres pruebas adicionales del mínimo de contraseña.
 - **Carencias actuales:** pruebas que mezclan objetivos o solo comprueban el tipo de excepción (§7); cobertura sin medir.  
 - **Próxima prioridad de pruebas:** Hito 2 (AI-02), corrección de las pruebas débiles de §7 y, en S7, Surefire y JaCoCo.  
 - **Estado general:** En progreso
+
+### Ampliación local #43 del 08/12/2026
+
+La evidencia del 06/12 se conserva. Codex ejecutó tres pruebas de CP-32 en verde;
+introdujo temporalmente `< 7` en vez de `< 8` y la prueba de 7 falló porque no se
+lanzó IllegalArgumentException. Restauró producción byte a byte; `clean verify`
+volvió a verde: 58 pruebas, 0 fallos, errores u omitidas. No se eliminan tests.
+Diseño asistido, propuesta inicial, decisión de Jorge de ampliar con 8 y 9,
+comandos y limitaciones: [AI-02](../ai/AI-02-hito-pruebas-verificacion.md).
+S7 y la cobertura siguen pendientes; esta ampliación aún no está integrada.
