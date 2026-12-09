@@ -92,7 +92,12 @@ a Jorge. Podría pasar si se rechazaran indebidamente las contraseñas de 8 o 9.
 - Motivo: comprobar ambos lados inmediatos del mínimo con valores 7, 8 y 9,
   manteniendo cada escenario separado y las pruebas anteriores intactas.
 - Defectos protegidos: `< 7` admite 7 indebidamente; `<= 8` rechazaría 8.
-  Solo el primero se introduce deliberadamente en la comprobación registrada.
+  Codex comprobó el primero el 08/12; el segundo lo comprobó Alberto el 09/12 (§5).
+- Aportación humana (Alberto José Ramos Fernández, 09/12/2026, en la revisión de
+  la PR #44): la ficha afirmaba que las pruebas protegen también el defecto
+  `<= 8`, pero solo se había comprobado `< 7`. Se introdujo a mano `<= 8` en
+  `UsuarioService`, se confirmó que `aceptarContrasenaDeOchoCaracteresYRecuperarUsuario`
+  lo detecta y se restauró el código.
 - Riesgo: coste adicional pequeño de integración/BCrypt. No cambia producción,
   dependencias ni reglas de contraseña.
 
@@ -114,6 +119,9 @@ Resultados reales de Codex el 08/12/2026:
 | Verde inicial, tres pruebas | BUILD SUCCESS; 3 pruebas, 0 fallos, errores u omitidas |
 | Rojo, `< 8` cambiado temporalmente a `< 7` | BUILD FAILURE; 1 prueba, 1 fallo, 0 errores; se esperaba IllegalArgumentException y no se lanzó ninguna |
 | Verde final, servicio restaurado | clean verify: BUILD SUCCESS; 58 pruebas, 0 fallos, errores u omitidas (08/12/2026 09:52, Europe/Madrid) |
+| Verde humano inicial (09/12/2026 14:03) | `clean verify` en `test/43-hito2-pruebas-ia` (43b4405): BUILD SUCCESS; 58 pruebas, 0 fallos, errores u omitidas |
+| Rojo humano, `< 8` cambiado temporalmente a `<= 8` (09/12/2026 14:15) | `.\mvnw.cmd test "-Dtest=UsuarioServiceTests#aceptarContrasenaDeOchoCaracteresYRecuperarUsuario"`: BUILD FAILURE; 1 prueba, 0 fallos, 1 error: IllegalArgumentException "La contraseña debe tener entre 8 y 72 caracteres." en `UsuarioService.java:63`. Termina en error y no en fallo porque el test no espera excepción, pero detecta el defecto por la causa correcta |
+| Verde humano final (09/12/2026 14:17) | Código restaurado con `git restore` y `git status` limpio; `clean verify`: BUILD SUCCESS; 58 pruebas, 0 fallos, errores u omitidas |
 
 El fallo rojo demuestra que la prueba detecta la aceptación indebida de 7;
 no es un error de compilación o de infraestructura. Se restauró el archivo de
@@ -122,7 +130,8 @@ producción byte a byte y se comprobó `git diff --exit-code -- src/main`.
 Evidencia mínima: propuesta en §3; carencia y ampliación en §4; comandos y
 resultados en esta sección. Logs locales en `tmp/hito43-verde-inicial.log`,
 `tmp/hito43-rojo.log` y `tmp/hito43-verde-final.log`; no están versionados.
-Las ejecuciones las realizó Codex; no se declara una ejecución personal de Jorge.
+Las ejecuciones del 08/12 las realizó Codex. Las del 09/12 las realizó Alberto
+José Ramos Fernández en su equipo; la salida de consola está adjunta en la PR #44.
 
 ## 6. Verificación automatizada y cobertura · S7
 
