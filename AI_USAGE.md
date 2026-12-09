@@ -429,7 +429,6 @@ con BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
 aumentó del 98 % al 100 %. Esto no garantiza la ausencia
 de defectos.
 
-**Estado:** S7 verificada localmente, pendiente de revisión
-e integración. Evidencias pendientes de adjuntar a la PR #44.
+**Estado:** S7 verificada localmente y revisada por un compañero, pendiente de integración.
 
-Detalle: [AI-02](docs/ai/AI-02-hito-pruebas-verificacion.md).
+**Evidencias:** [Capturas finales de Maven y JaCoCo en la PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637).

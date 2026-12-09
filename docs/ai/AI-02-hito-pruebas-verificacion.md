@@ -159,7 +159,7 @@ José Ramos Fernández en su equipo; la salida de consola está adjunta en la PR
 - **Resultado final:** 59 pruebas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS.
 - **Cobertura final:** 96 % de instrucciones y 100 % de ramas.
 - **Actualización del TEST_PLAN:** Caso CP-33, prueba implementada, resultados de ejecución y decisión sobre cobertura.
-- **Evidencias:** Capturas de Maven, Surefire y JaCoCo, pendientes de adjuntar a la PR #44.
+- **Evidencias:** [Capturas finales de Maven y JaCoCo en la PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637).
 
 ### Decisiones tomadas
 
@@ -184,7 +184,7 @@ S7 verificada localmente, pendiente de revisión e integración.
 | JaCoCo antes de la mejora | 96 % de instrucciones y 98 % de ramas |
 | JaCoCo después de la mejora | 96 % de instrucciones y 100 % de ramas |
 | Nueva prueba CP-33 | Commit 0864f79, realizado por Alejandro |
-| Evidencias S7 | Capturas de Maven, Surefire y JaCoCo pendientes de adjuntar a la PR #44 |
+| Evidencias S7 | [Capturas finales de Maven y JaCoCo en la PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637) |
 
 ## 8. Conclusión y defensa
 

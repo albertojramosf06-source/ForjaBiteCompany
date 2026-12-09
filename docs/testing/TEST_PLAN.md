@@ -315,7 +315,7 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 - **Número de tests ejecutados:** 59 en la última ejecución.
 - **Fallos o errores relevantes:** 0 fallos, 0 errores y 0 pruebas omitidas.
 - **Informe Surefire:** `target/surefire-reports/`.
-- **Evidencia / enlace:** Capturas de las ejecuciones realizadas por Alejandro el 09/12/2026, pendientes de adjuntar a la PR #44. 
+- **Evidencia / enlace:** [Capturas finales de Maven y JaCoCo realizadas por Alejandro el 09/12/2026](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637).
 
 ### 10.2 Cobertura — S7 · JaCoCo
 
@@ -351,7 +351,7 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 - **Resultado tras repetir clean verify:** 59 pruebas, 0 fallos, 0 errores y BUILD SUCCESS.
 - **Mejora de cobertura:** Del 98 % al 100 % de ramas.
 - **Relación con AI-02:** Verificación y mejora de las pruebas durante S7, con asistencia de IA y revisión humana.
-- **Evidencia:** Capturas de JaCoCo antes y después de la mejora, pendientes de adjuntar a la PR #44.
+- **Evidencia:** [Captura de la cobertura final de JaCoCo en la PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637).
 
 ### 10.4 Sonar — S8 · Contexto para nuevas necesidades de prueba
 
