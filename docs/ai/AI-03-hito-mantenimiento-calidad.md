@@ -67,87 +67,82 @@ Comprobación de que es un buen candidato
 - [ ] Permite comparar evidencia de calidad antes/después.
 3. Diagnóstico humano previo
 Esta sección debe completarse antes de solicitar el análisis del agente.
+Realizado por Alberto José Ramos Fernández el 09/12/2026. Claude explicó antes cómo se calcula la complejidad cognitiva con un ejemplo genérico (no con este método) y después pasó las notas de Alberto a esta plantilla, sin añadir causas ni soluciones.
 
 Comprensión del problema
-- Qué significa la issue / métrica / deuda:
-- Causa probable:
-- Código o responsabilidades implicadas:
-- Comportamiento funcional que debe conservarse:
-- Riesgo técnico actual:
-- Impacto estimado en mantenibilidad / fiabilidad / seguridad / otro:
+- Qué significa la issue / métrica / deuda: Pendiente.
+- Causa probable: hay un `if` anidado dentro de otro `if`, en la parte de la validación del DNI. Recuento propio inicial: 16. Tras la explicación del agente (sección 5) se corrigió a 20, que coincide con Sonar: no se habían contado las secuencias de `||` (+1 cada una).
+- Código o responsabilidades implicadas: `UsuarioService.registrar()` (líneas 40–99). El método se dedica a detectar errores: campos obligatorios vacíos o mal formulados, ya sea por tamaño o por invalidez.
+- Comportamiento funcional que debe conservarse: Pendiente.
+- Riesgo técnico actual: Pendiente.
+- Impacto estimado en mantenibilidad / fiabilidad / seguridad / otro: Pendiente.
 Alternativas consideradas por el equipo
 Alternativa	Ventajas	Inconvenientes / riesgos	Verificación necesaria
-			
-			
-			
+Convertir campos como el DNI en objetos que tengan que cumplir sus propias reglas (que sea válido, de un tamaño determinado…), y así con todos los campos	Pendiente	Pendiente	Pendiente
 
 
 Propuesta humana inicial
-1.
-2.
-3.
-Alternativa preferida inicialmente:  
+1. La alternativa anterior es la única que se planteó en el diagnóstico.
+Alternativa preferida inicialmente: Pendiente.
 
-Justificación:  
+Justificación: Pendiente.
 4. Contexto proporcionado al agente
-- [ ] Repositorio abierto.
-- [ ] Rama correcta.
-- [ ] AGENTS.md y skills aplicables.
-- [ ] docs/quality/QUALITY_PLAN.md.
-- [ ] Evidencia de Sonar / issue / métrica seleccionada.
+- [x] Repositorio abierto.
+- [x] Rama correcta (código de `main`, commit `edb89fe`).
+- [x] AGENTS.md y skills aplicables.
+- [x] docs/quality/QUALITY_PLAN.md.
+- [x] Evidencia de Sonar / issue / métrica seleccionada (complejidad cognitiva 20 frente a 15, tabla 9.5 del QUALITY_PLAN de la PR #45).
 - [ ] Quality Profile activo y reglas relevantes.
 - [ ] Quality Gate aplicado y condición(es) relevantes.
-- [ ] Código afectado y contexto necesario.
-- [ ] Pruebas existentes relacionadas.
-- [ ] Diagnóstico humano ya realizado.
-Herramienta / agente:
-Entorno:
-Modelo, si procede:  
+- [x] Código afectado y contexto necesario.
+- [x] Pruebas existentes relacionadas.
+- [x] Diagnóstico humano ya realizado.
+Herramienta / agente: Claude.
+Entorno: conversación de Claude (claude.ai) con acceso de lectura al repositorio.
+Modelo, si procede: Claude Opus 5.5.
 Prompt principal
-[Incluir el prompt utilizado o una versión resumida fiel.]
-El prompt debe pedir análisis y alternativas antes de modificar archivos, y debe exigir aprobación humana previa a cualquier implementación.
+Resumen fiel: una vez registrado el diagnóstico de la sección 3, Alberto preguntó al agente qué le parecía su idea y por qué su recuento daba 16 si Sonar indicaba 20. No se pidió ni se realizó ninguna modificación de código; la implementación queda pendiente de aprobación humana.
 
 5. Análisis y propuesta del agente
 Interpretación del problema
-- Qué regla / problema identifica:
-- Por qué aparece según el agente:
-- Impacto real que atribuye:
-- Relación con el contexto del proyecto:
-- Relación con QUALITY_PLAN.md:
-- Relación con el Quality Profile y las reglas activas:
-- Relación con el Quality Gate, si procede:
+- Qué regla / problema identifica: complejidad cognitiva de `UsuarioService.registrar()` = 20, superior al máximo de 15.
+- Por qué aparece según el agente: suman los `if` (+1 cada uno), los `if` anidados (+2) y las secuencias de `||` (+1 cada una, en las líneas 44–46, 58, 62 y 68–70). El bloque DNI/pasaporte (líneas 66–87) aporta 12 de los 20 puntos por el anidamiento. Las cuatro secuencias de `||` explican la diferencia entre el recuento humano (16) y Sonar (20).
+- Impacto real que atribuye: mantenibilidad. El método es difícil de leer y de modificar; no se ha detectado un fallo funcional por esta causa.
+- Relación con el contexto del proyecto: inquilinos y propietarios comparten este método, así que cualquier cambio afecta a los dos registros.
+- Relación con QUALITY_PLAN.md: incidencia de prioridad alta en la tabla 9.5 y candidata del Hito 3 en 9.7.
+- Relación con el Quality Profile y las reglas activas: no consultado.
+- Relación con el Quality Gate, si procede: no consultado.
 Alternativas propuestas
 Alternativa propuesta por el agente	Ventajas	Riesgos / inconvenientes	Pruebas sugeridas
-			
-			
-			
+A. Objetos valor (`Dni`, `Email`, `Contrasena`…) que se validan al crearse (la idea de la sección 3)	Cada regla en su sitio; reutilizable (por ejemplo, en `iniciarSesion`); se prueban por separado	Alcance grande: entidad JPA, base de datos, formularios y muchos tests; puede cambiar el orden de los mensajes de error; AGENTS.md pide no cambiar la arquitectura sin decidirlo	Toda la batería existente más pruebas propias de cada objeto
+B. Extraer la validación del documento (líneas 66–87) a un método privado propio	`registrar()` bajaría a unos 8 y el método nuevo quedaría en unos 12; no cambian la entidad, la base de datos ni los mensajes	El bloque del DNI asigna `paisEmisor = "ES"`: el método nuevo debe devolver ese valor o se rompe el guardado del DNI	`clean verify` con las 59 pruebas (DNI, pasaporte, país, tipo de documento y CP-06) y nuevo análisis de Sonar
 
 
 Recomendación del agente
-- Opción recomendada:
-- Justificación:
-- Archivos que propone modificar:
-- Pruebas / regresión que propone ejecutar:
+- Opción recomendada: B.
+- Justificación: resuelve el problema seleccionado con un cambio acotado y sin tocar la arquitectura ni los mensajes de error.
+- Archivos que propone modificar: `src/main/java/es/uclm/rental_platform/service/UsuarioService.java`.
+- Pruebas / regresión que propone ejecutar: `.\mvnw.cmd clean verify` (59 pruebas) y repetir Sonar para comprobar que `registrar()` queda en 15 o menos.
 6. Comparación humano–agente y decisión aprobada
 Comparación de los análisis
 Aspecto	Diagnóstico humano	Análisis del agente	Coincidencia / diferencia
-Causa			
-Impacto			
-Alternativas			
-Riesgos			
-Verificación			
+Causa	`if` anidado en la validación del DNI; recuento inicial 16	Anidamiento del bloque DNI/pasaporte (12 de 20) y secuencias de `||`; total 20	Coinciden en el anidamiento; el humano no contaba las secuencias de `||` y corrigió su recuento a 20
+Impacto	Pendiente	Mantenibilidad	Pendiente
+Alternativas	Objetos valor para cada campo	A: objetos valor; B: extraer la validación del documento	Misma idea de fondo (sacar las validaciones de `registrar()`); difieren en el alcance
+Riesgos	Pendiente	Alcance grande en A; `paisEmisor` en B	Pendiente
+Verificación	Pendiente	59 pruebas y nuevo análisis de Sonar	Pendiente
 
 
 Revisión humana de la propuesta
-- [ ] Coincidimos con la propuesta del agente.
+- [x] Coincidimos con la propuesta del agente.
 - [ ] La modificamos antes de implementarla.
 - [ ] La rechazamos y elegimos otra alternativa.
 - [ ] Decidimos no intervenir y justificamos la deuda / posposición.
-Qué se acepta:  
+Qué se acepta: alternativa B (extraer la validación del documento a un método propio). Decisión preliminar de Alberto, pendiente de confirmar con Diego, responsable del Hito 3.
 
-Qué se modifica o rechaza:  
+Qué se modifica o rechaza: la alternativa A (objetos valor) no se elige para este hito; se mantiene en la sección 3 como parte del diagnóstico humano.
 
-Justificación de la decisión:  
+Justificación de la decisión: Alberto considera mejor la alternativa B tras la valoración del agente, por su alcance más acotado.
 Plan final aprobado
 1.
 2.
