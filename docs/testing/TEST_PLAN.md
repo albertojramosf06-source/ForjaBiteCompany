@@ -16,7 +16,7 @@
 - **Versión del documento:** 0.2  
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas  
 - **Sprint / iteración actual:** Iteración 4 (propuesta en #34, pendiente de acuerdo del equipo)  
-- **Última actualización:** 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro).
+- **Última actualización:** 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
 
 ---
 
@@ -99,7 +99,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-30 | Registro de usuarios | #12 (riesgo): "almacenamiento inseguro de contraseñas" | Válido | BD vacía; alta con contraseña `secreta123` | Se guarda el hash de BCrypt, nunca la contraseña, y no se devuelve en el formulario tras un error | Alta |
 | CP-31 | Registro de usuarios | #12: contraseña de 8 a 72 caracteres | Inválido | BD vacía; contraseña vacía, corta (`corta`) o demasiado larga | Error y no se guarda nada | Media |
 | CP-32 | Registro de usuarios | #12: mínimo 8 caracteres y máximo 72 bytes | Límite | Contraseñas ASCII de 7, 8, 9, 72 y 73 caracteres; 37 "ñ" (74 bytes) | 7 se rechaza con "La contraseña debe tener entre 8 y 72 caracteres." y sin guardar; 8, 9 y 72 se aceptan; 73 caracteres ASCII y 74 bytes se rechazan | Media |
-| CP-33 | Inicio de sesión | #12: rechazo de contraseñas superiores a 72 bytes | Inválido / Límite | Usuario registrado; contraseña ASCII de 73 caracteres | Error "El email o la contraseña no son correctos." | Alta |
+| CP-33 | Inicio de sesión | #12: rechazo de contraseñas superiores a 72 bytes | Inválido / Límite | Usuario registrado con una contraseña ASCII de 72 caracteres; inicio de sesión con esa misma contraseña más un carácter (73) | Error "El email o la contraseña no son correctos." | Alta |
 
 ### Convención
 
@@ -352,6 +352,16 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 - **Mejora de cobertura:** Del 98 % al 100 % de ramas.
 - **Relación con AI-02:** Verificación y mejora de las pruebas durante S7, con asistencia de IA y revisión humana.
 - **Evidencia:** [Captura de la cobertura final de JaCoCo en la PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637).
+
+#### Revisión humana de CP-33 (Alberto, 09/12/2026)
+
+- **Comprobación:** se introdujo a mano el defecto `> 72` → `> 73` en `UsuarioService.iniciarSesion` y se ejecutó solo la prueba CP-33.
+- **Versión original de CP-33:** siguió en verde con el defecto (BUILD SUCCESS, 19:26:46). Era débil: la contraseña de 73 caracteres tampoco era la registrada, así que el inicio de sesión fallaba por contraseña incorrecta y la prueba no distinguía la causa.
+- **Decisión:** reforzar la prueba (commit `79a8aa9`). Se registra con una contraseña válida de 72 caracteres y se inicia sesión con esa misma más un carácter, de modo que el rechazo solo puede deberse al límite de 72 bytes.
+- **Versión reforzada con el mismo defecto:** falla (BUILD FAILURE, 19:40:25): *Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown*. Sin la comprobación, el inicio de sesión con 73 caracteres se aceptaba, lo que confirma el riesgo de que BCrypt solo tenga en cuenta los primeros 72 bytes.
+- **Restauración y verde final:** código restaurado con `git restore`, `git status` sin cambios en el código; `.\mvnw.cmd clean verify`: 59 pruebas, 0 fallos, 0 errores y 0 omitidas, BUILD SUCCESS, informe JaCoCo generado (19:41:28).
+- **Conclusión:** el 100 % de cobertura de ramas no garantizaba que la prueba detectase el defecto; hizo falta comprobarlo con un defecto deliberado.
+- **Evidencia:** revisión de Alberto en la PR #44, con la captura de JaCoCo.
 
 ### 10.4 Sonar — S8 · Contexto para nuevas necesidades de prueba
 

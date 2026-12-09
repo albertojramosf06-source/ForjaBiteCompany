@@ -147,7 +147,7 @@ José Ramos Fernández en su equipo; la salida de consola está adjunta en la PR
 - [x] Cobertura interpretada.
 - [x] Carencia detectada y nueva prueba implementada.
 - [x] TEST_PLAN actualizado.
-- [x] Skill Software verification añadida a AGENTS.md.
+- [x] Skill S7 - Software verification añadida a AGENTS.md.
 
 ### Evidencia de verificación S7
 
@@ -170,6 +170,14 @@ Se ha utilizado ChatGPT como apoyo para interpretar la cobertura, proponer la pr
 El 100 % de cobertura de ramas no garantiza la ausencia de defectos. Quedan pendientes otras mejoras de las pruebas.
 
 S7 verificada localmente, pendiente de revisión e integración.
+
+### Revisión y mejora humana de CP-33
+
+- **Revisor:** Alberto José Ramos Fernández, 09/12/2026, en la revisión de la PR #44.
+- **Hallazgo:** con el defecto deliberado `> 72` → `> 73` en `iniciarSesion`, la versión original de CP-33 seguía en verde (19:26:46), porque la contraseña de 73 caracteres tampoco era la registrada.
+- **Mejora:** CP-33 se reforzó (commit `79a8aa9`): registro con 72 caracteres válidos e inicio de sesión con esa misma contraseña más un carácter.
+- **Verificación:** con el mismo defecto la prueba falla (19:40:25, no se lanza la excepción esperada porque el inicio de sesión se acepta); con el código restaurado, `clean verify` da 59 pruebas, 0 fallos, 0 errores, BUILD SUCCESS (19:41:28).
+- **Asistencia de IA:** Claude propuso la prueba reforzada; Alberto decidió aplicarla, introdujo el defecto, ejecutó las comprobaciones y revisó el resultado. Detalle en TEST_PLAN §10.3.
 
 ## 7. Evidencias
 
