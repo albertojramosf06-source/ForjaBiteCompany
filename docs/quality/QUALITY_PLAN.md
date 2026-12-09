@@ -15,12 +15,18 @@ Esta versión inicial se prepara antes de la entrega intermedia con carácter fo
 > Se actualizan las tablas con las mejoras resueltas y los límites aún vigentes.
 > Reglas actuales y límites: [decisiones](../decisions/registro-usuarios.md).
 
+> **Revisión de S6 — 06/12/2026:** #11 y #12 están integradas en `main`
+> (PR #39, aprobada por Alberto el 02/12). Se incorporan las pruebas: casos,
+> pruebas implementadas, defecto deliberado y pruebas débiles en el
+> [Plan de Pruebas](../testing/TEST_PLAN.md) (#41). Se conservan las fechas y resultados anteriores.
+
 ## 1. Identificación
 
 - **Equipo / empresa:** ForjaBiteCompany
 - **Fecha:** 17/10/2026
 - **Versión original:** 0.1 (17/10/2026).
 - **Revisión:** 0.2 (20/10/2026), integrada por #37 tras revisión de Alex.
+- **Revisión:** 0.3 (06/12/2026), revisión de S6 (#41).
 - **Nota de mantenimiento:** las verificaciones posteriores se registran en la base técnica y AI_USAGE; esta tabla conserva las fechas originales.
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas
 - **Iteración citada en el plan inicial:** Iteration 3, Oct 14 - Oct 26.
@@ -142,7 +148,8 @@ Criterios actuales:
 | Adaptación de AI-01 a la plantilla oficial (carencia detectada el 17/10) | Documentación | Completar `docs/ai/AI-01-hito-funcional.md` con la plantilla | Jorge (Carlos aporta Verificación y Revisión) | Resuelto: [#28](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/28), integrada el 20/10 |
 | README con estado "Sprint 0" (carencia detectada el 17/10) | Documentación | Actualizar el estado y revisar las instrucciones antes de la entrega | Diego | Estado corregido en [#30](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/30), integrada el 20/10; estilos y validaciones integrados en #36; reconciliación documental integrada en #37 |
 | `main` sin protección técnica (`protected: false`); las normas se aplican mediante revisión humana | Configuración | Activar la protección si el plan de GitHub lo permite o documentar la limitación | Alberto | Pendiente |
-| Construcción de `main` tras cada integración | Integración | Ejecutar `.\mvnw.cmd clean verify` antes y después de cada merge | Todo el equipo | Agente: clean verify en main `1258bb7`, 20/10, 22 pruebas correctas; se conserva la comprobación humana del 17/10 |
+| Construcción de `main` tras cada integración | Integración | Ejecutar `.\mvnw.cmd clean verify` antes y después de cada merge | Todo el equipo | Agente: clean verify en main `1258bb7`, 20/10, 22 pruebas correctas; se conserva la comprobación humana del 17/10. Carlos: clean verify en main `877f0e1`, 06/12, 55 pruebas correctas (el primer intento dio 15 errores porque VS Code compilaba a la vez en `target`; repetido sin tocar archivos, correcto) |
+| Pruebas débiles detectadas en la revisión de S6: solo comprueban el tipo de excepción o mezclan objetivos ([TEST_PLAN §7](../testing/TEST_PLAN.md)) | Pruebas | Corregirlas para que fallen por la razón correcta. `rechazarCadaCampoObligatorioVacio` ya comprueba el mensaje y se ha comprobado con el defecto deliberado | Carlos | En progreso |
 | Información sensible en el repositorio | Configuración | Revisar `.gitignore` y el diff antes de cada commit; `application.properties` solo contiene la configuración H2 de laboratorio | Todo el equipo | Revisado 17/10 |
 
 ---
@@ -221,6 +228,8 @@ Estos elementos servirán como punto de partida para:
 - **Hito 2:** pruebas y verificación con IA agéntica.
 
 El equipo deberá incorporar estas actividades a sus propios sprints o iteraciones, de acuerdo con su planificación y estado real del proyecto.
+
+Resultado de S6 (06/12/2026): casos, pruebas y defecto deliberado en el [Plan de Pruebas](../testing/TEST_PLAN.md).
 
 ## 9. Análisis de calidad con Sonar — S8
 
@@ -442,6 +451,8 @@ Este documento debe actualizarse cuando:
 - **Actividad:** Análisis preliminar de calidad con SonarQube y actualización del Plan de Calidad.
 - **Estado:** Pendiente de revisión e integración mediante Pull Request.
 
+Revisión hecha en S6 (06/12/2026, Carlos): se incorporan las pruebas (#41).
+
 ### Próxima revisión prevista
 
 - **Fecha / sesión:** Tras incorporar JaCoCo y durante la sesión 9.
@@ -464,6 +475,8 @@ El 17/10 se identificó como prioridad completar AI-01; la ficha ya está integr
 #16 está cerrada; las tareas adicionales #32 y #33 fueron descartadas, no completadas. Quedan acuerdos de planificación en #34 y aclarar el acta de seguimiento; #35 recoge el seguimiento posterior.
 
 Son decisiones o evidencias pendientes, no fallos de código que deban rellenarse por suposición. La nueva petición de preparar un PDF es material de estudio, no evidencia de un ensayo colectivo. Se conserva el historial y no se declara cerrada toda la entrega.
+
+En la revisión de S6 (06/12/2026), #11 y #12 están integradas en `main` y el build da 55 pruebas correctas; el Plan de Pruebas recoge los casos, el defecto deliberado y las pruebas débiles pendientes.
 
 ### 11.2. Resumen actualizado — S8
 

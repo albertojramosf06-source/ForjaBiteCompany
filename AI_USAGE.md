@@ -367,3 +367,68 @@ por sí sola #16 ni las tareas de otros integrantes.
 **Verificación:** `.\mvnw.cmd clean verify` → BUILD SUCCESS, 55 pruebas; prueba manual del inicio de sesión y `SELECT * FROM USUARIOS;` con la contraseña guardada cifrada.
 
 **Pendiente:** respuesta del cliente sobre las credenciales (#15) y valorar Spring Security completo cuando haya rutas que proteger.
+
+## Plan de Pruebas (#41)  6 de diciembre de 2026
+
+**Responsable:** Carlos Ramos Cabañas.
+
+**Herramienta:** Claude, como asistente. Leyó el repositorio en GitHub; no subió cambios, ni tiene permisos.
+
+**En qué ayudó la IA:** Me guio paso a paso por la S6: leer el error del primer `clean verify` (faltaba `UsuarioRepository.class` en `target`), mejorar `rechazarCadaCampoObligatorioVacio` para que compruebe el mensaje, proponer el defecto deliberado (`isBlank` por `isEmpty`), añadir al plan los casos de #11 y #12, detectar otras pruebas que solo comprueban el tipo de excepción. Al principio dijo que la prueba antigua no habría detectado el defecto; al revisarlo lo corrigió (sí lo detectaba, pero más tarde y sin decir por qué) y así queda en el §8.
+
+**Qué hice yo:** comprobé de dónde salía cada caso del plan, apliqué la mejora de la prueba, introduje el defecto y lo quité, ejecuté las pruebas y guardé las capturas. Revisé el TEST_PLAN, el README y el Plan de Calidad antes de cada commit.
+
+**Verificación:** `.\mvnw.cmd test "-Dtest=UsuarioServiceTests#rechazarCadaCampoObligatorioVacio"` en verde, en rojo con el defecto y en verde otra vez; `.\mvnw.cmd clean verify` → BUILD SUCCESS, 55 pruebas.
+
+**Pendiente:** el resto de pruebas débiles del §7 del TEST_PLAN; el Hito 2 (AI-02) y la skill S6 en otra issue.
+
+## Hito 2, parte S6 (#43) — 8 de diciembre de 2026
+
+**Participante humano confirmado:** Jorge Martín Sánchez. Se mantiene la
+asignación de #43 a Carlos; no se atribuye a otros integrantes esta revisión.
+
+**Herramienta:** Codex, con acceso al código, #43, TEST_PLAN y skill S6 de la rama
+`test/43-hito2-pruebas-ia`. No se aprueban ni integran PR.
+
+**Asistencia:** Codex propuso el mínimo de contraseña (CP-32) con 7, 8 y 9;
+Jorge aceptó ese diseño asistido. Después Codex propuso código para 7, señaló que
+faltaban 8 y 9, y Jorge aceptó ampliarlo. Codex escribió las tres pruebas,
+ejecutó las comprobaciones y redactó la ficha AI-02 y esta entrada. No se afirma
+que el diseño o la detección de la carencia fueran exclusivamente humanos.
+
+**Verificación real:** 3 pruebas nuevas verdes; defecto temporal `< 7` en lugar
+de `< 8`: 1 prueba roja por ausencia de la excepción esperada; servicio
+restaurado; `.\mvnw.cmd clean verify`: BUILD SUCCESS, 58 pruebas, sin fallos,
+errores u omitidas. Producción sin diferencias. Logs en tmp, no versionados.
+
+**Estado:** preparado localmente para revisión; S7/JaCoCo e integración pendientes.
+Detalle: [AI-02](docs/ai/AI-02-hito-pruebas-verificacion.md).
+
+## Hito 2, parte S7 (#43) — 9 de diciembre de 2026
+
+**Participante humano confirmado:** Alejandro.
+
+**Herramienta:** ChatGPT, como asistente para la verificación
+del software en la rama `test/43-hito2-pruebas-ia`.
+
+**Asistencia:** ChatGPT proporcionó instrucciones para configurar
+JaCoCo, interpretar los informes de cobertura y detectar una
+condición sin cubrir en el método iniciarSesion. Propuso la
+prueba CP-33 y ayudó a actualizar TEST_PLAN, AGENTS.md y AI-02.
+
+**Intervención humana:** Alejandro aplicó los cambios manualmente
+en VS Code, ejecutó los comandos de Maven, comprobó los resultados
+y realizó los commits. La skill S7 se añadió después del análisis
+inicial de cobertura.
+
+**Verificación real:** 58 pruebas correctas inicialmente.
+Tras añadir CP-33, se ejecutó `.\mvnw.cmd clean verify`
+con BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
+
+**Cobertura:** 96 % de instrucciones. La cobertura de ramas
+aumentó del 98 % al 100 %. Esto no garantiza la ausencia
+de defectos.
+
+**Estado:** S7 verificada localmente y revisada por un compañero, pendiente de integración.
+
+**Evidencias:** [Capturas finales de Maven y JaCoCo en la PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637).
