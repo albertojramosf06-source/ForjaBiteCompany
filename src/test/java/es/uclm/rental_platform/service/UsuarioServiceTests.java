@@ -348,7 +348,19 @@ class UsuarioServiceTests {
 
         assertEquals("El email o la contraseña no son correctos.", error.getMessage());
     }
+@Test
+void rechazarContrasenaDemasiadoLargaAlIniciarSesion() {
+    usuarioService.registrarUsuario("ana@example.com", "Ana",
+            "García", "DNI", "ES", "12345678Z", CONTRASENA);
 
+    IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            usuarioService.iniciarSesion(
+                    "ana@example.com", "a".repeat(73)));
+
+    assertEquals("El email o la contraseña no son correctos.",
+            error.getMessage());
+}
     //Añadido nuevo para #12
     @Test
     void rechazarUsuarioNoRegistrado() {
