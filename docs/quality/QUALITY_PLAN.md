@@ -390,7 +390,7 @@ La selección definitiva de esta incidencia queda pendiente de la aprobación de
 | Obtener las métricas de calidad | Diego | Hecho |
 | Identificar las principales incidencias | Diego | Hecho |
 | Actualizar el Plan de Calidad | Diego | En revisión |
-| Incorporar las evidencias al repositorio | Diego | Pendiente |
+| Incorporar las evidencias al repositorio | Diego | Hecho |
 | Configurar JaCoCo | Responsable por confirmar | Pendiente |
 | Repetir el análisis con cobertura | Equipo / Diego | Pendiente |
 | Revisar y aprobar las prioridades propuestas | Equipo | Pendiente |
@@ -401,7 +401,6 @@ La selección definitiva de esta incidencia queda pendiente de la aprobación de
 
 ### 9.9. Evidencias del análisis
 
-### 9.9. Evidencias del análisis
 
 | Evidencia | Captura |
 |---|---|
