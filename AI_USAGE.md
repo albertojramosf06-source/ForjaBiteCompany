@@ -367,3 +367,17 @@ por sí sola #16 ni las tareas de otros integrantes.
 **Verificación:** `.\mvnw.cmd clean verify` → BUILD SUCCESS, 55 pruebas; prueba manual del inicio de sesión y `SELECT * FROM USUARIOS;` con la contraseña guardada cifrada.
 
 **Pendiente:** respuesta del cliente sobre las credenciales (#15) y valorar Spring Security completo cuando haya rutas que proteger.
+
+## Plan de Pruebas (#41)  6 de diciembre de 2026
+
+**Responsable:** Carlos Ramos Cabañas.
+
+**Herramienta:** Claude, como asistente. Leyó el repositorio en GitHub; no subió cambios, ni tiene permisos.
+
+**En qué ayudó la IA:** Me guio paso a paso por la S6: leer el error del primer `clean verify` (faltaba `UsuarioRepository.class` en `target`), mejorar `rechazarCadaCampoObligatorioVacio` para que compruebe el mensaje, proponer el defecto deliberado (`isBlank` por `isEmpty`), añadir al plan los casos de #11 y #12, detectar otras pruebas que solo comprueban el tipo de excepción. Al principio dijo que la prueba antigua no habría detectado el defecto; al revisarlo lo corrigió (sí lo detectaba, pero más tarde y sin decir por qué) y así queda en el §8.
+
+**Qué hice yo:** comprobé de dónde salía cada caso del plan, apliqué la mejora de la prueba, introduje el defecto y lo quité, ejecuté las pruebas y guardé las capturas. Revisé el TEST_PLAN, el README y el Plan de Calidad antes de cada commit.
+
+**Verificación:** `.\mvnw.cmd test "-Dtest=UsuarioServiceTests#rechazarCadaCampoObligatorioVacio"` en verde, en rojo con el defecto y en verde otra vez; `.\mvnw.cmd clean verify` → BUILD SUCCESS, 55 pruebas.
+
+**Pendiente:** el resto de pruebas débiles del §7 del TEST_PLAN; el Hito 2 (AI-02) y la skill S6 en otra issue.
