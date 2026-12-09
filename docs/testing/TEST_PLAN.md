@@ -16,7 +16,7 @@
 - **Versión del documento:** 0.2  
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas  
 - **Sprint / iteración actual:** Iteración 4 (propuesta en #34, pendiente de acuerdo del equipo)  
-- **Última actualización:** 08/12/2026 (ampliación local #43, pendiente de revisión e integración)
+- **Última actualización:** 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro).
 
 ---
 
@@ -99,6 +99,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-30 | Registro de usuarios | #12 (riesgo): "almacenamiento inseguro de contraseñas" | Válido | BD vacía; alta con contraseña `secreta123` | Se guarda el hash de BCrypt, nunca la contraseña, y no se devuelve en el formulario tras un error | Alta |
 | CP-31 | Registro de usuarios | #12: contraseña de 8 a 72 caracteres | Inválido | BD vacía; contraseña vacía, corta (`corta`) o demasiado larga | Error y no se guarda nada | Media |
 | CP-32 | Registro de usuarios | #12: mínimo 8 caracteres y máximo 72 bytes | Límite | Contraseñas ASCII de 7, 8, 9, 72 y 73 caracteres; 37 "ñ" (74 bytes) | 7 se rechaza con "La contraseña debe tener entre 8 y 72 caracteres." y sin guardar; 8, 9 y 72 se aceptan; 73 caracteres ASCII y 74 bytes se rechazan | Media |
+| CP-33 | Inicio de sesión | #12: rechazo de contraseñas superiores a 72 bytes | Inválido / Límite | Usuario registrado; contraseña ASCII de 73 caracteres | Error "El email o la contraseña no son correctos." | Alta |
 
 ### Convención
 
@@ -176,6 +177,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-30 | `UsuarioServiceTests.guardarContrasenaCifrada`, `UsuarioControllerTests.noDevolverLaContrasenaTrasUnError`, `UsuarioControllerTests.formularioDeRegistroPideContrasena` | Integración y Web | Contraseña guardada cifrada y no devuelta en el formulario | Implementada |
 | CP-31 | `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Integración | Contraseña no válida rechazada sin guardar | Implementada |
 | CP-32 | `UsuarioServiceTests.aceptarContrasenaEnLosLimites`, `rechazarContrasenaNoValidaAlRegistrar`, `rechazarContrasenaDeSieteCaracteresSinGuardarUsuario`, `aceptarContrasenaDeOchoCaracteresYRecuperarUsuario`, `aceptarContrasenaDeNueveCaracteresYRecuperarUsuario` | Integración | Límites de la contraseña; 7 con mensaje exacto y cero filas; 8 y 9 con recuperación y rol | Ampliación local #43, pendiente de revisión |
+| CP-33 | `UsuarioServiceTests.rechazarContrasenaDemasiadoLargaAlIniciarSesion` | Integración | Rechazo de contraseñas superiores a 72 bytes durante el inicio de sesión | Implementada |
 
 ### Criterios de diseño
 
@@ -275,6 +277,16 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 - **Resultado:** BUILD SUCCESS  Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
 - **Incidencias:** el primer `.\mvnw.cmd clean verify` en `main` dio 15 errores en `UsuarioControllerTests`: no se pudo cargar el contexto porque faltaba `UsuarioRepository.class` en `target/classes`. Al repetirlo sin tocar archivos pasó. Lo atribuimos a que VS Code compilaba a la vez en `target`; no es un fallo del código.
 
+### Ejecución S7 — 09/12/2026
+
+- **Responsable:** Alejandro.
+- **Rama:** `test/43-hito2-pruebas-ia`.
+- **Comandos:** `.\mvnw.cmd test`, `.\mvnw.cmd verify` y `.\mvnw.cmd clean verify`.
+- **Resultado inicial:** 58 pruebas correctas.
+- **Resultado tras añadir CP-33:** 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
+- **Estado:** BUILD SUCCESS.
+- **Informe Surefire:** `target/surefire-reports/`.
+
 ---
 
 ## 10. Verificación y relación con cobertura y calidad
@@ -287,53 +299,59 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 
 > Registrar aquí la evidencia mínima de que el conjunto de pruebas puede ejecutarse de forma reproducible fuera del IDE.
 
-- **Fecha de verificación:**  
-- **Rama / commit verificado:**  
+- **Fecha de verificación:** 09/12/2026.
+- **Rama / commit verificado:** `test/43-hito2-pruebas-ia`, commit de la nueva prueba `0864f79`.
 - **Comandos ejecutados:**
 
 ```powershell
 .\mvnw.cmd test
 .\mvnw.cmd verify
+.\mvnw.cmd clean verify
 ```
 
-- **Resultado de `test`:**  
-- **Resultado de `verify`:**  
-- **Número de tests ejecutados:**  
-- **Fallos o errores relevantes:**  
-- **Informe Surefire revisado:** `target/surefire-reports/`  
-- **Evidencia / enlace:**  
+- **Resultado de `test`:** BUILD SUCCESS, 58 pruebas.
+- **Resultado de `verify`:** BUILD SUCCESS, 58 pruebas.
+- **Resultado de `clean verify` tras añadir CP-33:** BUILD SUCCESS, 59 pruebas.
+- **Número de tests ejecutados:** 59 en la última ejecución.
+- **Fallos o errores relevantes:** 0 fallos, 0 errores y 0 pruebas omitidas.
+- **Informe Surefire:** `target/surefire-reports/`.
+- **Evidencia / enlace:** Capturas de las ejecuciones realizadas por Alejandro el 09/12/2026, pendientes de adjuntar a la PR #44. 
 
 ### 10.2 Cobertura — S7 · JaCoCo
 
-- **Informe generado:** `target/site/jacoco/index.html`  
-- **Cobertura observada de forma global:**  
-- **Clase / paquete / comportamiento revisado:**  
-- **Zonas importantes con cobertura insuficiente:**
-  - 
-  - 
+- **Informe generado:** `target/site/jacoco/index.html`.
+- **Cobertura global inicial:** 96 % de instrucciones y 98 % de ramas.
+- **Cobertura global final:** 96 % de instrucciones y 100 % de ramas.
+- **Líneas cubiertas:** 129 de 139.
+- **Clase revisada:** UsuarioService.
+- **Método revisado:** iniciarSesion.
 
-- **Ramas o casos relevantes no ejercitados:**
-  - 
-  - 
+- **Zonas con cobertura insuficiente:**
+  - Domain: 82 % de instrucciones.
+  - Web: 97 % de instrucciones.
+  - Paquete principal: 37 % de instrucciones.
 
-- **Justificación de zonas no cubiertas cuando proceda:**
-  - 
-  - 
+- **Ramas no ejercitadas inicialmente:**
+  - Condición de rechazo de contraseñas superiores a 72 bytes durante el inicio de sesión (línea 107 de UsuarioService.java).
 
-> No se exige perseguir un porcentaje concreto por sí mismo. La cobertura debe interpretarse en relación con comportamientos, requisitos, casos de prueba y riesgos reales.
+- **Mejora realizada:**
+  - Nueva prueba CP-33.
+  - Cobertura de ramas de UsuarioService del 98 % al 100 %.
+  - Cobertura de ramas global del 98 % al 100 %.
+
+- **Justificación:** Se ha priorizado una condición relevante del inicio de sesión. Las demás zonas sin cubrir quedan pendientes de analizar.
 
 ### 10.3 Interpretación y decisión — S7
 
-> La cobertura debe provocar una decisión técnica explícita, aunque la decisión sea no añadir ninguna prueba.
-
-- **Carencia o riesgo detectado:**  
-- **Caso(s) del plan afectados:**  
-- **Decisión:** Añadir prueba / Mejorar prueba / Mantener sin cambios / Justificar no cobertura  
-- **Cambio realizado:**  
-- **Motivo:**  
-- **Resultado tras repetir `test` / `verify`:**  
-- **Relación con AI-02, si procede:**  
-- **Evidencia / enlace:**  
+- **Carencia o riesgo detectado:** No se comprobaba el inicio de sesión con contraseñas superiores a 72 bytes.
+- **Caso del plan afectado:** CP-33, relacionado con la issue #12.
+- **Decisión:** Añadir una nueva prueba de integración.
+- **Cambio realizado:** Nuevo método `rechazarContrasenaDemasiadoLargaAlIniciarSesion` en UsuarioServiceTests.
+- **Motivo:** Comprobar que se rechaza una contraseña demasiado larga con el mensaje de error esperado.
+- **Resultado tras repetir clean verify:** 59 pruebas, 0 fallos, 0 errores y BUILD SUCCESS.
+- **Mejora de cobertura:** Del 98 % al 100 % de ramas.
+- **Relación con AI-02:** Verificación y mejora de las pruebas durante S7, con asistencia de IA y revisión humana.
+- **Evidencia:** Capturas de JaCoCo antes y después de la mejora, pendientes de adjuntar a la PR #44.
 
 ### 10.4 Sonar — S8 · Contexto para nuevas necesidades de prueba
 
@@ -357,9 +375,10 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 | Corregir las pruebas débiles de §7 | Deben fallar por la razón correcta | Media | Carlos | En progreso: 1 corregida, el resto pendiente |
 | Añadir casos y pruebas del registro de propietarios (FP-02) | #11 integrada en `main` | Alta | Carlos | Hecho: CP-19 a CP-24 |
 | Añadir casos y pruebas del inicio de sesión (FP-03) | #12 integrada en `main` | Alta | Carlos | Hecho: CP-25 a CP-32 |
-| Hito 2: prueba propuesta por la IA, revisada y mejorada por el equipo (`docs/ai/AI-02-hito-pruebas-verificacion.md`) | Exigido en S6 y S7 | Alta | Carlos | #43: parte S6 preparada localmente por Codex con decisiones de Jorge, pendiente de revisión; S7 pendiente |
+| Hito 2: prueba propuesta por la IA, revisada y mejorada por el equipo (`docs/ai/AI-02-hito-pruebas-verificacion.md`) | Exigido en S6 y S7 | Alta | Carlos | #43: parte S6 preparada localmente por Codex con decisiones de Jorge, pendiente de revisión; S7 verificada por Alejandro, pendiente de revisión e integración |
 | Selector de documento con JavaScript | Las pruebas web usan MockMvc, sin navegador | Baja | Equipo | Pendiente |
 | Revisar los casos si el cliente cambia los datos obligatorios o el documento | Modelo de usuario provisional, pendiente de #15 | Media | Equipo | Pendiente |
+| Verificación y mejora de cobertura S7 | JaCoCo detectó una rama sin cubrir en iniciarSesion | Alta | Alejandro | Hecho: CP-33 implementado, 59 pruebas correctas y 100 % de cobertura de ramas |
 
 El plan debe actualizarse cuando:
 
@@ -379,11 +398,12 @@ El plan debe actualizarse cuando:
 
 > Completar en 3–5 líneas y mantenerlo actualizado.
 
-- **Principales comportamientos protegidos:** registro de usuarios (#10 y #36), registro de propietarios (#11) e inicio de sesión (#12): obligatorios, email y documento únicos, formato y límites de los datos, rol, credenciales, contraseña cifrada y persistencia.  
-- **Pruebas automatizadas relevantes:** 58 en esta rama local tras #43 (55 en main); mismas seis clases, con tres pruebas adicionales del mínimo de contraseña.
-- **Carencias actuales:** pruebas que mezclan objetivos o solo comprueban el tipo de excepción (§7); cobertura sin medir.  
-- **Próxima prioridad de pruebas:** Hito 2 (AI-02), corrección de las pruebas débiles de §7 y, en S7, Surefire y JaCoCo.  
-- **Estado general:** En progreso
+- **Principales comportamientos protegidos:** Registro de usuarios, registro de propietarios e inicio de sesión, incluyendo validaciones, credenciales y persistencia.
+- **Pruebas automatizadas relevantes:** 59 pruebas correctas, incluida la nueva prueba CP-33.
+- **Cobertura actual:** 96 % de instrucciones y 100 % de ramas.
+- **Carencias actuales:** Revisar las pruebas débiles del apartado 7 y las líneas todavía no cubiertas.
+- **Próxima prioridad:** Completar AI-02, revisar e integrar el Hito 2 y continuar con S8 (Sonar).
+- **Estado general:** S7 verificada localmente, pendiente de revisión e integración.
 
 ### Ampliación local #43 del 08/12/2026
 
