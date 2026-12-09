@@ -222,9 +222,198 @@ Estos elementos servirán como punto de partida para:
 
 El equipo deberá incorporar estas actividades a sus propios sprints o iteraciones, de acuerdo con su planificación y estado real del proyecto.
 
+## 9. Análisis de calidad con Sonar — S8
+
+### 9.1. Identificación del análisis
+
+- **Equipo / empresa:** ForjaBiteCompany.
+- **Responsable del análisis:** Diego.
+- **Fecha:** 09/12/2026.
+- **Rama de trabajo:** `docs/sonar-calidad-s8`.
+- **Rama analizada en Sonar:** `main`.
+- **Commit analizado:** - `877f0e1e7ad6fd609839b926d96fbdf9cfc7997`.
+- **Project Key:** `ForjaByte-Company`.
+- **Quality Gate:** `PlayTime-Code-Gate`.
+- **Quality Profile Java:** `Perfil_AlquilaYa`.
+- **Quality Profile XML:** `Sonar way`.
+- **Estado del análisis:** Preliminar, pendiente de incorporar la cobertura de JaCoCo.
+
 ---
 
-## 9. Revisión del plan
+### 9.2. Ejecución del análisis
+
+Para realizar el análisis de calidad se ha utilizado el servidor SonarQube proporcionado por la UCLM, accediendo mediante la VPN de la universidad.
+
+Se ha actualizado el repositorio y se ha creado una rama específica para documentar los resultados sin modificar directamente `main`.
+
+Los comandos utilizados han sido:
+
+```powershell
+.\mvnw.cmd clean verify
+.\mvnw.cmd org.sonarsource.scanner.maven:sonar-maven-plugin:sonar "-Dsonar.projectKey=ForjaByte-Company" "-Dsonar.host.url=http://172.20.48.132:9000"
+```
+
+La compilación y el análisis finalizaron correctamente según la ejecución realizada.
+
+Se utilizó el nombre completo del plugin debido a que Maven no encontraba el prefijo `sonar`.
+
+La autenticación se realizó mediante la variable de entorno `SONAR_TOKEN`, sin incluir credenciales en el repositorio.
+
+---
+
+### 9.3. Resultados del análisis de calidad
+
+| Indicador | Análisis anterior | Análisis actual |
+|---|---|---|
+| Quality Gate | FAILED | FAILED |
+| Seguridad | A | A |
+| Fiabilidad | C | C |
+| Mantenibilidad | A | A |
+| Bugs | 1 | 1 |
+| Code Smells | 8 | 13 |
+| Incidencias totales | 9 | 14 |
+| Incidencias de seguridad | 0 | 0 |
+| Security Hotspots | 0 | 0 |
+| Cobertura registrada | 0,0 % | 0,0 % |
+| Duplicación | 0,0 % | 0,0 % |
+| Incidencias aceptadas | 0 | 0 |
+| Condiciones incumplidas | 1 | 3 |
+| Líneas de código | No registrado | 409 |
+| Esfuerzo estimado | No registrado | 2 h 30 min |
+
+En el análisis actual se han detectado 14 incidencias, de las cuales una corresponde a un problema de fiabilidad y las otras 13 están relacionadas con la mantenibilidad del código.
+
+Respecto al análisis anterior, han aumentado los Code Smells de 8 a 13. Esta comparación corresponde a versiones diferentes del proyecto y no a una intervención de mantenimiento aislada.
+
+La cobertura registrada es del 0,0 %, pero este resultado es provisional debido a que todavía no se ha configurado la importación del informe de JaCoCo.
+
+---
+
+### 9.4. Interpretación del Quality Gate
+
+El Quality Gate utilizado por el proyecto es `PlayTime-Code-Gate`.
+
+Actualmente no se cumplen las siguientes condiciones:
+
+| Condición | Resultado | Límite permitido | Estado |
+|---|---|---|---|
+| Incidencias nuevas | 6 | 0 | FAIL |
+| Bugs | 1 | 0 | FAIL |
+| Code Smells | 13 | 10 | FAIL |
+
+El Quality Gate establece las condiciones que debe cumplir el proyecto para superar el análisis de calidad.
+
+El Quality Profile establece las reglas que se aplican durante el análisis del código.
+
+No se han realizado modificaciones en el Quality Gate ni en los perfiles de calidad para alterar los resultados obtenidos.
+
+---
+
+### 9.5. Incidencias detectadas y priorización
+
+| Problema detectado | Archivo / localización | Tipo | Prioridad propuesta |
+|---|---|---|---|
+| Expresión regular que puede provocar un desbordamiento de pila con entradas grandes | `UsuarioService.java`, línea 16 | Bug | Alta |
+| Complejidad cognitiva de 20, superior al máximo de 15 | Método de la línea 40 | Code Smell | Alta |
+| Prueba sin aserciones | `RentalPlatformApplicationTests.java`, línea 10 | Code Smell | Alta |
+| Constructor con 8 parámetros, superior al máximo de 7 | `Usuario.java`, línea 50 | Code Smell | Media |
+| Método con 8 parámetros | Método de la línea 40 | Code Smell | Media |
+| Literal `registro` repetido 4 veces | Línea 37 | Code Smell | Media |
+| Literal `error` repetido 4 veces | Línea 54 | Code Smell | Media |
+| Lambdas con varias operaciones que pueden lanzar excepciones | `UsuarioServiceTests.java` | Code Smell | Media |
+| Expresión regular con complejidad superior a la permitida | `UsuarioService.java`, línea 16 | Code Smell | Media |
+| Sintaxis mejorable de una expresión regular | Línea 68 | Code Smell | Baja |
+| Uso obsoleto de `Locale` | `UsuarioController.java`, línea 30 | Code Smell | Baja |
+
+Las incidencias repetidas en las pruebas se han agrupado en una misma fila para facilitar su interpretación.
+
+La distribución de las incidencias de mantenibilidad es:
+
+- **Impacto alto:** 4 incidencias.
+- **Impacto medio:** 7 incidencias.
+- **Impacto bajo:** 2 incidencias.
+
+Se propone dar prioridad a los problemas que puedan afectar al funcionamiento del registro de usuarios, a la comprensión del código y a la calidad de las pruebas.
+
+Las prioridades propuestas deberán ser revisadas por el equipo antes de realizar modificaciones. Los identificadores exactos de las reglas y las localizaciones que no se muestran completamente en las capturas quedan pendientes de confirmar.
+
+---
+
+### 9.6. Propuestas de mejora
+
+| Problema | Acción propuesta | Estado |
+|---|---|---|
+| Riesgo de desbordamiento de pila | Revisar la expresión regular y comprobar su funcionamiento con entradas válidas, inválidas y largas | Pendiente |
+| Complejidad cognitiva elevada | Dividir el método en métodos más pequeños y con responsabilidades claras | Pendiente |
+| Exceso de parámetros | Valorar una agrupación de los datos que facilite la comprensión del código | Pendiente |
+| Literales repetidos | Utilizar constantes para evitar repeticiones | Pendiente |
+| Prueba sin aserciones | Revisar el objetivo de la prueba e incorporar una comprobación significativa si procede | Pendiente |
+| Lambdas complejas en las pruebas | Separar las operaciones y comprobar específicamente la excepción esperada | Pendiente |
+| Uso de elementos obsoletos | Sustituirlos por alternativas adecuadas, comprobando que se mantiene el comportamiento | Pendiente |
+| Cobertura de código | Configurar JaCoCo, generar su informe XML y repetir el análisis de Sonar | Pendiente |
+
+No se han realizado correcciones sobre el código durante este análisis preliminar. Las acciones propuestas tienen como objetivo orientar las siguientes actividades de mantenimiento.
+
+Se ha utilizado ChatGPT como apoyo para interpretar los resultados, proponer prioridades y redactar la actualización del Plan de Calidad. Las propuestas deberán ser revisadas y aprobadas por el equipo.
+
+---
+
+### 9.7. Preparación del Hito 3
+
+Como posible candidato para el Hito 3 se propone la incidencia relacionada con la complejidad cognitiva del método situado en la línea 40.
+
+Sonar indica que el método presenta una complejidad cognitiva de 20, cuando el máximo establecido es de 15.
+
+La intervención consistiría en estudiar la división del método en otros más pequeños, facilitando su comprensión y mantenimiento sin modificar el comportamiento de la aplicación.
+
+Antes de realizar esta intervención será necesario:
+
+- Confirmar la regla y el código afectado.
+- Realizar un diagnóstico humano del problema.
+- Estudiar diferentes alternativas de refactorización.
+- Revisar la propuesta del agente de IA.
+- Aprobar los cambios antes de implementarlos.
+- Ejecutar las pruebas de regresión.
+- Repetir el análisis de Sonar.
+- Comparar los resultados anteriores y posteriores.
+
+La selección definitiva de esta incidencia queda pendiente de la aprobación del equipo.
+
+---
+
+### 9.8. Acciones de calidad pendientes
+
+| Acción | Responsable | Estado |
+|---|---|---|
+| Conectar con el servidor SonarQube | Diego | Hecho |
+| Ejecutar el análisis preliminar | Diego | Hecho |
+| Obtener las métricas de calidad | Diego | Hecho |
+| Identificar las principales incidencias | Diego | Hecho |
+| Actualizar el Plan de Calidad | Diego | En revisión |
+| Incorporar las evidencias al repositorio | Diego | Pendiente |
+| Configurar JaCoCo | Responsable por confirmar | Pendiente |
+| Repetir el análisis con cobertura | Equipo / Diego | Pendiente |
+| Revisar y aprobar las prioridades propuestas | Equipo | Pendiente |
+| Seleccionar la intervención del Hito 3 | Equipo | Pendiente |
+| Comparar resultados antes y después del mantenimiento | Equipo | Pendiente |
+
+---
+
+### 9.9. Evidencias del análisis
+
+Las evidencias obtenidas durante la sesión son:
+
+- Captura del panel general de SonarQube.
+- Capturas de las incidencias detectadas.
+- Captura de las condiciones incumplidas del Quality Gate.
+- Captura de los Quality Profiles utilizados.
+- Captura de la información general del proyecto.
+
+Queda pendiente incorporar los enlaces a las capturas y conservar la evidencia de ejecución correcta del análisis desde Maven.
+
+---
+
+## 10. Revisión del plan
 
 Este documento debe actualizarse cuando:
 
@@ -232,17 +421,53 @@ Este documento debe actualizarse cuando:
 - aparezcan nuevos problemas, limitaciones o dependencias relevantes;
 - se detecte nueva deuda técnica;
 - se incorporen pruebas;
-- se obtenga la línea base de Sonar;
+- se obtenga una nueva línea base de Sonar;
 - se introduzcan métricas o criterios nuevos;
-- se cierre una acción de calidad relevante.
+- se cierre una acción de calidad relevante;
+- se incorpore la cobertura de JaCoCo;
+- se realicen intervenciones de mantenimiento.
+
+### Revisión prevista inicialmente
+
+- **Fecha / sesión:** Sesión 6 (inicio del bloque de pruebas).
+- **Responsable:** Carlos Ramos Cabañas.
+
+### Actualización de la sesión 8
+
+- **Fecha:** 09/12/2026.
+- **Responsable de la actualización:** Diego.
+- **Actividad:** Análisis preliminar de calidad con SonarQube y actualización del Plan de Calidad.
+- **Estado:** Pendiente de revisión e integración mediante Pull Request.
 
 ### Próxima revisión prevista
 
-- **Fecha / sesión:** Sesión 6 (inicio del bloque de pruebas)
-- **Responsable:** Carlos Ramos Cabañas
+- **Fecha / sesión:** Tras incorporar JaCoCo y durante la sesión 9.
+- **Responsable de mantener el plan:** Carlos Ramos Cabañas.
+- **Seguimiento de Sonar:** Diego, pendiente de coordinación con el equipo.
+- **Objetivo:** Actualizar las métricas, revisar las incidencias y comparar los resultados antes y después de las intervenciones de mantenimiento.
 
 ---
 
-## 10. Resumen
+## 11. Resumen
 
-Ahora mismo los objetivos de calidad del equipo son que el registro de usuarios funcione de forma fiable y repetible desde `main`, mantener la separación por capas y la trazabilidad issue → PR → revisión. La limitación más importante es que el modelo de usuario es provisional y depende de las respuestas del cliente (#15), lo que afecta a las validaciones y al uso del DNI. El 17/10 se identificó como prioridad completar AI-01; la ficha ya está integrada mediante #28. La ampliación #36 está integrada y el código se identifica por `1258bb7`, con 22 pruebas correctas. #16 está cerrada; las tareas adicionales #32 y #33 fueron descartadas, no completadas. Quedan acuerdos de planificación en #34 y aclarar el acta de seguimiento; #35 recoge el seguimiento posterior. Son decisiones o evidencias pendientes, no fallos de código que deban rellenarse por suposición. La nueva petición de preparar un PDF es material de estudio, no evidencia de un ensayo colectivo. Se conserva el historial y no se declara cerrada toda la entrega.
+### 11.1. Resumen de la revisión anterior
+
+Ahora mismo los objetivos de calidad del equipo son que el registro de usuarios funcione de forma fiable y repetible desde `main`, mantener la separación por capas y la trazabilidad issue → PR → revisión.
+
+La limitación más importante es que el modelo de usuario es provisional y depende de las respuestas del cliente (#15), lo que afecta a las validaciones y al uso del DNI.
+
+El 17/10 se identificó como prioridad completar AI-01; la ficha ya está integrada mediante #28. La ampliación #36 está integrada y el código se identifica por `1258bb7`, con 22 pruebas correctas.
+
+#16 está cerrada; las tareas adicionales #32 y #33 fueron descartadas, no completadas. Quedan acuerdos de planificación en #34 y aclarar el acta de seguimiento; #35 recoge el seguimiento posterior.
+
+Son decisiones o evidencias pendientes, no fallos de código que deban rellenarse por suposición. La nueva petición de preparar un PDF es material de estudio, no evidencia de un ensayo colectivo. Se conserva el historial y no se declara cerrada toda la entrega.
+
+### 11.2. Resumen actualizado — S8
+
+Durante la sesión 8 se ha realizado un análisis preliminar de calidad mediante SonarQube sobre el proyecto ForjaBiteCompany.
+
+Se han detectado 14 incidencias, correspondientes a 1 bug y 13 Code Smells. El proyecto presenta una valoración A en seguridad y mantenibilidad, y C en fiabilidad.
+
+El Quality Gate no se supera debido a tres condiciones incumplidas. Se han identificado y priorizado los principales problemas y se han propuesto posibles acciones de mejora para las siguientes sesiones.
+
+La cobertura de código todavía está pendiente de actualizar mediante JaCoCo. El siguiente objetivo será completar el análisis de calidad, seleccionar una intervención para el Hito 3 y comprobar mediante pruebas y un nuevo análisis de Sonar que las mejoras no afectan al funcionamiento del proyecto.
