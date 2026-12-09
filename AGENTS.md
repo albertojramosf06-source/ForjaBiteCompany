@@ -104,7 +104,7 @@ Do not:
 
 Human review is required before integration.
 
-### Skill: Software verification
+### Skill S7 - Software verification
 
 Use when reviewing tests, Maven, Surefire or JaCoCo.
 
