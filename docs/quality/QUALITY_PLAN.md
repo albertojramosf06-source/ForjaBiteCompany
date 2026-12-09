@@ -401,17 +401,21 @@ La selección definitiva de esta incidencia queda pendiente de la aprobación de
 
 ### 9.9. Evidencias del análisis
 
-Las evidencias obtenidas durante la sesión son:
+### 9.9. Evidencias del análisis
 
-- Captura del panel general de SonarQube.
-- Capturas de las incidencias detectadas.
-- Captura de las condiciones incumplidas del Quality Gate.
-- Captura de los Quality Profiles utilizados.
-- Captura de la información general del proyecto.
+| Evidencia | Captura |
+|---|---|
+| Conexión VPN | [Ver captura](evidencias/sonar-s8/01-vpn.png) |
+| Ejecución de Maven y Sonar | [Ver captura](evidencias/sonar-s8/02-maven-sonar.png) |
+| Métricas generales y Quality Gate | [Ver captura](evidencias/sonar-s8/03-overview.png) |
+| Incidencias detectadas I | [Ver captura](evidencias/sonar-s8/04-issues.png) |
+| Incidencias detectadas II | [Ver captura](evidencias/sonar-s8/05-issues.png) |
+| Incidencias detectadas III | [Ver captura](evidencias/sonar-s8/06-issues.png) |
+| Incidencias detectadas IV | [Ver captura](evidencias/sonar-s8/07-issues.png) |
+| Quality Gate y Quality Profiles | [Ver captura](evidencias/sonar-s8/08-project-information.png) |
 
-Queda pendiente incorporar los enlaces a las capturas y conservar la evidencia de ejecución correcta del análisis desde Maven.
-
----
+La captura de ejecución de Maven corresponde a una
+repetición posterior del análisis.
 
 ## 10. Revisión del plan
 
