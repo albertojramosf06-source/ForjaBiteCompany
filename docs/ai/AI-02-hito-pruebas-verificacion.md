@@ -1,8 +1,7 @@
 # AI-02 — Hito 2 · Pruebas y verificación con IA agéntica
 
 Ingeniería del Software II · Laboratorio 2026-2027.
-Registro del 08/12/2026, parte S6 de #43. Se mantienen los apartados de la
-plantilla oficial; S7, revisión de la PR e integración siguen pendientes.
+Registro actualizado el 09/12/2026, correspondiente a S6 y S7 de #43. S7 verificada localmente, pendiente de revisión de la PR e integración.
 
 ## 1. Identificación
 
@@ -135,9 +134,42 @@ José Ramos Fernández en su equipo; la salida de consola está adjunta en la PR
 
 ## 6. Verificación automatizada y cobertura · S7
 
-Pendiente: JaCoCo, interpretación de cobertura, decisión derivada de ella y skill
-S7. No se declara cerrado el Hito 2 ni se inventa un porcentaje de cobertura.
-El build y Surefire de §5 son evidencia disponible, no sustituyen esa parte.
+- **Responsable de S7:** Alejandro.
+- **Fecha:** 09/12/2026.
+- **Rama:** `test/43-hito2-pruebas-ia`.
+
+### Verificación automatizada
+
+- [x] Pruebas ejecutadas correctamente mediante Maven.
+- [x] Build completo reproducible.
+- [x] Informes Surefire generados.
+- [x] Informe de cobertura JaCoCo generado.
+- [x] Cobertura interpretada.
+- [x] Carencia detectada y nueva prueba implementada.
+- [x] TEST_PLAN actualizado.
+- [x] Skill Software verification añadida a AGENTS.md.
+
+### Evidencia de verificación S7
+
+- **Resultado inicial:** 58 pruebas correctas.
+- **Cobertura inicial:** 96 % de instrucciones y 98 % de ramas.
+- **Zona revisada:** UsuarioService, método iniciarSesion.
+- **Carencia detectada:** No se comprobaba el rechazo de contraseñas superiores a 72 bytes durante el inicio de sesión.
+- **Decisión tomada:** Añadir una prueba de integración correspondiente al caso CP-33.
+- **Resultado final:** 59 pruebas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS.
+- **Cobertura final:** 96 % de instrucciones y 100 % de ramas.
+- **Actualización del TEST_PLAN:** Caso CP-33, prueba implementada, resultados de ejecución y decisión sobre cobertura.
+- **Evidencias:** Capturas de Maven, Surefire y JaCoCo, pendientes de adjuntar a la PR #44.
+
+### Decisiones tomadas
+
+Se ha añadido una prueba para comprobar una condición relevante del inicio de sesión detectada mediante JaCoCo, sin modificar el código de producción.
+
+Se ha utilizado ChatGPT como apoyo para interpretar la cobertura, proponer la prueba y preparar la documentación. Alejandro ha aplicado los cambios, ejecutado las comprobaciones y realizado los commits.
+
+El 100 % de cobertura de ramas no garantiza la ausencia de defectos. Quedan pendientes otras mejoras de las pruebas.
+
+S7 verificada localmente, pendiente de revisión e integración.
 
 ## 7. Evidencias
 
@@ -148,7 +180,11 @@ El build y Surefire de §5 son evidencia disponible, no sustituyen esa parte.
 | Diseño y trazabilidad | [TEST_PLAN](../testing/TEST_PLAN.md), CP-32 |
 | Ejecución y defecto deliberado | §5; informes regenerables en target/surefire-reports |
 | Declaración de asistencia | [AI_USAGE](../../AI_USAGE.md) |
-| JaCoCo interpretado | Pendiente S7 |
+| Verificación S7 | Maven y Surefire: 59 pruebas, 0 fallos y 0 errores |
+| JaCoCo antes de la mejora | 96 % de instrucciones y 98 % de ramas |
+| JaCoCo después de la mejora | 96 % de instrucciones y 100 % de ramas |
+| Nueva prueba CP-33 | Commit 0864f79, realizado por Alejandro |
+| Evidencias S7 | Capturas de Maven, Surefire y JaCoCo pendientes de adjuntar a la PR #44 |
 
 ## 8. Conclusión y defensa
 
@@ -157,9 +193,13 @@ propuesta con 8 y 9 después de revisar su limitación. Codex implementó y veri
 los cambios autorizados. Se protege el mínimo y la persistencia esperada, sin
 atribuir autenticidad a datos personales ni ampliar requisitos.
 
-Estado: parte S6 en preparación local para revisión humana. Pendientes S7,
-revisión de la PR e integración. La cobertura todavía no se ha interpretado.
-Sonar y el mantenimiento AI-03 son trabajo separado.
+Durante S7, Alejandro ha configurado JaCoCo, ejecutado las pruebas con Maven y analizado la cobertura con asistencia de ChatGPT.
+
+Se ha detectado una condición sin cubrir en el inicio de sesión y se ha añadido la prueba CP-33. El resultado final es de 59 pruebas correctas, un 96 % de cobertura de instrucciones y un 100 % de cobertura de ramas.
+
+También se ha actualizado el TEST_PLAN y añadido la skill Software verification en AGENTS.md.
+
+Estado: S6 y S7 verificadas localmente, pendientes de revisión final e integración de la PR. Sonar y el mantenimiento AI-03 son trabajo separado.
 
 Regla final: la IA propone y ejecuta comprobaciones; el equipo comprende,
 revisa, decide y conserva la responsabilidad sobre lo entregado.

@@ -403,3 +403,33 @@ errores u omitidas. Producción sin diferencias. Logs en tmp, no versionados.
 
 **Estado:** preparado localmente para revisión; S7/JaCoCo e integración pendientes.
 Detalle: [AI-02](docs/ai/AI-02-hito-pruebas-verificacion.md).
+
+## Hito 2, parte S7 (#43) — 9 de diciembre de 2026
+
+**Participante humano confirmado:** Alejandro.
+
+**Herramienta:** ChatGPT, como asistente para la verificación
+del software en la rama `test/43-hito2-pruebas-ia`.
+
+**Asistencia:** ChatGPT proporcionó instrucciones para configurar
+JaCoCo, interpretar los informes de cobertura y detectar una
+condición sin cubrir en el método iniciarSesion. Propuso la
+prueba CP-33 y ayudó a actualizar TEST_PLAN, AGENTS.md y AI-02.
+
+**Intervención humana:** Alejandro aplicó los cambios manualmente
+en VS Code, ejecutó los comandos de Maven, comprobó los resultados
+y realizó los commits. La skill S7 se añadió después del análisis
+inicial de cobertura.
+
+**Verificación real:** 58 pruebas correctas inicialmente.
+Tras añadir CP-33, se ejecutó `.\mvnw.cmd clean verify`
+con BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
+
+**Cobertura:** 96 % de instrucciones. La cobertura de ramas
+aumentó del 98 % al 100 %. Esto no garantiza la ausencia
+de defectos.
+
+**Estado:** S7 verificada localmente, pendiente de revisión
+e integración. Evidencias pendientes de adjuntar a la PR #44.
+
+Detalle: [AI-02](docs/ai/AI-02-hito-pruebas-verificacion.md).
