@@ -240,7 +240,7 @@ Resultado de S6 (06/12/2026): casos, pruebas y defecto deliberado en el [Plan de
 - **Fecha:** 09/12/2026.
 - **Rama de trabajo:** `docs/sonar-calidad-s8`.
 - **Rama analizada en Sonar:** `main`.
-- **Commit analizado:** - `877f0e1e7ad6fd609839b926d96fbdf9cfc7997`.
+- **Commit analizado:** `877f0e1e7ad6fd609839b926d96bfbdf9cfc7997`.
 - **Project Key:** `ForjaByte-Company`.
 - **Quality Gate:** `PlayTime-Code-Gate`.
 - **Quality Profile Java:** `Perfil_AlquilaYa`.
@@ -323,15 +323,15 @@ No se han realizado modificaciones en el Quality Gate ni en los perfiles de cali
 | Problema detectado | Archivo / localización | Tipo | Prioridad propuesta |
 |---|---|---|---|
 | Expresión regular que puede provocar un desbordamiento de pila con entradas grandes | `UsuarioService.java`, línea 16 | Bug | Alta |
-| Complejidad cognitiva de 20, superior al máximo de 15 | Método de la línea 40 | Code Smell | Alta |
+| Complejidad cognitiva de 20, superior al máximo de 15 | `UsuarioService.java`, método `registrar()` (línea 40) | Code Smell | Alta |
 | Prueba sin aserciones | `RentalPlatformApplicationTests.java`, línea 10 | Code Smell | Alta |
 | Constructor con 8 parámetros, superior al máximo de 7 | `Usuario.java`, línea 50 | Code Smell | Media |
-| Método con 8 parámetros | Método de la línea 40 | Code Smell | Media |
-| Literal `registro` repetido 4 veces | Línea 37 | Code Smell | Media |
-| Literal `error` repetido 4 veces | Línea 54 | Code Smell | Media |
+| Método con 8 parámetros | `UsuarioService.java`, método `registrar()` (línea 40) | Code Smell | Media |
+| Literal `registro` repetido 4 veces | `UsuarioController.java`, línea 37 | Code Smell | Media |
+| Literal `error` repetido 4 veces | `UsuarioController.java`, línea 54 | Code Smell | Media |
 | Lambdas con varias operaciones que pueden lanzar excepciones | `UsuarioServiceTests.java` | Code Smell | Media |
 | Expresión regular con complejidad superior a la permitida | `UsuarioService.java`, línea 16 | Code Smell | Media |
-| Sintaxis mejorable de una expresión regular | Línea 68 | Code Smell | Baja |
+| Sintaxis mejorable de una expresión regular | `UsuarioService.java`, línea 68 | Code Smell | Baja |
 | Uso obsoleto de `Locale` | `UsuarioController.java`, línea 30 | Code Smell | Baja |
 
 Las incidencias repetidas en las pruebas se han agrupado en una misma fila para facilitar su interpretación.
