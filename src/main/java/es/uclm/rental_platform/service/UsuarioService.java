@@ -1,14 +1,15 @@
 package es.uclm.rental_platform.service;
 
-import es.uclm.rental_platform.domain.Usuario;
-import es.uclm.rental_platform.repository.UsuarioRepository;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.Locale; //Añadido nuevo para #12
+import java.util.regex.Pattern;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; //Añadido nuevo para #12
 import org.springframework.stereotype.Service;
 
-import java.nio.charset.StandardCharsets; //Añadido nuevo para #12
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.regex.Pattern;
+import es.uclm.rental_platform.domain.Usuario;
+import es.uclm.rental_platform.repository.UsuarioRepository;
 
 @Service
 public class UsuarioService {
@@ -63,6 +64,20 @@ public class UsuarioService {
             throw new IllegalArgumentException("La contraseña debe tener entre 8 y 72 caracteres.");
         }
 
+        paisEmisor = validarDocumento(tipoDocumento, paisEmisor, numeroDocumento);
+
+        if (usuarioRepository.existsByEmailIgnoreCase(email)) {
+            throw new IllegalArgumentException("Ya existe un usuario con ese email.");
+        }
+        if (usuarioRepository.existsByTipoDocumentoAndPaisEmisorAndNumeroDocumento(
+                tipoDocumento, paisEmisor, numeroDocumento)) {
+            throw new IllegalArgumentException("Ya existe un usuario con ese documento y país emisor.");
+        }
+        return usuarioRepository.saveAndFlush(
+                            new Usuario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento, rol, //Añadido para #11 rol
+                                    passwordEncoder.encode(contrasena))); //Añadido nuevo para #12
+    }
+        private String validarDocumento(String tipoDocumento, String paisEmisor, String numeroDocumento) {
         if ("DNI".equals(tipoDocumento)) {
             paisEmisor = "ES";
             if (!numeroDocumento.matches("[0-9]{8}[A-Z]")
@@ -85,18 +100,9 @@ public class UsuarioService {
         } else {
             throw new IllegalArgumentException("Selecciona DNI español o pasaporte.");
         }
-
-        if (usuarioRepository.existsByEmailIgnoreCase(email)) {
-            throw new IllegalArgumentException("Ya existe un usuario con ese email.");
-        }
-        if (usuarioRepository.existsByTipoDocumentoAndPaisEmisorAndNumeroDocumento(
-                tipoDocumento, paisEmisor, numeroDocumento)) {
-            throw new IllegalArgumentException("Ya existe un usuario con ese documento y país emisor.");
-        }
-        return usuarioRepository.saveAndFlush(
-                            new Usuario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento, rol, //Añadido para #11 rol
-                                    passwordEncoder.encode(contrasena))); //Añadido nuevo para #12
+        return paisEmisor;
     }
+
 
     //Añadido nuevo para #12
     public Usuario iniciarSesion(String email, String contrasena) {
