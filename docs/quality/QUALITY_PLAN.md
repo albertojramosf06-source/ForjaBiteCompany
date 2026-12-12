@@ -1,10 +1,5 @@
 # Plan de Calidad — Versión inicial
 
-> **S8 · 12/12/2026.** La [línea base con JaCoCo](evidencias/sonar-s8/README.md)
-> complementa el análisis preliminar de la [PR #45](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/45).
-> En `04a014b`, Sonar registró un 94,9 % de cobertura global. El Quality Gate sigue
-> en **Failed**. Esta medición precede al mantenimiento de la [issue #46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46).
-
 > **Objetivo:** definir de forma preliminar qué entendemos por calidad en el proyecto, qué problemas, limitaciones y deuda técnica conocemos y qué acciones se irán realizando durante su evolución.
 
 Esta versión inicial se prepara antes de la entrega intermedia con carácter formativo. **El Plan de Calidad se evaluará íntegramente en la entrega final**, una vez incorporadas las evidencias de Sonar y la evolución del proyecto.
@@ -24,6 +19,11 @@ Esta versión inicial se prepara antes de la entrega intermedia con carácter fo
 > (PR #39, aprobada por Alberto el 02/12). Se incorporan las pruebas: casos,
 > pruebas implementadas, defecto deliberado y pruebas débiles en el
 > [Plan de Pruebas](../testing/TEST_PLAN.md) (#41). Se conservan las fechas y resultados anteriores.
+
+> **S8 · 12/12/2026.** La [línea base con JaCoCo](evidencias/sonar-s8/README.md)
+> complementa el análisis preliminar de la [PR #45](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/45).
+> En `04a014b`, Sonar registró un 94,9 % de cobertura global. El Quality Gate sigue
+> en **Failed**. Esta medición precede al mantenimiento de la [issue #46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46).
 
 ## 1. Identificación
 
@@ -250,7 +250,8 @@ Resultado de S6 (06/12/2026): casos, pruebas y defecto deliberado en el [Plan de
 - **Quality Gate:** `PlayTime-Code-Gate`.
 - **Quality Profile Java:** `Perfil_AlquilaYa`.
 - **Quality Profile XML:** `Sonar way`.
-- **Estado del análisis:** Preliminar, pendiente de incorporar la cobertura de JaCoCo.
+- **Estado del análisis:** Preliminar (09/12/2026, sin cobertura). La línea base con la cobertura de JaCoCo es la del 12/12/2026 (#49), en 9.3.
+- **Actualización del 12/12/2026:** Carlos, a partir de las revisiones de Jorge y Alberto en la #45.
 
 ---
 
@@ -273,33 +274,37 @@ Se utilizó el nombre completo del plugin debido a que Maven no encontraba el pr
 
 La autenticación se realizó mediante la variable de entorno `SONAR_TOKEN`, sin incluir credenciales en el repositorio.
 
+Desde la #49 el plugin y la configuración de Sonar están en el `pom.xml`, así que los siguientes análisis se lanzan con `.\mvnw.cmd clean verify` y `.\mvnw.cmd sonar:sonar` ([procedimiento](evidencias/sonar-s8/README.md)). El análisis publica en el panel compartido: hay que coordinarlo con el equipo.
+
 ---
 
 ### 9.3. Resultados del análisis de calidad
 
-| Indicador | Análisis anterior | Análisis actual |
-|---|---|---|
-| Quality Gate | FAILED | FAILED |
-| Seguridad | A | A |
-| Fiabilidad | C | C |
-| Mantenibilidad | A | A |
-| Bugs | 1 | 1 |
-| Code Smells | 8 | 13 |
-| Incidencias totales | 9 | 14 |
-| Incidencias de seguridad | 0 | 0 |
-| Security Hotspots | 0 | 0 |
-| Cobertura registrada | 0,0 % | 0,0 % |
-| Duplicación | 0,0 % | 0,0 % |
-| Incidencias aceptadas | 0 | 0 |
-| Condiciones incumplidas | 1 | 3 |
-| Líneas de código | No registrado | 409 |
-| Esfuerzo estimado | No registrado | 2 h 30 min |
+| Indicador | 18/11/2026 13:48 (commit no registrado) | 09/12/2026 (`877f0e1`, Diego) | 12/12/2026 (`04a014b`, Jorge, con JaCoCo) |
+|---|---|---|---|
+| Quality Gate | FAILED | FAILED | FAILED |
+| Seguridad | A | A | A |
+| Fiabilidad | C | C | C |
+| Mantenibilidad | A | A | A |
+| Bugs | 1 | 1 | 1 |
+| Code Smells | 8 | 13 | 13 |
+| Incidencias totales | 9 | 14 | 14 |
+| Incidencias de seguridad | 0 | 0 | 0 |
+| Security Hotspots | 0 | 0 | 0 |
+| Cobertura registrada | 0,0 % | 0,0 % | 94,9 % |
+| Duplicación | 0,0 % | 0,0 % | 0,0 % |
+| Incidencias aceptadas | 0 | 0 | 0 |
+| Condiciones incumplidas | 1 | 3 | 3 |
+| Líneas de código | No registrado | 409 | 524 |
+| Esfuerzo estimado | No registrado | 2 h 30 min | No registrado |
 
 En el análisis actual se han detectado 14 incidencias, de las cuales una corresponde a un problema de fiabilidad y las otras 13 están relacionadas con la mantenibilidad del código.
 
-Respecto al análisis anterior, han aumentado los Code Smells de 8 a 13. Esta comparación corresponde a versiones diferentes del proyecto y no a una intervención de mantenimiento aislada.
+El análisis del 18/11/2026 sale del historial de Sonar ([captura 11](evidencias/sonar-s8/11-historial.jpg)); su commit no está registrado. Del 18/11 al 09/12 los Code Smells pasan de 8 a 13. Esta comparación corresponde a versiones diferentes del proyecto y no a una intervención de mantenimiento aislada.
 
-La cobertura registrada es del 0,0 %, pero este resultado es provisional debido a que todavía no se ha configurado la importación del informe de JaCoCo.
+El 09/12 la cobertura registrada era del 0,0 % porque Sonar todavía no importaba el informe de JaCoCo. El 12/12 (#49) ya lo importa y registra un 94,9 %; las incidencias no cambian (14 en los dos análisis).
+
+Las líneas de código pasan de 409 («Project Information», [captura 08](evidencias/sonar-s8/08-project-information.png)) a 524 ([captura 09](evidencias/sonar-s8/09-cobertura-global.jpg)) sin cambios en el código de producción entre `877f0e1` y `04a014b`. La diferencia no está explicada: puede deberse a la versión del scanner o a los archivos incluidos en el análisis.
 
 ---
 
@@ -321,23 +326,25 @@ El Quality Profile establece las reglas que se aplican durante el análisis del 
 
 No se han realizado modificaciones en el Quality Gate ni en los perfiles de calidad para alterar los resultados obtenidos.
 
+El 12/12 (#49) siguen incumpliéndose las mismas tres condiciones.
+
 ---
 
 ### 9.5. Incidencias detectadas y priorización
 
-| Problema detectado | Archivo / localización | Tipo | Prioridad propuesta |
-|---|---|---|---|
-| Expresión regular que puede provocar un desbordamiento de pila con entradas grandes | `UsuarioService.java`, línea 16 | Bug | Alta |
-| Complejidad cognitiva de 20, superior al máximo de 15 | `UsuarioService.java`, método `registrar()` (línea 40) | Code Smell | Alta |
-| Prueba sin aserciones | `RentalPlatformApplicationTests.java`, línea 10 | Code Smell | Alta |
-| Constructor con 8 parámetros, superior al máximo de 7 | `Usuario.java`, línea 50 | Code Smell | Media |
-| Método con 8 parámetros | `UsuarioService.java`, método `registrar()` (línea 40) | Code Smell | Media |
-| Literal `registro` repetido 4 veces | `UsuarioController.java`, línea 37 | Code Smell | Media |
-| Literal `error` repetido 4 veces | `UsuarioController.java`, línea 54 | Code Smell | Media |
-| Lambdas con varias operaciones que pueden lanzar excepciones | `UsuarioServiceTests.java` | Code Smell | Media |
-| Expresión regular con complejidad superior a la permitida | `UsuarioService.java`, línea 16 | Code Smell | Media |
-| Sintaxis mejorable de una expresión regular | `UsuarioService.java`, línea 68 | Code Smell | Baja |
-| Uso obsoleto de `Locale` | `UsuarioController.java`, línea 30 | Code Smell | Baja |
+| Regla | Problema detectado | Archivo / localización | Tipo | Prioridad propuesta |
+|---|---|---|---|---|
+| `java:S5998` | Expresión regular que puede provocar un desbordamiento de pila con entradas grandes | `UsuarioService.java`, línea 16 | Bug | Alta |
+| `java:S3776` | Complejidad cognitiva de 20, superior al máximo de 15 | `UsuarioService.java`, método `registrar()` (línea 40) | Code Smell | Alta |
+| `java:S2699` | Prueba sin aserciones | `RentalPlatformApplicationTests.java`, línea 10 | Code Smell | Baja (ver decisión en 9.6) |
+| `java:S107` | Constructor con 8 parámetros, superior al máximo de 7 | `Usuario.java`, línea 50 | Code Smell | Media |
+| `java:S107` | Método con 8 parámetros | `UsuarioService.java`, método `registrar()` (línea 40) | Code Smell | Media |
+| `java:S1192` | Literal `registro` repetido 4 veces | `UsuarioController.java`, línea 37 | Code Smell | Media |
+| `java:S1192` | Literal `error` repetido 4 veces | `UsuarioController.java`, línea 54 | Code Smell | Media |
+| `java:S5778` | Lambdas con varias operaciones que pueden lanzar excepciones (4 incidencias) | `UsuarioServiceTests.java`, líneas 99, 101, 107 y 109 | Code Smell | Media |
+| `java:S5843` | Expresión regular con complejidad superior a la permitida | `UsuarioService.java`, línea 16 | Code Smell | Media |
+| `java:S6353` | Sintaxis mejorable de una expresión regular | `UsuarioService.java`, línea 68 | Code Smell | Baja |
+| `java:S1874` | Uso obsoleto de `Locale` | `UsuarioController.java`, línea 30 | Code Smell | Baja |
 
 Las incidencias repetidas en las pruebas se han agrupado en una misma fila para facilitar su interpretación.
 
@@ -349,36 +356,44 @@ La distribución de las incidencias de mantenibilidad es:
 
 Se propone dar prioridad a los problemas que puedan afectar al funcionamiento del registro de usuarios, a la comprensión del código y a la calidad de las pruebas.
 
-Las prioridades propuestas deberán ser revisadas por el equipo antes de realizar modificaciones. Los identificadores exactos de las reglas y las localizaciones que no se muestran completamente en las capturas quedan pendientes de confirmar.
+Las reglas se identifican por el mensaje de cada incidencia en las capturas 04 a 07. Las líneas corresponden al commit analizado (`877f0e1`). Las decisiones sobre cada incidencia están en 9.6.
 
 ---
 
-### 9.6. Propuestas de mejora
+### 9.6. Registro de incidencias y decisiones
 
-| Problema | Acción propuesta | Estado |
-|---|---|---|
-| Riesgo de desbordamiento de pila | Revisar la expresión regular y comprobar su funcionamiento con entradas válidas, inválidas y largas | Pendiente |
-| Complejidad cognitiva elevada | Dividir el método en métodos más pequeños y con responsabilidades claras | Pendiente |
-| Exceso de parámetros | Valorar una agrupación de los datos que facilite la comprensión del código | Pendiente |
-| Literales repetidos | Utilizar constantes para evitar repeticiones | Pendiente |
-| Prueba sin aserciones | Revisar el objetivo de la prueba e incorporar una comprobación significativa si procede | Pendiente |
-| Lambdas complejas en las pruebas | Separar las operaciones y comprobar específicamente la excepción esperada | Pendiente |
-| Uso de elementos obsoletos | Sustituirlos por alternativas adecuadas, comprobando que se mantiene el comportamiento | Pendiente |
-| Cobertura de código | Configurar JaCoCo, generar su informe XML y repetir el análisis de Sonar | Pendiente |
+| Regla | Problema (por qué aparece) | Impacto | Propuesta | Decisión | Evidencia | Resultado | Responsable |
+|---|---|---|---|---|---|---|---|
+| `java:S5998` | La expresión del email (línea 16) tiene una repetición que puede desbordar la pila con entradas muy grandes | Fiabilidad. Riesgo real bajo: el email se limita a 255 caracteres antes de aplicar la expresión (`comprobarLongitud`, línea 54) | Revisar la expresión y comprobarla con entradas válidas, inválidas y largas | Modificar: no se corrige en S8 porque el límite de longitud acota el riesgo. Se valora junto con `java:S5843` después del Hito 3 | Captura 04; `UsuarioService`, líneas 54 y 58 | Abierta | Equipo |
+| `java:S3776` | `registrar()` (línea 40) concentra todas las validaciones con `if` anidados y secuencias de `\|\|` | Mantenibilidad alta: el método es difícil de leer y de cambiar, y lo usan inquilinos y propietarios | Dividir el método en métodos más pequeños | Aceptar: es la intervención del Hito 3 | Capturas 04 y 05; [#46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46), [#47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) | En curso (Hito 3) | Diego |
+| `java:S2699` | `contextLoads` (línea 10) no tiene aserciones | Bajo: es una prueba de arranque, falla si el contexto de Spring no carga | Añadir una comprobación si aporta valor | Rechazar: se mantiene como prueba de arranque, como decide el [TEST_PLAN §7](../testing/TEST_PLAN.md) | Captura 06; TEST_PLAN §7 y §10.4 | Justificada, sin cambios | Carlos |
+| `java:S107` | El constructor de `Usuario` (línea 50) y `registrar()` (línea 40) reciben 8 parámetros | Mantenibilidad media | Agrupar los datos en un objeto | Modificar: se pospone, porque agrupar los datos es un cambio de diseño mayor (la alternativa A del Hito 3, descartada por su alcance). Queda como deuda conocida | Capturas 04 y 05; AI-03 | Abierta | Equipo |
+| `java:S1192` | Los literales `"registro"` (línea 37) y `"error"` (línea 54) se repiten 4 veces en `UsuarioController` | Mantenibilidad media: cambiar un nombre obliga a tocar varios sitios | Usar constantes | Aceptar: corrección sencilla, pendiente; no se hace en S8 | Captura 06 | Abierta | Equipo |
+| `java:S5778` | 4 lambdas de `assertThrows` en `UsuarioServiceTests` (líneas 99, 101, 107 y 109) calculan el dato dentro (`"a".repeat(...)`) además de llamar al servicio | Bajo: aquí `repeat` no lanza excepciones, pero la prueba queda menos clara | Sacar el dato a una variable antes del `assertThrows` | Aceptar: pendiente, recogida en el [TEST_PLAN §10.4](../testing/TEST_PLAN.md) | Capturas 06 y 07 | Abierta | Carlos |
+| `java:S5843` | La expresión del email (línea 16) tiene una complejidad de 21, por encima de 20 | Mantenibilidad media: difícil de leer y revisar | Simplificar la expresión | Modificar: se trata junto con `java:S5998`, que afecta a la misma expresión, después del Hito 3 | Captura 04 | Abierta | Equipo |
+| `java:S6353` | La expresión del DNI (línea 68) usa `[0-9]` en lugar de `\d` | Bajo: legibilidad | Usar `\d` | Aceptar: cambio sencillo, pendiente | Captura 05 | Abierta | Equipo |
+| `java:S1874` | `new Locale("", codigo)` (línea 30) está obsoleto en versiones recientes de Java | Bajo: hoy funciona | Sustituirlo por una alternativa no obsoleta | Modificar: `Locale.of` no existe en Java 17, la versión del proyecto; si se corrige, con `new Locale.Builder().setRegion(codigo).build()`. Pendiente | Captura 05 | Abierta | Equipo |
+| Cobertura (sin regla) | Sonar registraba un 0,0 % porque no importaba el informe de JaCoCo | No permitía relacionar la calidad con las pruebas | Configurar JaCoCo e importar su XML en Sonar | Aceptar | Capturas 09 a 12; [#44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44), [#49](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/49) | Resuelta el 12/12/2026: 94,9 % | Alejandro y Jorge |
+
+**Decisión de S8:** no se corrige ninguna incidencia en esta sesión; la S8 (diap. 25) plantea la corrección solo «si se corrige». La comparación antes/después se hará en el Hito 3 (#46), con la medición del 12/12/2026 como punto de partida.
 
 No se han realizado correcciones sobre el código durante este análisis preliminar. Las acciones propuestas tienen como objetivo orientar las siguientes actividades de mantenimiento.
 
 Se ha utilizado ChatGPT como apoyo para interpretar los resultados, proponer prioridades y redactar la actualización del Plan de Calidad. Las propuestas deberán ser revisadas y aprobadas por el equipo.
 
+En la actualización del 12/12/2026, Claude identificó las reglas a partir de los mensajes de las capturas, ahí lo que hice (carlos) fue revisarlo todo y con ayuda de Claude decidimos las decisiones del registro.
+
 ---
 
 ### 9.7. Preparación del Hito 3
 
-Como posible candidato para el Hito 3 se propone la incidencia relacionada con la complejidad cognitiva del método situado en la línea 40.
+Para el Hito 3 se ha seleccionado la complejidad cognitiva de `UsuarioService.registrar()` (`java:S3776`, línea 40): [issue #46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46) y [PR #47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47), con la ficha AI-03.
 
 Sonar indica que el método presenta una complejidad cognitiva de 20, cuando el máximo establecido es de 15.
 
 La intervención consistiría en estudiar la división del método en otros más pequeños, facilitando su comprensión y mantenimiento sin modificar el comportamiento de la aplicación.
+
+En la AI-03 ya están el diagnóstico humano de Alberto, el análisis del agente y una decisión preliminar (alternativa B: extraer la validación del documento a un método propio), pendiente de que la confirme Diego, responsable del Hito 3. La medición de partida es la del 12/12/2026 (`04a014b`, #49).
 
 Antes de realizar esta intervención será necesario:
 
@@ -391,7 +406,7 @@ Antes de realizar esta intervención será necesario:
 - Repetir el análisis de Sonar.
 - Comparar los resultados anteriores y posteriores.
 
-La selección definitiva de esta incidencia queda pendiente de la aprobación del equipo.
+La incidencia está seleccionada (#46); el plan final queda pendiente de aprobación en la AI-03.
 
 ---
 
@@ -403,13 +418,14 @@ La selección definitiva de esta incidencia queda pendiente de la aprobación de
 | Ejecutar el análisis preliminar | Diego | Hecho |
 | Obtener las métricas de calidad | Diego | Hecho |
 | Identificar las principales incidencias | Diego | Hecho |
-| Actualizar el Plan de Calidad | Diego | En revisión |
+| Actualizar el Plan de Calidad | Diego y Carlos | En revisión (#45) |
 | Incorporar las evidencias al repositorio | Diego | Hecho |
-| Configurar JaCoCo | Responsable por confirmar | Pendiente |
-| Repetir el análisis con cobertura | Equipo / Diego | Pendiente |
-| Revisar y aprobar las prioridades propuestas | Equipo | Pendiente |
-| Seleccionar la intervención del Hito 3 | Equipo | Pendiente |
-| Comparar resultados antes y después del mantenimiento | Equipo | Pendiente |
+| Configurar JaCoCo | Alejandro | Hecho (#44, 09/12/2026) |
+| Repetir el análisis con cobertura | Jorge | Hecho (#49, 12/12/2026): 94,9 % |
+| Revisar y aprobar las prioridades propuestas | Equipo | Decisiones propuestas en 9.6, pendientes de aprobación en la revisión de la #45 |
+| Seleccionar la intervención del Hito 3 | Equipo | Hecho: #46 (complejidad cognitiva de `registrar()`) |
+| Comparar resultados antes y después del mantenimiento | Equipo | Pendiente: en el Hito 3 (#46) |
+| Relacionar Sonar con las pruebas (TEST_PLAN §10.4) | Carlos | Hecho (#45) |
 
 ---
 
@@ -426,6 +442,11 @@ La selección definitiva de esta incidencia queda pendiente de la aprobación de
 | Incidencias detectadas III | [Ver captura](evidencias/sonar-s8/06-issues.png) |
 | Incidencias detectadas IV | [Ver captura](evidencias/sonar-s8/07-issues.png) |
 | Quality Gate y Quality Profiles | [Ver captura](evidencias/sonar-s8/08-project-information.png) |
+| Cobertura global (12/12) | [Ver captura](evidencias/sonar-s8/09-cobertura-global.jpg) |
+| Cobertura por archivo (12/12) | [Ver captura](evidencias/sonar-s8/10-detalle-cobertura.jpg) |
+| Historial de análisis | [Ver captura](evidencias/sonar-s8/11-historial.jpg) |
+| Evolución de la cobertura | [Ver captura](evidencias/sonar-s8/12-evolucion-cobertura.jpg) |
+| Procedimiento del análisis con cobertura | [Ver README](evidencias/sonar-s8/README.md) |
 
 La captura de ejecución de Maven corresponde a una
 repetición posterior del análisis.
@@ -456,11 +477,17 @@ Este documento debe actualizarse cuando:
 - **Actividad:** Análisis preliminar de calidad con SonarQube y actualización del Plan de Calidad.
 - **Estado:** Pendiente de revisión e integración mediante Pull Request.
 
+### Actualización del 12/12/2026
+
+- **Responsable de la actualización:** Carlos.
+- **Actividad:** Línea base con cobertura (#49), registro de incidencias con reglas y decisiones, Hito 3 (#46, #47) y TEST_PLAN §10.4, según las revisiones de Jorge y Alberto.
+- **Estado:** Pendiente de revisión en la #45.
+
 Revisión hecha en S6 (06/12/2026, Carlos): se incorporan las pruebas (#41).
 
 ### Próxima revisión prevista
 
-- **Fecha / sesión:** Tras incorporar JaCoCo y durante la sesión 9.
+- **Fecha / sesión:** Tras la intervención del Hito 3 (S9), con un nuevo análisis de Sonar.
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas.
 - **Seguimiento de Sonar:** Diego, pendiente de coordinación con el equipo.
 - **Objetivo:** Actualizar las métricas, revisar las incidencias y comparar los resultados antes y después de las intervenciones de mantenimiento.
@@ -491,4 +518,4 @@ Se han detectado 14 incidencias, correspondientes a 1 bug y 13 Code Smells. El p
 
 El Quality Gate no se supera debido a tres condiciones incumplidas. Se han identificado y priorizado los principales problemas y se han propuesto posibles acciones de mejora para las siguientes sesiones.
 
-La cobertura de código todavía está pendiente de actualizar mediante JaCoCo. El siguiente objetivo será completar el análisis de calidad, seleccionar una intervención para el Hito 3 y comprobar mediante pruebas y un nuevo análisis de Sonar que las mejoras no afectan al funcionamiento del proyecto.
+El 12/12/2026 (#49) Sonar ya importa la cobertura de JaCoCo (94,9 %) y el Quality Gate sigue en Failed por las mismas tres condiciones. Cada incidencia tiene regla, decisión y responsable (9.6). En S8 no se corrige ninguna: la intervención es el Hito 3 (#46), que se comparará con esta medición.
