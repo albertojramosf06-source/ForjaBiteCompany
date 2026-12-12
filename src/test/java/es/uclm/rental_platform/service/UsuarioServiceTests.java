@@ -41,16 +41,23 @@ class UsuarioServiceTests {
     @Test
     void rechazarCadaCampoObligatorioVacio() {
         String[] valoresVacios = {null, "", "   "};
+        //De la S6
+        String mensaje = "Todos los campos son obligatorios.";
 
         for (String valorVacio : valoresVacios) {
-            assertThrows(IllegalArgumentException.class, () ->
+            //De la S6
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarUsuario(valorVacio, "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarUsuario("ana@example.com", valorVacio, "García", "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarUsuario("ana@example.com", "Ana", valorVacio, "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarUsuario("ana@example.com", "Ana", "García", "DNI", "ES", valorVacio, CONTRASENA));
+            assertEquals(mensaje, error.getMessage());
         }
 
         assertEquals(0, usuarioRepository.count());
@@ -276,6 +283,42 @@ class UsuarioServiceTests {
         assertEquals(2, usuarioRepository.count());
     }
 
+    @Test
+    void rechazarContrasenaDeSieteCaracteresSinGuardarUsuario() {
+        String contrasena = "abcdefg";
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
+                        "DNI", "ES", "12345678Z", contrasena));
+
+        assertEquals("La contraseña debe tener entre 8 y 72 caracteres.", error.getMessage());
+        assertEquals(0, usuarioRepository.count());
+    }
+
+    @Test
+    void aceptarContrasenaDeOchoCaracteresYRecuperarUsuario() {
+        Usuario usuario = usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
+                "DNI", "ES", "12345678Z", "abcdefgh");
+
+        assertNotNull(usuario.getId());
+        Usuario recuperado = usuarioRepository.findById(usuario.getId()).orElseThrow();
+        assertEquals("ana@example.com", recuperado.getEmail());
+        assertEquals("INQUILINO", recuperado.getRol());
+        assertEquals(1, usuarioRepository.count());
+    }
+
+    @Test
+    void aceptarContrasenaDeNueveCaracteresYRecuperarUsuario() {
+        Usuario usuario = usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
+                "DNI", "ES", "12345678Z", "abcdefghi");
+
+        assertNotNull(usuario.getId());
+        Usuario recuperado = usuarioRepository.findById(usuario.getId()).orElseThrow();
+        assertEquals("ana@example.com", recuperado.getEmail());
+        assertEquals("INQUILINO", recuperado.getRol());
+        assertEquals(1, usuarioRepository.count());
+    }
+
     //Añadido nuevo para #12
     @Test
     void iniciarSesionConCredencialesCorrectas() {
@@ -302,6 +345,17 @@ class UsuarioServiceTests {
 
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
                 usuarioService.iniciarSesion("ana@example.com", "otraContrasena"));
+
+        assertEquals("El email o la contraseña no son correctos.", error.getMessage());
+    }
+
+    @Test
+    void rechazarContrasenaDemasiadoLargaAlIniciarSesion() {
+        usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
+                "DNI", "ES", "12345678Z", "a".repeat(72));
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> usuarioService.iniciarSesion("ana@example.com", "a".repeat(73)));
 
         assertEquals("El email o la contraseña no son correctos.", error.getMessage());
     }
