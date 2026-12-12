@@ -1,7 +1,7 @@
 # AI-02 — Hito 2 · Pruebas y verificación con IA agéntica
 
 Ingeniería del Software II · Laboratorio 2026-2027.
-Registro actualizado el 09/12/2026, correspondiente a S6 y S7 de #43. S7 verificada localmente, pendiente de revisión de la PR e integración.
+Cierre documental del Hito 2 (12/12/2026). El 09/12/2026 se integraron en `main` el plan inicial y las pruebas de #41 mediante la [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) (`e71ed9b`) y la ampliación de #43 con JaCoCo mediante la [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) (`edb89fe`).
 
 ## 1. Identificación
 
@@ -169,7 +169,7 @@ Se ha utilizado ChatGPT como apoyo para interpretar la cobertura, proponer la pr
 
 El 100 % de cobertura de ramas no garantiza la ausencia de defectos. Quedan pendientes otras mejoras de las pruebas.
 
-S7 verificada localmente, pendiente de revisión e integración.
+Estos resultados corresponden a la ejecución local previa a la integración de #44.
 
 ### Revisión y mejora humana de CP-33
 
@@ -207,7 +207,7 @@ Se ha detectado una condición sin cubrir en el inicio de sesión y se ha añadi
 
 También se ha actualizado el TEST_PLAN y añadido la skill Software verification en AGENTS.md.
 
-Estado: S6 y S7 verificadas localmente, pendientes de revisión final e integración de la PR. Sonar y el mantenimiento AI-03 son trabajo separado.
+El 12/12/2026, Codex repitió `.\mvnw.cmd clean verify` sobre `main` en `edb89fe`. Las 59 pruebas pasaron sin errores ni omisiones. JaCoCo registró 56 de 56 ramas cubiertas. La comprobación de la cobertura importada en Sonar corresponde a S8.
 
 Regla final: la IA propone y ejecuta comprobaciones; el equipo comprende,
 revisa, decide y conserva la responsabilidad sobre lo entregado.
