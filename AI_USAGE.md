@@ -446,3 +446,17 @@ de defectos.
 **Estado:** S7 verificada localmente y revisada por un compañero, pendiente de integración.
 
 **Evidencias:** [Capturas finales de Maven y JaCoCo en la PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637).
+
+## Cierre de S8 (#45) y revisión de PR  12 de diciembre de 2026
+
+**Responsable:** Carlos Ramos Cabañas.
+
+**Herramienta:** Claude, como asistente. Leyó el repositorio público para saber los cambios de mis compañeros y los que faltaba; y las capturas de Sonar de la #45 y la #49; no subió cambios, ni tiene permisos. No pudo ejecutar Maven, así que todas las ejecuciones son mias.
+
+**En qué ayudó la IA:** usé Claude como apoyo. En la #45 me ayudó a relacionar los mensajes de las capturas de Sonar con sus reglas, me propuso una decisión para cada incidencia del §9.6 del Plan de Calidad y me ayudó a unir la versión de Diego con la de `main` (#49). Para el §10.4 del TEST_PLAN me indicó, a partir del código, a qué corresponden las 10 líneas sin cubrir.
+
+**Qué hice yo:** la decisión final de cada incidencia del §9.6 y de las pruebas que quedan pendientes en el TEST_PLAN es mía. Revisé la #48 y pedí cambios (§9 del TEST_PLAN y rama documental), y probé la #49 en su rama antes de aprobarla e integrarla. Acordé con Diego terminar la #45, hice el merge de `main` en su rama, ejecuté las pruebas, comprobé en el informe de JaCoCo que las líneas sin cubrir por paquete (6, 2 y 2) coinciden con el §10.4 y revisé los documentos antes de cada commit. No se ha cambiado código ni pruebas.
+
+**Verificación:** `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas; JaCoCo: 23 de 612 instrucciones, 0 de 56 ramas y 10 líneas sin cubrir. En este cierre no se ha lanzado `sonar:sonar`.
+
+**Pendiente:** que otro integrante revise la #45; revisar la #47 (Hito 3); las incidencias aceptadas del §9.6 y las pruebas pendientes del §7 del TEST_PLAN.
