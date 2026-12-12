@@ -1,5 +1,10 @@
 # Plan de Calidad — Versión inicial
 
+> **S8 · 12/12/2026.** La [línea base con JaCoCo](evidencias/sonar-s8/README.md)
+> complementa el análisis preliminar de la [PR #45](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/45).
+> En `04a014b`, Sonar registró un 94,9 % de cobertura global. El Quality Gate sigue
+> en **Failed**. Esta medición precede al mantenimiento de la [issue #46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46).
+
 > **Objetivo:** definir de forma preliminar qué entendemos por calidad en el proyecto, qué problemas, limitaciones y deuda técnica conocemos y qué acciones se irán realizando durante su evolución.
 
 Esta versión inicial se prepara antes de la entrega intermedia con carácter formativo. **El Plan de Calidad se evaluará íntegramente en la entrega final**, una vez incorporadas las evidencias de Sonar y la evolución del proyecto.
