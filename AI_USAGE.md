@@ -1,6 +1,20 @@
 # Registro de uso de IA
 Este documento recoge los usos relevantes de inteligencia artificial realizados durante el proyecto.
 
+## S8 · Importación de cobertura en SonarQube — 12/12/2026
+
+Jorge pidió comprobar si el equipo ya había conectado JaCoCo y Sonar, completar
+la conexión y guardar evidencias para el Hito 3. Codex revisó las ramas publicadas,
+la configuración de Alejandro en #44, el análisis preliminar de Diego en #45 y
+las diapositivas 11 y 12 de S8. Se reutilizó el informe de JaCoCo existente.
+
+Codex configuró Maven, ejecutó la verificación y preparó el escaneo. Jorge
+introdujo el token en su equipo. Codex comprobó el registro de importación y
+el panel del servidor, guardó las capturas y preparó la PR a petición de Jorge.
+La [evidencia de S8](docs/quality/evidencias/sonar-s8/README.md) distingue la
+cobertura local de la global y recoge las condiciones que siguen fallando.
+Queda pendiente la revisión humana de los cambios.
+
 ## Publicación de la revisión conjunta — 20 de octubre de 2026
 
 Jorge autoriza expresamente guardar y subir todo el paquete revisado y abrir una
