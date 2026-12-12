@@ -5,7 +5,10 @@ Esta ficha documenta el Hito 3 de IA agéntica, centrado en una intervención de
 
 El hito parte de la línea base de calidad y las incidencias priorizadas en S8, se desarrolla principalmente durante S9 (mantenimiento, evolución y refactorización) y deja evidencias preparadas para su auditoría y cierre en S10.
 
-El objetivo no es “poner Sonar en verde”, sino demostrar que el equipo selecciona un problema real, realiza un diagnóstico humano previo, contrasta después la propuesta del agente, aprueba conscientemente una intervención, la verifica mediante regresión y compara evidencias antes/después.
+El objetivo es seleccionar un problema real de calidad,
+justificar la intervención de mantenimiento, aplicar la
+refactorización y verificar mediante pruebas de regresión
+que se conserva el comportamiento funcional.
 
 1. Identificación
 - Equipo / empresa: ForjaBiteCompany.
