@@ -66,5 +66,80 @@ y ramas obtenidos en S7 tras la refactorización del Hito 3.
 Quedan 10 líneas sin cubrir. La cobertura obtenida no
 garantiza la ausencia de defectos.
 
-La comprobación del arranque de la aplicación y la
-revisión final de calidad se realizarán a continuación.
+## 4. Verificación funcional
+
+La aplicación se ha ejecutado mediante:
+
+`.\mvnw.cmd spring-boot:run`
+
+El servidor Tomcat ha arrancado correctamente en el
+puerto 8080 en 4,703 segundos.
+
+| Comprobación | Resultado |
+|---|---|
+| Acceso a la página principal | Correcto |
+| Registro de usuarios | Correcto |
+| Selector de documento DNI | Correcto |
+| Rechazo de DNI incorrecto | Correcto |
+| Registro de propietarios | Correcto |
+| Inicio de sesión válido | Correcto |
+| Rechazo de credenciales incorrectas | Correcto |
+| Detención de la aplicación | Correcto |
+
+Las comprobaciones se han realizado manualmente desde
+el navegador. No se han detectado defectos en los
+casos comprobados.
+
+## 5. Verificación de calidad con SonarQube
+
+Se ha accedido al servidor SonarQube de la UCLM
+mediante la VPN GlobalProtect.
+
+Se ha consultado el análisis realizado por Alberto
+el 13/12/2026 a las 17:41, correspondiente al commit
+ffe1a8a según la documentación del equipo.
+
+No se ha ejecutado un nuevo análisis ni se han
+modificado las reglas de calidad.
+
+| Indicador | Resultado |
+|---|---|
+| Cobertura global | 94,9 % |
+| Cobertura del código nuevo | 100 % |
+| Duplicación | 0 % |
+| Seguridad | A |
+| Fiabilidad | C |
+| Mantenibilidad | A |
+| Bugs | 1 |
+| Code Smells | 13 |
+| Incidencias nuevas | 6 |
+| Quality Gate | FAILED |
+
+### Interpretación del Quality Gate
+
+El Quality Gate incumple tres condiciones:
+
+- 6 incidencias nuevas, cuando el máximo es 0.
+- 1 bug, cuando el máximo es 0.
+- 13 Code Smells, cuando el máximo es 10.
+
+### Deuda técnica pendiente
+
+Sonar identifica un posible desbordamiento de pila
+en una expresión regular de UsuarioService.java,
+en la línea 17.
+
+La incidencia está abierta, tiene gravedad Major
+y un esfuerzo estimado de 20 minutos según Sonar.
+
+No se ha reproducido este fallo durante la auditoría.
+
+Se recomienda revisar esta incidencia en una futura
+intervención de mantenimiento, previa aprobación
+del equipo.
+
+No se han modificado el código de producción,
+las pruebas ni las condiciones del Quality Gate.
+
+Queda pendiente confirmar el análisis de calidad
+sobre la versión definitiva de entrega.
