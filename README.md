@@ -69,6 +69,26 @@ Usuarios y propietarios se guardan en la misma tabla con su rol. Ver
 Inicio de sesión (#12): formulario en http://localhost:8080/iniciar-sesion, con
 email y contraseña. La contraseña se guarda cifrada. Ver [decisión de #12](docs/decisions/inicio-sesion.md).
 
+### Estado de la auditoría final (S10)
+
+Fecha de verificación: 13/12/2026.
+Commit auditado: `ffe1a8a`.
+
+- Compilación correcta desde una copia limpia del repositorio.
+- 59 pruebas ejecutadas, sin fallos, errores ni omisiones.
+- Cobertura JaCoCo: 96 % de instrucciones y 100 % de ramas.
+- Registro de usuarios, propietarios e inicio de sesión comprobados.
+- Cobertura global en SonarQube: 94,9 %.
+- Quality Gate: FAILED, con incidencias pendientes documentadas.
+- Los tres hitos tienen su implementación integrada.
+- Cierre documental de los hitos 2 y 3 pendiente de las PR #48 y #50.
+
+Los resultados, comprobaciones y limitaciones se recogen en el
+[documento de auditoría final S10](docs/auditoria-final-s10.md).
+
+La versión definitiva de entrega queda pendiente de revisión
+e integración de los cambios restantes.
+
 ## Documentación del proyecto
 
 La documentación viva del proyecto se mantiene en:
