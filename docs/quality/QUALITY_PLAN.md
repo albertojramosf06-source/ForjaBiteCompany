@@ -365,7 +365,7 @@ Las reglas se identifican por el mensaje de cada incidencia en las capturas 04 a
 | Regla | Problema (por qué aparece) | Impacto | Propuesta | Decisión | Evidencia | Resultado | Responsable |
 |---|---|---|---|---|---|---|---|
 | `java:S5998` | La expresión del email (línea 16) tiene una repetición que puede desbordar la pila con entradas muy grandes | Fiabilidad. Riesgo real bajo: el email se limita a 255 caracteres antes de aplicar la expresión (`comprobarLongitud`, línea 54) | Revisar la expresión y comprobarla con entradas válidas, inválidas y largas | Modificar: no se corrige en S8 porque el límite de longitud acota el riesgo. Se valora junto con `java:S5843` después del Hito 3 | Captura 04; `UsuarioService`, líneas 54 y 58 | Abierta | Equipo |
-| `java:S3776` | `registrar()` (línea 40) concentra todas las validaciones con `if` anidados y secuencias de `\|\|` | Mantenibilidad alta: el método es difícil de leer y de cambiar, y lo usan inquilinos y propietarios | Dividir el método en métodos más pequeños | Aceptar: es la intervención del Hito 3 | Capturas 04 y 05; [#46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46), [#47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) | En curso (Hito 3) | Diego |
+| `java:S3776` | `registrar()` (línea 40) concentra todas las validaciones con `if` anidados y secuencias de `\|\|` | Mantenibilidad alta: el método es difícil de leer y de cambiar, y lo usan inquilinos y propietarios | Dividir el método en métodos más pequeños | Aceptar: es la intervención del Hito 3 | Capturas 04 y 05; [#46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46), [#47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) | Refactor integrado en `main` el 12/12/2026 (#47); pendiente el Sonar posterior (Hito 3) | Diego |
 | `java:S2699` | `contextLoads` (línea 10) no tiene aserciones | Bajo: es una prueba de arranque, falla si el contexto de Spring no carga | Añadir una comprobación si aporta valor | Rechazar: se mantiene como prueba de arranque, como decide el [TEST_PLAN §7](../testing/TEST_PLAN.md) | Captura 06; TEST_PLAN §7 y §10.4 | Justificada, sin cambios | Carlos |
 | `java:S107` | El constructor de `Usuario` (línea 50) y `registrar()` (línea 40) reciben 8 parámetros | Mantenibilidad media | Agrupar los datos en un objeto | Modificar: se pospone, porque agrupar los datos es un cambio de diseño mayor (la alternativa A del Hito 3, descartada por su alcance). Queda como deuda conocida | Capturas 04 y 05; AI-03 | Abierta | Equipo |
 | `java:S1192` | Los literales `"registro"` (línea 37) y `"error"` (línea 54) se repiten 4 veces en `UsuarioController` | Mantenibilidad media: cambiar un nombre obliga a tocar varios sitios | Usar constantes | Aceptar: corrección sencilla, pendiente; no se hace en S8 | Captura 06 | Abierta | Equipo |
@@ -381,7 +381,7 @@ No se han realizado correcciones sobre el código durante este análisis prelimi
 
 Se ha utilizado ChatGPT como apoyo para interpretar los resultados, proponer prioridades y redactar la actualización del Plan de Calidad. Las propuestas deberán ser revisadas y aprobadas por el equipo.
 
-En la actualización del 12/12/2026, Claude identificó las reglas a partir de los mensajes de las capturas, ahí lo que hice (carlos) fue revisarlo todo y con ayuda de Claude decidimos las decisiones del registro.
+En la actualización del 12/12/2026, Claude identificó las reglas a partir de los mensajes de las capturas y propuso una decisión para cada incidencia; Carlos lo revisó todo y fijó la decisión final del registro.
 
 ---
 
@@ -393,7 +393,7 @@ Sonar indica que el método presenta una complejidad cognitiva de 20, cuando el 
 
 La intervención consistiría en estudiar la división del método en otros más pequeños, facilitando su comprensión y mantenimiento sin modificar el comportamiento de la aplicación.
 
-En la AI-03 ya están el diagnóstico humano de Alberto, el análisis del agente y una decisión preliminar (alternativa B: extraer la validación del documento a un método propio), pendiente de que la confirme Diego, responsable del Hito 3. La medición de partida es la del 12/12/2026 (`04a014b`, #49).
+En la AI-03 ya están el diagnóstico humano de Alberto, el análisis del agente y la decisión: alternativa B (extraer la validación del documento a un método propio), aprobada por Diego, responsable del Hito 3, el 12/12/2026. La medición de partida es la del 12/12/2026 (`04a014b`, #49).
 
 Antes de realizar esta intervención será necesario:
 
@@ -406,7 +406,7 @@ Antes de realizar esta intervención será necesario:
 - Repetir el análisis de Sonar.
 - Comparar los resultados anteriores y posteriores.
 
-La incidencia está seleccionada (#46); el plan final queda pendiente de aprobación en la AI-03.
+La incidencia está seleccionada (#46). El refactor se integró en `main` el 12/12/2026 (#47); la comparación antes/después con un nuevo análisis de Sonar se recoge en la AI-03.
 
 ---
 
