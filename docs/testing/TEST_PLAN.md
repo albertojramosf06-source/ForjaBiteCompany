@@ -220,8 +220,9 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 | `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Solo comprueba el tipo de excepción y mezcla dos errores: obligatorios (contraseña vacía) y longitud de la contraseña | Modificar | Pendiente |
 | `UsuarioServiceTests.rechazarDniIncorrectoYDuplicado` | Mezcla dos objetivos: DNI incorrecto y DNI duplicado | Dividir | Pendiente |
 | `UsuarioServiceTests.aceptarLimitesDePasaporteYRechazarTipoDesconocido` | Mezcla dos objetivos: límites del pasaporte y tipo de documento desconocido | Dividir | Pendiente |
-| `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` | No comprueba que no se guarde nada después de los rechazos | Modificar | Pendiente |
-| `RentalPlatformApplicationTests.contextLoads` | No tiene aserciones: solo falla si la aplicación no arranca | Mantener justificada | Pendiente |
+| `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` | No comprueba que no se guarde nada después de los rechazos. Además, Sonar (`java:S5778`, S8): las lambdas de `assertThrows` construyen el dato (`repeat(256)`) además de llamar al servicio | Modificar: comprobar que no se guarda nada y preparar los datos antes del `assertThrows` | Pendiente |
+| `UsuarioServiceTests.rechazarEmailDemasiadoLargo` | Sonar (`java:S5778`, S8): las lambdas de `assertThrows` construyen el email (`"a".repeat(...)`) además de llamar al servicio. Si la excepción viniese de otra llamada, la prueba pasaría sin probar el servicio (riesgo bajo: `repeat` no falla con estos valores) | Modificar: preparar los emails antes del `assertThrows` | Pendiente |
+| `RentalPlatformApplicationTests.contextLoads` | No tiene aserciones: solo falla si la aplicación no arranca | Mantener justificada | Decidido en S8: se mantiene como prueba de arranque (Sonar `java:S2699`, QUALITY_PLAN §9.6) |
 
 ---
 
@@ -365,13 +366,20 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 
 ### 10.4 Sonar — S8 · Contexto para nuevas necesidades de prueba
 
+Análisis de Sonar del 12/12/2026 sobre `04a014b` (#49), el primero con la cobertura de JaCoCo importada. La decisión sobre cada incidencia está en el [QUALITY_PLAN §9.6](../quality/QUALITY_PLAN.md).
+
 - Problemas o incidencias que sugieren añadir o revisar pruebas:
-  - 
-  - 
+  - **Cobertura:** Sonar registra un 94,9 %, el mismo dato que JaCoCo (129 de 139 líneas y 56 de 56 ramas). Quedan 10 líneas sin cubrir:
+    - 6 en `Usuario`: `setEmail`, `setNombre` y `setApellidos`. Ningún código los usa, así que no protegen ningún comportamiento y no se añade prueba.
+    - 2 en `UsuarioController`: el error de integridad (`DataIntegrityViolationException`) del registro de propietarios. En el registro de usuarios sí se prueba (CP-08, `UsuarioControllerErrorTests`); se puede añadir la misma prueba para propietarios (§11).
+    - 2 en `RentalPlatformApplication`: el método `main`. Las pruebas arrancan Spring sin pasar por él y el arranque ya lo comprueba `contextLoads`.
+  - **`java:S2699`** en `RentalPlatformApplicationTests.contextLoads` (sin aserciones): se mantiene como prueba de arranque, como ya recogía §7.
+  - **`java:S5778`** en `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` y `rechazarEmailDemasiadoLargo`: las lambdas de `assertThrows` hacen más de una llamada. Riesgo bajo; se registra en §7 para preparar los datos antes del `assertThrows`.
+  - **`java:S3776`** (complejidad de `UsuarioService.registrar`): se corregirá en el Hito 3 (#46). Las pruebas actuales del registro (CP-01 a CP-24 y CP-30 a CP-32) son la regresión y deben seguir en verde después del cambio.
 
 - Pruebas añadidas o modificadas como consecuencia del análisis de calidad:
-  - 
-  - 
+  - Ninguna en S8. El análisis deja la línea base; los cambios se harán en el Hito 3 y se comprobarán con un nuevo análisis.
+  - `.\mvnw.cmd clean verify` del 12/12/2026: 59 pruebas, 0 fallos, 0 errores y 0 omitidas, BUILD SUCCESS. No se ha eliminado ni desactivado ninguna prueba.
 
 > **La cobertura no se interpreta como un objetivo aislado.** Debe relacionarse con requisitos, casos de prueba, defectos que se pretende detectar y zonas relevantes del código.
 
@@ -389,6 +397,7 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 | Selector de documento con JavaScript | Las pruebas web usan MockMvc, sin navegador | Baja | Equipo | Pendiente |
 | Revisar los casos si el cliente cambia los datos obligatorios o el documento | Modelo de usuario provisional, pendiente de #15 | Media | Equipo | Pendiente |
 | Verificación y mejora de cobertura S7 | JaCoCo detectó una rama sin cubrir en iniciarSesion | Alta | Alejandro | Hecho: CP-33 implementado, 59 pruebas correctas y 100 % de cobertura de ramas |
+| Probar el error de integridad del registro de propietarios | Sonar y JaCoCo (S8): son 2 de las 10 líneas sin cubrir; en usuarios sí está probado (CP-08) | Baja | Carlos | Pendiente |
 
 El plan debe actualizarse cuando:
 
