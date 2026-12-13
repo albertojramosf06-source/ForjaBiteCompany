@@ -22,7 +22,7 @@ que se conserva el comportamiento funcional.
 - Quality Profile activo: Java: Perfil_AlquilaYa; XML: Sonar way.
 - Quality Gate aplicado: PlayTime-Code-Gate.
 - Responsable principal del Hito 3: Diego López Barriocanal (asignado en #46).
-- Participantes y contribución de cada uno: Diego: análisis preliminar S8, creación de #46 y #47, localización del método y preparación de AI-03. Alberto: diagnóstico humano y consulta a Claude. Alejandro: configuración de JaCoCo (#44). Jorge: configuración de Sonar e importación de cobertura (#49). Carlos: revisión de #47 y actualización del Plan de Calidad en #45. Diego: aprobación de la alternativa B, refactorización (68d17da) e integración de #47 (12/12/2026). Alberto: correcciones y cierre de #45 y actualización de esta ficha con Claude (13/12/2026).
+- Participantes y contribución de cada uno: Diego: análisis preliminar S8, creación de #46 y #47, localización del método y preparación de AI-03. Alberto: diagnóstico humano y consulta a Claude. Alejandro: configuración de JaCoCo (#44). Jorge: configuración de Sonar e importación de cobertura (#49). Carlos: revisión de #47 y actualización del Plan de Calidad en #45. Diego: aprobación de la alternativa B, refactorización (68d17da) e integración de #47 (12/12/2026). Alberto: correcciones y cierre de #45, actualización de esta ficha con Claude, `clean verify` y análisis de Sonar posterior al refactor (13/12/2026).
 
 ## 2. Punto de partida y selección del objetivo
 
@@ -251,7 +251,7 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 ### Pruebas existentes reutilizadas
 
 - Previstas según revisión de Carlos: CP-01 a CP-24 y CP-30 a CP-32, además de la batería completa de 59 pruebas.
-- Ejecución tras el refactor: según el mensaje del merge de #47 (Diego, 12/12/2026), compilación correcta y 59 pruebas sin fallos ni errores. No se presentan resultados de #49 como resultados posteriores a la refactorización.
+- Ejecución tras el refactor: Alberto, 13/12/2026 a las 17:34, sobre `ffe1a8a` (main con #47 y #45 integradas; el código de producción es el de `68d17da`). 59 pruebas sin fallos ni errores, lo mismo que indicaba Diego en el mensaje del merge de #47. No se presentan resultados de #49 como resultados posteriores a la refactorización.
 
 ### Pruebas añadidas o modificadas
 
@@ -266,11 +266,11 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 .\mvnw.cmd clean verify
 ```
 
-- Resultado de tests: 59 pruebas sin fallos ni errores, según el mensaje del merge de #47 (Diego, 12/12/2026).
-- Resultado del build: correcto, según la misma fuente.
+- Resultado de tests: 59 pruebas, 0 fallos, 0 errores y 0 omitidas: `UsuarioServiceTests` 31, `UsuarioControllerTests` 15, `UsuarioRepositoryTests` 6, `SesionControllerTests` 5, `UsuarioControllerErrorTests` 1 y `RentalPlatformApplicationTests` 1.
+- Resultado del build: `BUILD SUCCESS` (18,1 s, terminado el 13/12/2026 a las 17:34:26); JaCoCo genera su informe en la fase `verify`.
 - Número de tests, si procede: 59.
-- Fallos / errores: 0, según la misma fuente.
-- Observaciones: falta adjuntar la salida del comando o una captura como evidencia. El agente no ha podido repetir la ejecución en su entorno (sin acceso a Maven Central).
+- Fallos / errores: 0 / 0.
+- Observaciones: `.\mvnw.cmd clean verify` ejecutado por Alberto en su equipo con Java 25.0.4.1 (el proyecto compila con `release 17`). Los avisos de «violación de índice de unicidad» del registro son esperados: los provocan a propósito las pruebas de duplicados.
 
 ### Evidencia de no regresión
 
@@ -284,27 +284,38 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 ### Ejecución de Sonar
 
 ```powershell
-.\mvnw.cmd clean verify sonar:sonar
+.\mvnw.cmd clean verify
+.\mvnw.cmd sonar:sonar   # con el token en la variable de entorno SONAR_TOKEN
 ```
+
+- Ejecutado por: Alberto, 13/12/2026 a las 17:41, sobre `ffe1a8a` (rama `main`).
+- Servidor: SonarQube 10.4.1.88267; tarea `7a06608e-659f-4ed7-a2b8-c4bf7a1740a7`, análisis `995575ba-3c56-4f70-943e-aa583c847f37` (`ANALYSIS SUCCESSFUL`).
+- Evidencias: [overview](../quality/evidencias/hito3/01-overview.jpg), [`java:S3776` cerrada](../quality/evidencias/hito3/02-s3776-cerrada.jpg), [incidencias abiertas de `UsuarioService`](../quality/evidencias/hito3/03-issues-usuarioservice.jpg) y [actividad del proyecto](../quality/evidencias/hito3/04-actividad.jpg). Capturas tomadas por Claude desde el navegador de Alberto.
 
 ### Comparación
 
 | Indicador | Antes | Después | Interpretación |
 |---|---|---|---|
-| Issue / regla seleccionada | java:S3776: 20 (límite 15) | Pendiente | Pendiente |
-| Maintainability / deuda | A; 13 Code Smells | Pendiente | Pendiente |
-| Cobertura | 94,9 % | Pendiente | Pendiente |
-| Duplicación | 0,0 % | Pendiente | Pendiente |
-| Quality Profile | Perfil_AlquilaYa (Java); Sonar way (XML) | Pendiente | Pendiente |
-| Quality Gate | FAIL (PlayTime-Code-Gate) | Pendiente | Pendiente |
-| Condición(es) relevantes del Quality Gate | 6 nuevas / máx. 0; 1 bug / máx. 0; 13 Code Smells / máx. 10 | Pendiente | Pendiente |
-| Otro indicador relevante | 14 incidencias totales; 59 pruebas en #49 | Pendiente | Pendiente |
+| Issue / regla seleccionada | java:S3776: 20 (límite 15) | Cerrada (*Fixed*): `registrar()` ya no supera 15 | El problema seleccionado desaparece ([captura 02](../quality/evidencias/hito3/02-s3776-cerrada.jpg)). |
+| Maintainability / deuda | A; 13 Code Smells | A; 13 Code Smells; deuda de 125 min | Se cierra `java:S3776`, pero aparece una `java:S5778` más en `UsuarioServiceTests` (línea 357, prueba CP-33 de #44), ajena al refactor. Las incidencias de mantenibilidad de impacto alto pasan de 4 a 3. Deuda: 130 min el 09/12 y 125 min ahora. |
+| Cobertura | 94,9 % | 94,9 % | Sin cambios. |
+| Duplicación | 0,0 % | 0,0 % | Sin cambios. |
+| Quality Profile | Perfil_AlquilaYa (Java); Sonar way (XML) | Perfil_AlquilaYa (Java, reglas sin cambios desde el 06/06/2026); Sonar way (XML) | El mismo. |
+| Quality Gate | FAIL (PlayTime-Code-Gate) | FAIL (PlayTime-Code-Gate) | El mismo Gate; sigue fallando por condiciones ajenas al Hito 3. |
+| Condición(es) relevantes del Quality Gate | 6 nuevas / máx. 0; 1 bug / máx. 0; 13 Code Smells / máx. 10 | 6 nuevas / máx. 0; 1 bug / máx. 0; 13 Code Smells / máx. 10 | Sin cambios. El código nuevo se cuenta desde la versión anterior (18/11/2026). |
+| Otro indicador relevante | 14 incidencias totales; 59 pruebas en #49 | 14 incidencias totales; 59 pruebas; complejidad cognitiva total 32 | La complejidad total no baja (32 el 09/12 y el 13/12): extraer el método la reparte entre `registrar()` y `validarDocumento()`, y ninguno supera 15. |
 
 ### Consistencia de la comparación
 
-- ¿Se ha utilizado el mismo Quality Profile antes y después?: Sí / No
-- ¿Se ha utilizado el mismo Quality Gate antes y después?: Sí / No
-- Si alguno ha cambiado, justificar el motivo y explicar cómo afecta a la comparación:
+- ¿Se ha utilizado el mismo Quality Profile antes y después?: Sí (`Perfil_AlquilaYa`, sin cambios en sus reglas desde el 06/06/2026).
+- ¿Se ha utilizado el mismo Quality Gate antes y después?: Sí (`PlayTime-Code-Gate`).
+- Si alguno ha cambiado, justificar el motivo y explicar cómo afecta a la comparación: no ha cambiado ninguno.
+
+Observaciones de trazabilidad (historial de Sonar consultado el 13/12/2026):
+
+- El análisis del 12/12/2026 a las 18:22 está registrado con el commit `c3336a3`, que aún no tenía el refactor, pero en él `java:S3776` ya aparece como cerrada. Lo más probable es que se analizara la copia local con el cambio sin commitear (`68d17da` es de las 18:32). Pendiente de que Diego lo confirme.
+- El análisis de Jorge del 12/12/2026 a las 10:13 (`04a014b`, #49) ya no aparece en el historial: el servidor conserva un solo análisis por día. Sus datos están en las capturas de #49.
+- El análisis del 18/11/2026 corresponde al commit `10a3083`.
 
 ### Resultado sobre el problema seleccionado
 
@@ -312,11 +323,15 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 - [ ] Mejorado parcialmente.
 - [ ] Se mantiene, pero la decisión queda justificada.
 - [ ] Ha aparecido un efecto no esperado que requiere revisión.
-Interpretación del cambio:  
 
-¿La mejora de la métrica corresponde realmente a una mejora del código?: Sí / No / Parcial  
+**Propuesta pendiente de confirmar por el equipo:** resuelto.
 
-Justificación:  
+Interpretación del cambio (propuesta): `registrar()` deja de concentrar la validación del documento y Sonar cierra `java:S3776` sin que aparezcan incidencias nuevas en el código modificado. El resto de indicadores no cambia.
+
+¿La mejora de la métrica corresponde realmente a una mejora del código? (propuesta): Sí.
+
+Justificación (propuesta): la regla deja de saltar porque el método se ha dividido, no porque se haya ocultado o aceptado la incidencia, y las 59 pruebas siguen pasando. La mejora es local: el número total de code smells no baja por una incidencia de pruebas ajena al refactor, y el Quality Gate sigue fallando por otras condiciones.
+
 La comparación debe hacerse sobre el mismo proyecto y un contexto equivalente. Si cambia la rama, el commit, el alcance analizado o cualquier condición relevante, debe explicarse.
 
 ## 10. Actualización de documentación y deuda técnica
@@ -349,9 +364,9 @@ docs/quality/QUALITY_PLAN.md
 | Comparación humano–agente | §6; alternativa B aprobada por Diego el 12/12/2026 (quedan campos pendientes en la tabla) |
 | Plan final aprobado | §6, «Plan final aprobado» |
 | Diff / refactorización realizada | [68d17da](https://github.com/albertojramosf06-source/ForjaBiteCompany/commit/68d17da) |
-| Pruebas de regresión | §8; mensaje del merge de #47 (falta la salida o una captura) |
-| clean verify correcto | Pendiente de evidencia (§8) |
-| Sonar antes/después | Antes: #49. Después: pendiente (§9) |
+| Pruebas de regresión | §8: `clean verify` de Alberto del 13/12/2026 sobre `ffe1a8a` (59 pruebas, 0 fallos) |
+| clean verify correcto | §8: `BUILD SUCCESS` el 13/12/2026 a las 17:34 |
+| Sonar antes/después | Antes: #49. Después: análisis del 13/12/2026 ([overview](../quality/evidencias/hito3/01-overview.jpg), [S3776 cerrada](../quality/evidencias/hito3/02-s3776-cerrada.jpg), [incidencias de UsuarioService](../quality/evidencias/hito3/03-issues-usuarioservice.jpg), [actividad](../quality/evidencias/hito3/04-actividad.jpg)) |
 | QUALITY_PLAN.md actualizado | #45 (§9.6 y §9.7), integrada el 13/12/2026 |
 | Pull Request / revisión | #47; comentario de Carlos del 12/12/2026 |
 
