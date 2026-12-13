@@ -143,3 +143,50 @@ las pruebas ni las condiciones del Quality Gate.
 
 Queda pendiente confirmar el análisis de calidad
 sobre la versión definitiva de entrega.
+
+## 6. Revisión de los tres hitos
+
+### Hito 1 — Implementación funcional (AI-01)
+
+- Issue relacionada: #10.
+- PR integrada: #25.
+- Revisión humana realizada por Carlos.
+- Registro de usuarios comprobado durante la auditoría S10.
+- Estado: implementado, revisado e integrado.
+
+### Hito 2 — Pruebas y verificación (AI-02)
+
+- Issues relacionadas: #41 y #43.
+- PR integradas: #42 y #44.
+- Pruebas automatizadas, Surefire y JaCoCo comprobados.
+- Resultado de la auditoría: 59 pruebas correctas.
+- Cobertura de instrucciones: 96 %.
+- Cobertura de ramas: 100 %.
+- Estado: integrado, pendiente de cierre documental
+  mediante la PR #48.
+
+### Hito 3 — Mantenimiento y calidad (AI-03)
+
+- Issue relacionada: #46.
+- PR del refactor: #47, integrada en main.
+- Problema seleccionado: complejidad cognitiva
+  de UsuarioService.
+- Las 59 pruebas siguen funcionando tras el refactor.
+- Sonar registra la resolución de la incidencia
+  de complejidad cognitiva según la documentación
+  de la PR #50.
+- Quality Gate: FAILED.
+- Estado: implementación integrada, pendiente de
+  completar la documentación y revisión final.
+
+### Conclusión de la revisión
+
+Los tres hitos tienen sus correspondientes documentos
+y cambios de implementación integrados.
+
+Se han detectado referencias desactualizadas en AI-02
+y AI-03. Las PR #48 y #50 están destinadas a completar
+el cierre documental.
+
+No se modifican estos documentos durante la auditoría
+para evitar duplicar el trabajo de otros integrantes.
