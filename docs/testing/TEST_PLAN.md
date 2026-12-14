@@ -433,3 +433,14 @@ volvió a verde: 58 pruebas, 0 fallos, errores u omitidas. No se eliminan tests.
 Diseño asistido, propuesta inicial, decisión de Jorge de ampliar con 8 y 9,
 comandos y limitaciones: [AI-02](../ai/AI-02-hito-pruebas-verificacion.md).
 S7 y la cobertura siguen pendientes; esta ampliación aún no está integrada.
+
+## Ampliación funcional posterior al Hito 2 · Publicación (#5)
+
+Los siguientes casos de `PropiedadControllerTests` usan MockMvc y una H2 aislada. Las mediciones anteriores se conservan como evidencia de sus respectivas versiones.
+
+| Caso | Entrada | Comprobación |
+|---|---|---|
+| Alta y sesión | Propietario autenticado, vivienda inmediata o habitación con confirmación, ID ajeno en el formulario | Se guarda una sola oferta con el propietario de la sesión. Al salir se invalida la sesión y el anuncio sigue visible con precio y modalidad. |
+| Permisos | Visitante o inquilino con rol de sesión incoherente | GET y POST redirigen al visitante al inicio de sesión o devuelven 403 al inquilino. Cero altas. |
+| Datos incorrectos | Precio cero, tres decimales, nueve cifras, tipo o modalidad desconocidos | Mensaje específico, título y descripción conservados y cero altas. |
+| Límites | Título vacío, título y ubicación de 101 caracteres, descripción de 1001 | Se rechazan con el mensaje del campo correspondiente. Se aceptan 100, 100 y 1000 respectivamente con precio de 0,01 €. |

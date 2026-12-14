@@ -460,3 +460,11 @@ de defectos.
 **Verificación:** `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas; JaCoCo: 23 de 612 instrucciones, 0 de 56 ramas y 10 líneas sin cubrir. En este cierre no se ha lanzado `sonar:sonar`.
 
 **Pendiente:** que otro integrante revise la #45; revisar la #47 (Hito 3); las incidencias aceptadas del §9.6 y las pruebas pendientes del §7 del TEST_PLAN.
+
+## 14/12/2026 · Jorge Martín Sánchez · Codex · Publicar alojamientos (#5)
+
+Jorge eligió incluir título, ubicación, tipo, modalidad de reserva, precio por noche y descripción. Los campos y límites de esta primera versión son decisiones de diseño pendientes de revisión del equipo.
+
+Codex preparó el cierre de sesión, la publicación por propietarios, el listado público, las pruebas y la documentación. La identidad procede de la sesión y el servicio consulta el rol en H2. Se descartó ampliar este cambio a la gestión de reservas.
+
+Verificación por Codex con `.\mvnw.cmd clean verify` en la rama de trabajo. Pasaron 73 pruebas, incluidas 14 nuevas, sin errores ni omisiones. JaCoCo registró 61 de 61 líneas cubiertas entre Propiedad, PropiedadService y PropiedadController. Pendientes la revisión humana, la comprobación visual y el análisis Sonar de la versión que se vaya a entregar.

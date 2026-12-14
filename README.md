@@ -20,6 +20,15 @@ Portavoz:
 
 Desarrollar una plataforma para la gestión de alquiler de viviendas siguiendo un proceso iterativo e incremental de ingeniería del software.
 
+## Publicar y consultar alojamientos (#5)
+
+1. Con la aplicación en marcha, abre http://localhost:8080/propietarios/registro y crea una cuenta de propietario.
+2. Inicia sesión en http://localhost:8080/iniciar-sesion y pulsa **Publicar alojamiento** en la portada.
+3. Indica título, ubicación, descripción, precio por noche en euros, tipo de alojamiento y modalidad de reserva. Al publicar, el anuncio aparece en la portada.
+4. Pulsa **Cerrar sesión**. El anuncio sigue visible para visitantes. En H2 puedes comprobar la relación con `SELECT ID, TITULO, PROPIETARIO_ID FROM PROPIEDADES;`.
+
+El propietario se obtiene de la sesión y se verifica en la base de datos. Cada anuncio pertenece a un usuario con rol de propietario. Los anuncios duran hasta que se detiene la aplicación. La modalidad expresa la preferencia del propietario. La tramitación de reservas, las fotos y la búsqueda por fechas quedan pendientes.
+
 ## Encargo y planificación inicial (sesión 1)
 
 El cliente solicita una plataforma de alquiler entre particulares: registro de
