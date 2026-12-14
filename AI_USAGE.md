@@ -478,3 +478,9 @@ Verificación por Codex con `.\mvnw.cmd clean verify` en la rama de trabajo. Pas
 ### Seguimiento de la PR #54 · Registro de usuarios y propietarios
 
 Jorge pidió volver al inicio tras crear una cuenta y aceptó ofrecer el acceso a la sesión en esa primera visita. Codex ajustó las redirecciones de ambos registros y las vistas, manteniendo el formulario ante errores. Se ampliaron las comprobaciones de CP-02 y CP-20 con la misma sesión de MockMvc para verificar la confirmación, su desaparición al recargar y la existencia de una única cuenta. La nueva ejecución de `.\mvnw.cmd clean verify` superó las 73 pruebas sin fallos, errores ni omisiones.
+
+## 14/12/2026 · Jorge Martín Sánchez · Codex · Consulta de inmuebles (#14)
+
+Jorge eligió preparar una rama separada sobre la #54. Codex añadió enlaces desde el catálogo, consulta por identificador y una ficha pública sin datos personales del propietario. El cambio aprovecha el repositorio JPA existente. Quedan fuera las fotos, la búsqueda por fechas y las reservas.
+
+Codex ejecutó `.\mvnw.cmd clean verify` en una copia aislada de la rama. Las 76 pruebas pasaron, incluidas tres nuevas para el listado vacío, la consulta entre dos anuncios y el identificador inexistente. La revisión humana y la verificación de la versión final siguen pendientes.

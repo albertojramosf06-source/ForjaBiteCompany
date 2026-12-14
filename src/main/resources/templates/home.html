@@ -64,9 +64,11 @@
                 <p class="antetitulo" th:text="${oferta.tipo == 'VIVIENDA' ? 'Vivienda completa' : 'Habitación individual'}"></p>
                 <h3 th:text="${oferta.titulo}"></h3>
                 <strong th:text="${oferta.ubicacion}"></strong>
-                <p class="resumen" th:text="${oferta.descripcion}"></p>
+                <p class="resumen" th:text="${#strings.abbreviate(oferta.descripcion, 130)}"></p>
                 <span class="modalidad" th:text="${oferta.modalidad == 'INMEDIATA' ? 'Reserva inmediata' : 'Con confirmación'}"></span>
                 <p class="precio"><strong th:text="${#numbers.formatDecimal(oferta.precio, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong> / noche</p>
+                <a class="enlace-ficha" th:href="@{/propiedades/{id}(id=${oferta.id})}"
+                   th:aria-label="|Ver detalle de ${oferta.titulo}|">Ver detalle <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </section>

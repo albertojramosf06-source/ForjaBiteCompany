@@ -27,6 +27,10 @@ Desarrollar una plataforma para la gestión de alquiler de viviendas siguiendo u
 3. Indica título, ubicación, descripción, precio por noche en euros, tipo de alojamiento y modalidad de reserva. Al publicar, el anuncio aparece en la portada.
 4. Pulsa **Cerrar sesión**. El anuncio sigue visible para visitantes. En H2 puedes comprobar la relación con `SELECT ID, TITULO, PROPIETARIO_ID FROM PROPIEDADES;`.
 
+### Consultar un inmueble (#14)
+
+En [Últimos alojamientos](http://localhost:8080/#ofertas), pulsa **Ver detalle**. La ficha pública en `/propiedades/{id}` muestra la descripción completa, el tipo, la ubicación, el precio por noche y la modalidad de reserva. **Todos los alojamientos** vuelve al listado. Si el anuncio no existe se muestra un aviso y se devuelve HTTP 404. El catálogo vacío sigue disponible con HTTP 200.
+
 El propietario se obtiene de la sesión y se verifica en la base de datos. Cada anuncio pertenece a un usuario con rol de propietario. Los anuncios duran hasta que se detiene la aplicación. La modalidad expresa la preferencia del propietario. La tramitación de reservas, las fotos y la búsqueda por fechas quedan pendientes.
 
 ## Encargo y planificación inicial (sesión 1)

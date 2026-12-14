@@ -1,6 +1,8 @@
 package es.uclm.rental_platform.web;
 
+import es.uclm.rental_platform.domain.Propiedad;
 import es.uclm.rental_platform.repository.PropiedadRepository;
+import java.math.BigDecimal;
 import es.uclm.rental_platform.repository.UsuarioRepository;
 import es.uclm.rental_platform.service.UsuarioService;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,6 +40,54 @@ class PropiedadControllerTests {
         usuarios.deleteAll();
         propietario = servicio.registrarPropietario("eva@example.com", "Eva", "Díaz",
                 "DNI", "ES", "12345678Z", "secreta123").getId();
+    }
+
+    @Test
+    void mostrarListadoVacioSinEnlacesDeDetalle() throws Exception {
+        web.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Aún no hay alojamientos publicados.")))
+                .andExpect(content().string(not(containsString("Ver detalle"))));
+    }
+
+    @Test
+    void enlazarCadaOfertaYMostrarSoloElDetalleSolicitado() throws Exception {
+        var titular = usuarios.findById(propietario).orElseThrow();
+        String descripcion = "Casa junto al río. ".repeat(10) + "Terraza privada.";
+        var casa = propiedades.save(new Propiedad(titular, "Casa del río", "Toledo",
+                descripcion, new BigDecimal("75.50"), "VIVIENDA", "INMEDIATA"));
+        var habitacion = propiedades.save(new Propiedad(titular, "Habitación norte", "Talavera",
+                "Con vistas", new BigDecimal("30.00"), "HABITACION", "CONFIRMACION"));
+
+        web.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/propiedades/" + casa.getId() + "\"")))
+                .andExpect(content().string(containsString("href=\"/propiedades/" + habitacion.getId() + "\"")))
+                .andExpect(content().string(not(containsString("Terraza privada."))))
+                .andExpect(content().string(not(containsString("Aún no hay alojamientos publicados."))));
+        web.perform(get("/propiedades/{id}", casa.getId()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Casa del río")))
+                .andExpect(content().string(containsString("Toledo")))
+                .andExpect(content().string(containsString(descripcion)))
+                .andExpect(content().string(containsString("75,50 €")))
+                .andExpect(content().string(containsString("Vivienda completa")))
+                .andExpect(content().string(containsString("Reserva inmediata")))
+                .andExpect(content().string(not(containsString("Habitación norte"))))
+                .andExpect(content().string(not(containsString(titular.getEmail()))));
+        web.perform(get("/propiedades/{id}", habitacion.getId()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Habitación individual")))
+                .andExpect(content().string(containsString("Con confirmación")))
+                .andExpect(content().string(not(containsString("Casa del río"))));
+    }
+
+    @Test
+    void informarDeInmuebleInexistenteYPermitirVolverAlListado() throws Exception {
+        web.perform(get("/propiedades/99999"))
+                .andExpect(status().isNotFound())
+                .andExpect(content().string(containsString("Alojamiento no encontrado")))
+                .andExpect(content().string(containsString("href=\"/#ofertas\"")));
     }
 
     private MockHttpServletRequestBuilder anuncio(String tipo, String modalidad, String precio) {

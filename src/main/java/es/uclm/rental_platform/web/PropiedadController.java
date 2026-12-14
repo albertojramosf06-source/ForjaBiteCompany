@@ -5,10 +5,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
-@RequestMapping("/propiedades/nueva")
+@RequestMapping("/propiedades")
 public class PropiedadController {
     private final PropiedadService propiedades;
 
@@ -16,7 +17,19 @@ public class PropiedadController {
         this.propiedades = propiedades;
     }
 
-    @GetMapping
+    @GetMapping("/{id}")
+    public ModelAndView detalle(@PathVariable Long id) {
+        var inmueble = propiedades.buscarPorId(id);
+        ModelAndView vista = new ModelAndView("detalle-propiedad");
+        if (inmueble.isEmpty()) {
+            vista.setStatus(HttpStatus.NOT_FOUND);
+        } else {
+            vista.addObject("oferta", inmueble.get());
+        }
+        return vista;
+    }
+
+    @GetMapping("/nueva")
     public String formulario(@SessionAttribute(required = false) Long usuarioId) {
         if (usuarioId == null) {
             return "redirect:/iniciar-sesion";
@@ -25,7 +38,7 @@ public class PropiedadController {
         return "propiedad";
     }
 
-    @PostMapping
+    @PostMapping("/nueva")
     public String publicar(@SessionAttribute(required = false) Long usuarioId,
                            @RequestParam(defaultValue = "") String titulo,
                            @RequestParam(defaultValue = "") String ubicacion,
