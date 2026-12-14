@@ -466,3 +466,17 @@ A petición de Jorge, Codex contrastó el historial con AI-02 y el plan de prueb
 **Verificación:** `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas; JaCoCo: 23 de 612 instrucciones, 0 de 56 ramas y 10 líneas sin cubrir. En este cierre no se ha lanzado `sonar:sonar`.
 
 **Pendiente:** que otro integrante revise la #45; revisar la #47 (Hito 3); las incidencias aceptadas del §9.6 y las pruebas pendientes del §7 del TEST_PLAN.
+
+## Regresión del Hito 3 (#46) y revisión de PR  14 de diciembre de 2026
+
+**Responsable:** Carlos Ramos Cabañas.
+
+**Herramienta:** Claude, como apoyo. Leyó el repositorio público; no subió cambios ni podía ejecutar Maven.
+
+**En qué ayudó la IA:** usé Claude como apoyo. Me ayudó a localizar en el diff de `68d17da` qué pruebas cubren el riesgo del país emisor y me propuso un defecto deliberado para comprobarlo. También me ayudó a redactar la actualización del TEST_PLAN, la evidencia de no regresión de la AI-03 y los comentarios de revisión de la #48, la #50, la #51 y la #52.
+
+**Qué hice yo:** la regresión del Hito 3 la hice yo: ejecuté las pruebas en mi equipo, metí el defecto deliberado, comprobé que fallaban las tres pruebas y restauré el código. Revisé el diff de `68d17da`, aprobé e integré la #48 y revisé el TEST_PLAN antes del commit. La decisión de qué se documenta y qué queda pendiente es mía. No se ha cambiado código ni pruebas.
+
+**Verificación:** con el defecto deliberado fallaron las 3 pruebas elegidas y, al restaurar el código, volvieron a pasar; `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
+
+**Pendiente:** las pruebas débiles del §7 y la prueba del error de integridad de propietarios.
