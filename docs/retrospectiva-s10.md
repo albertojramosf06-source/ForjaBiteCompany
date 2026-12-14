@@ -68,13 +68,17 @@ corregir el reparto y añadir qué aprendió o qué haría de otra forma.
 | Diego | [Refactorización del registro](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) | ¿Qué riesgo hizo preferible extraer la validación del documento? |
 | Alberto | [Revisión de CP-33 y del Hito 2](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) | ¿Qué dato permitió descubrir que CP-33 pasaba por una razón equivocada? |
 
-## Acuerdos por cerrar en la reunión
+## Propuestas para la reunión
 
-Anotar la fecha y los participantes. Elegir una práctica que mantener, un
-cambio de proceso y la deuda que se abordará primero. Para cada acuerdo,
-recoger el motivo, quién lo asumirá y cómo se comprobará. Si se aplaza la
-revisión de la expresión regular, dejar constancia del riesgo y de cuándo
-se reconsiderará.
+Cada integrante puede contestar en la PR con un ejemplo de algo que repetiría
+y un cambio que probaría en la siguiente iteración. Al cerrar la reunión,
+registrar la fecha, los participantes y la decisión sobre cada propuesta.
+
+| Propuesta | Motivo | Cómo comprobar el acuerdo | Decisión y responsable |
+|---|---|---|---|
+| Mantener la prueba con un defecto deliberado en las validaciones de límites. | CP-33 pasaba por dos motivos posibles. | Adjuntar el fallo esperado con el defecto y el resultado tras restaurar el código. | Por acordar |
+| Revisar el último commit antes de integrar una PR con observaciones. | En #47 quedaron dudas sobre la revisión del cambio final. | Enlazar la revisión que confirma cómo se resolvió cada observación. | Por acordar |
+| Priorizar la revisión de la expresión regular del correo. | El límite de 255 caracteres acota el riesgo y Sonar sigue señalando la repetición. | Si se aborda, probar direcciones válidas, inválidas y largas y repetir Sonar. Si se aplaza, registrar el motivo y la fecha de revisión. | Por acordar |
 
 **Uso de IA.** A petición de Jorge, Codex preparó este borrador a partir de
 las evidencias del repositorio y las diapositivas 14 y 15 de S10. Las
