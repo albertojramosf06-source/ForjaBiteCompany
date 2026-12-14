@@ -521,3 +521,33 @@ definitiva pendientes de coordinación con el equipo.
 **Verificación:** con el defecto deliberado fallaron las 3 pruebas elegidas y, al restaurar el código, volvieron a pasar; `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
 
 **Pendiente:** las pruebas débiles del §7 y la prueba del error de integridad de propietarios.
+
+## Sesión S10 - Correcciones de la auditoría (14/12/2026)
+
+- Responsable: Alejandro Jiménez García-Oliva.
+- Herramienta utilizada: ChatGPT.
+- Objetivo: atender las observaciones de Jorge y Carlos
+  en la revisión de la PR #51.
+
+### Uso de la IA
+
+- Ayuda para resolver el conflicto al actualizar la rama.
+- Propuesta de comandos para comprobar archivos
+  temporales y posibles credenciales.
+- Revisión del estado de las PR y de los planes
+  de pruebas y calidad.
+- Apoyo en la actualización de la auditoría y del README.
+
+### Supervisión humana
+
+Alejandro ha ejecutado los comandos, comprobado sus
+resultados, incorporado los cambios y realizado los commits.
+
+### Resultado y limitaciones
+
+Se han atendido las observaciones documentales de
+ambos revisores. No se ha modificado el código fuente
+ni se han ejecutado nuevas pruebas o análisis de SonarQube.
+
+La verificación de la versión definitiva de entrega
+continúa pendiente.

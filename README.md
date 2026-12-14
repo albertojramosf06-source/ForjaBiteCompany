@@ -81,7 +81,10 @@ Commit auditado: `ffe1a8a`.
 - Cobertura global en SonarQube: 94,9 %.
 - Quality Gate: FAILED, con incidencias pendientes documentadas.
 - Los tres hitos tienen su implementación integrada.
-- Cierre documental de los hitos 2 y 3 pendiente de las PR #48 y #50.
+- Actualización del 14/12/2026: PR #48 y #56 integradas.
+  Pendiente la integración de las PR #50 y #52.
+- Pendiente identificar la versión definitiva de entrega
+  y repetir su verificación final.
 
 Los resultados, comprobaciones y limitaciones se recogen en el
 [documento de auditoría final S10](docs/auditoria-final-s10.md).
@@ -96,7 +99,10 @@ La documentación viva del proyecto se mantiene en:
 - [Plan de Gestión de Configuración](docs/plan-gestion-configuracion.md): ramas, revisión e integración.
 - [Plan de Calidad](docs/quality/QUALITY_PLAN.md): problemas, deuda y acciones.
 - [Plan de Pruebas](docs/testing/TEST_PLAN.md): flujo crítico, casos y pruebas implementadas.
-- [Ficha AI-01](docs/ai/AI-01-hito-funcional.md) y [registro de IA](AI_USAGE.md).
+- [Ficha AI-01](docs/ai/AI-01-hito-funcional.md): Hito 1, funcionalidad.
+- [Ficha AI-02](docs/ai/AI-02-hito-pruebas-verificacion.md): Hito 2, pruebas y verificación.
+- [Ficha AI-03](docs/ai/AI-03-hito-mantenimiento-calidad.md): Hito 3, mantenimiento y calidad.
+- [Registro de uso de IA](AI_USAGE.md).
 - [Modelo del registro](docs/diagrams/registro-usuarios.md), [decisiones de #10](docs/decisions/registro-usuarios.md), [decisión de #11](docs/decisions/registro-propietarios.md) y [decisión de #12](docs/decisions/inicio-sesion.md).
 
 - `docs/technical/`: base técnica y dependencias.
