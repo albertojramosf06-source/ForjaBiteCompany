@@ -22,7 +22,7 @@ que se conserva el comportamiento funcional.
 - Quality Profile activo: Java: Perfil_AlquilaYa; XML: Sonar way.
 - Quality Gate aplicado: PlayTime-Code-Gate.
 - Responsable principal del Hito 3: Diego López Barriocanal (asignado en #46).
-- Participantes y contribución de cada uno: Diego: análisis preliminar S8, creación de #46 y #47, localización del método y preparación de AI-03. Alberto: diagnóstico humano y consulta a Claude. Alejandro: configuración de JaCoCo (#44). Jorge: configuración de Sonar e importación de cobertura (#49). Carlos: revisión de #47 y actualización del Plan de Calidad en #45. Diego: aprobación de la alternativa B, refactorización (68d17da) e integración de #47 (12/12/2026). Alberto: correcciones y cierre de #45, actualización de esta ficha con Claude, `clean verify` y análisis de Sonar posterior al refactor (13/12/2026).
+- Participantes y contribución de cada uno: Diego: análisis preliminar S8, creación de #46 y #47, localización del método y preparación de AI-03. Alberto: diagnóstico humano y consulta a Claude. Alejandro: configuración de JaCoCo (#44). Jorge: configuración de Sonar e importación de cobertura (#49). Carlos: revisión de #47 y actualización del Plan de Calidad en #45. Diego: aprobación de la alternativa B, refactorización (68d17da) e integración de #47 (12/12/2026). Alberto: correcciones y cierre de #45, actualización de esta ficha con Claude, `clean verify` y análisis de Sonar posterior al refactor (13/12/2026). Carlos: regresión del Hito 3 con defecto deliberado (14/12/2026, TEST_PLAN, #56). Diego: ratificación de la selección, de la alternativa B y del análisis de Sonar del 12/12 (14/12/2026, comentario en #50). Jorge: revisión de esta ficha en #50 y comparación de Sonar antes/después en el QUALITY_PLAN (#52).
 
 ## 2. Punto de partida y selección del objetivo
 
@@ -46,7 +46,7 @@ Nota de trazabilidad: la selección inicial se hizo el 09/12/2026. La informaci�
 
 ### Motivo de selección
 
-Redacción de apoyo del 12/12, basada en #46, #45 y la propuesta registrada; pendiente de ratificación por Diego.
+Redacción de apoyo del 12/12, basada en #46, #45 y la propuesta registrada. Ratificada por Diego el 14/12/2026 en la #50: confirma que se eligió `registrar()` porque su complejidad cognitiva era 20, por encima del límite de 15.
 
 - Qué problema se observa: Sonar detecta complejidad cognitiva de 20 en registrar(), superior al límite de 15.
 - Por qué es relevante para el producto: el método es compartido por los registros de inquilinos y propietarios.
@@ -67,7 +67,7 @@ El equipo debe identificar y comprender la configuración de calidad que se est�
 - Condición(es) principales del Quality Gate: las tres condiciones incumplidas anteriores; resto pendiente de confirmar.
 - Estado del Quality Gate en la línea base: FAIL.
 - ¿Qué condición ha fallado, si procede?: las tres condiciones anteriores.
-- Interpretación del equipo: pendiente de ratificación. La mejora de una incidencia de mantenibilidad no garantiza superar todo el Quality Gate, pues hay otras incidencias fuera de alcance.
+- Interpretación del equipo: la mejora de una incidencia de mantenibilidad no garantiza superar todo el Quality Gate, pues hay otras incidencias fuera de alcance. El resultado del §9 lo confirma: `java:S3776` se cierra y el Gate sigue en FAIL por las mismas tres condiciones.
 - ¿Se ha modificado el Quality Profile o el Quality Gate?: no en S8; se mantendrán para la comparación.
 - Si se ha modificado, qué se ha cambiado y por qué: no aplica a la línea base.
 Recordatorio: el Quality Profile define qué reglas se aplican al análisis; el Quality Gate define qué condiciones debe cumplir el resultado para considerarse aceptable. No deben modificarse únicamente para “obtener verde”.
@@ -76,9 +76,9 @@ Recordatorio: el Quality Profile define qué reglas se aplican al análisis; el 
 
 - [x] Está respaldado por una evidencia real de calidad.
 - [x] La causa puede localizarse y comprenderse.
-- [ ] El cambio previsto tiene un alcance acotado (confirmar al aprobar el plan).
-- [ ] No exige añadir funcionalidad innecesaria (confirmar alcance).
-- [ ] Requiere una decisión técnica justificable (aprobación pendiente).
+- [x] El cambio previsto tiene un alcance acotado (confirmado al aprobar la alternativa B el 12/12/2026: un único método de `UsuarioService.java`).
+- [x] No exige añadir funcionalidad innecesaria (la alternativa B no cambia la entidad, la base de datos ni los mensajes).
+- [x] Requiere una decisión técnica justificable (alternativa A frente a B, §6).
 - [x] Su efecto puede comprobarse mediante pruebas.
 - [x] Permite comparar evidencia de calidad antes/después.
 
@@ -111,6 +111,16 @@ Se conserva el diagnóstico de Alberto, incluidos sus campos pendientes. Las acl
 Alternativa preferida inicialmente: Pendiente.
 
 Justificación: Pendiente.
+
+### Aclaración posterior (Alberto, 14/12/2026)
+
+Los campos que quedaron pendientes el 09/12 se completan aquí, después de la consulta al agente (§5) y de la aprobación de la alternativa B (§6). No forman parte del diagnóstico original, que se conserva tal cual arriba.
+
+- Qué significa la issue / métrica: la complejidad cognitiva mide lo difícil que es entender un método. Suma por cada `if`, más por cada nivel de anidamiento y por cada secuencia de operadores lógicos. La regla `java:S3776` del perfil la limita a 15 y `registrar()` tenía 20.
+- Comportamiento funcional que debe conservarse: los registros de inquilinos y propietarios deben aceptar y rechazar los mismos datos, con los mismos mensajes y en el mismo orden. El DNI se guarda con país `ES` y el pasaporte con el país normalizado.
+- Riesgo técnico: al estar todas las validaciones en un único método, cualquier cambio es difícil de revisar y puede romper uno de los dos registros sin que se note.
+- Impacto estimado: mantenibilidad. No se había detectado ningún fallo funcional.
+- Alternativa preferida inicialmente y justificación: la de objetos valor, la única que se planteó, porque cada campo comprobaría sus propias reglas. Su alcance (entidad, base de datos, formularios y pruebas) se valoró después, en el §6.
 
 ## 4. Contexto proporcionado al agente
 
@@ -170,10 +180,10 @@ El prompt debe pedir análisis y alternativas antes de modificar archivos, y deb
 | Aspecto | Diagnóstico humano | Análisis del agente | Coincidencia / diferencia |
 |---|---|---|---|
 | Causa | if anidado en la validación del DNI; recuento inicial 16 | Anidamiento del bloque DNI/pasaporte (12 de 20) y secuencias de \|\|; total 20 | Coinciden en el anidamiento; el humano no contaba las secuencias de \|\| y corrigió su recuento a 20 |
-| Impacto | Pendiente | Mantenibilidad | Pendiente |
+| Impacto | No se valoró el 09/12 (aclarado el 14/12 en el §3: mantenibilidad) | Mantenibilidad | Coinciden tras la aclaración: mantenibilidad, sin fallo funcional detectado |
 | Alternativas | Objetos valor para cada campo | A: objetos valor; B: extraer la validación del documento | Misma idea de fondo (sacar las validaciones de registrar()); difieren en el alcance |
-| Riesgos | Pendiente | Alcance grande en A; paisEmisor en B | Pendiente |
-| Verificación | Pendiente | 59 pruebas y nuevo análisis de Sonar | Pendiente |
+| Riesgos | No se valoraron el 09/12 | Alcance grande en A; paisEmisor en B | Solo el agente señaló el riesgo de `paisEmisor`; fue el punto que guio la regresión del §8 |
+| Verificación | No se planteó el 09/12 | 59 pruebas y nuevo análisis de Sonar | La propuso el agente; el equipo la amplió con la regresión y el defecto deliberado de Carlos (§8) |
 
 ### Revisión humana de la propuesta
 
@@ -206,11 +216,13 @@ El prompt debe pedir análisis y alternativas antes de modificar archivos, y deb
 
 ### Tipo de mantenimiento
 
-- [ ] Preventivo.
+- [x] Preventivo.
 - [ ] Perfectivo.
-- [ ] Refactorización orientada a calidad interna.
-- [ ] Resolución de deuda técnica documentada.
+- [x] Refactorización orientada a calidad interna.
+- [x] Resolución de deuda técnica documentada.
 - [ ] Otro:
+
+Es una refactorización: no cambia el comportamiento observable y mejora la calidad interna de `registrar()`. Resuelve una deuda documentada (`java:S3776`, QUALITY_PLAN §9.5 y §9.6 de #45) y es preventiva porque reduce el riesgo de introducir errores en cambios futuros del registro (el QUALITY_PLAN §9.7 de #52 la describe igual).
 
 ### Cambios realizados
 
@@ -221,23 +233,25 @@ El prompt debe pedir análisis y alternativas antes de modificar archivos, y deb
 
 ### Revisión del diff
 
-- [ ] El cambio corresponde al problema seleccionado.
-- [ ] No se ha ampliado innecesariamente el alcance.
-- [ ] No se ha añadido funcionalidad no solicitada.
-- [ ] El comportamiento observable esperado se mantiene.
-- [ ] El equipo comprende el cambio realizado.
-- [ ] No se han eliminado tests para facilitar el cambio.
-- [ ] No se han debilitado aserciones o requisitos.
-- [ ] No se han ocultado o suprimido issues solo para mejorar métricas.
-- [ ] No aparecen archivos generados, temporales o ajenos.
+- [x] El cambio corresponde al problema seleccionado.
+- [x] No se ha ampliado innecesariamente el alcance.
+- [x] No se ha añadido funcionalidad no solicitada.
+- [x] El comportamiento observable esperado se mantiene.
+- [x] El equipo comprende el cambio realizado.
+- [x] No se han eliminado tests para facilitar el cambio.
+- [x] No se han debilitado aserciones o requisitos.
+- [x] No se han ocultado o suprimido issues solo para mejorar métricas.
+- [x] No aparecen archivos generados, temporales o ajenos.
+
+Revisión del diff de `68d17da` (Alberto, con Claude, 13/12 y 14/12/2026): toca `UsuarioService.java` y esta ficha, sin pruebas, dependencias ni archivos generados. El bloque del documento pasa entero a `validarDocumento()` y `registrar()` lo llama en el mismo punto, antes de comprobar duplicados, así que se conserva el orden de las validaciones y los mensajes. Fuera del plan solo hay cambios de formato (tabla siguiente). El comportamiento se comprobó con la regresión del §8, y Sonar cierra la regla porque el método se divide, no porque se haya marcado la incidencia como aceptada.
 
 ### Problemas o ajustes durante la implementación
 
 | Problema detectado | Decisión / corrección |
 |---|---|
-| Reordenación de los imports | No estaba en el plan. No cambia el comportamiento; pendiente de que el equipo decida si se mantiene. |
-| El método nuevo tiene una sangría distinta a la del resto de la clase y hay una línea en blanco de más | Formato, sin efecto funcional. Pendiente de corregir. |
-| `validarDocumento()` reasigna su parámetro `paisEmisor` | Puede generar una incidencia nueva en Sonar. Revisar en el nuevo análisis (§9). |
+| Reordenación de los imports | No estaba en el plan y no cambia el comportamiento. Se mantiene: deshacerlo en S10 sería otro cambio de código sin valor funcional. |
+| El método nuevo tiene una sangría distinta a la del resto de la clase y hay una línea en blanco de más | Formato, sin efecto funcional. Se deja como deuda de formato (§10) para no añadir cambios de código en S10. |
+| `validarDocumento()` reasigna su parámetro `paisEmisor` | Revisado en el nuevo análisis (§9): Sonar no abre ninguna incidencia por ello. Las cuatro incidencias abiertas en `UsuarioService` son anteriores al refactor ([captura 03](../quality/evidencias/hito3/03-issues-usuarioservice.jpg)). |
 
 Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude). Estimación del agente, no medida por Sonar: `registrar()` ≈ 8 y `validarDocumento()` ≈ 12, ambos por debajo de 15.
 
@@ -246,7 +260,7 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 ### Riesgo de regresión identificado
 
 - Qué podría romperse con la intervención: propuesta de riesgo: perder la asignación paisEmisor = "ES" para DNI o alterar el país normalizado, el orden de validación o los mensajes de error.
-- Qué comportamiento debe protegerse: mismo resultado del registro y mismas excepciones para entradas válidas e inválidas. Pendiente de validar tras el cambio.
+- Qué comportamiento debe protegerse: mismo resultado del registro y mismas excepciones para entradas válidas e inválidas. Validado tras el cambio (ver evidencia de no regresión).
 
 ### Pruebas existentes reutilizadas
 
@@ -257,7 +271,7 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 
 | Prueba | Qué protege | Motivo |
 |---|---|---|
-| Ninguna | — | El commit `68d17da` solo modifica `UsuarioService.java`; no se añaden ni modifican pruebas. |
+| Ninguna | — | El commit `68d17da` modifica `UsuarioService.java` y esta ficha (AI-03); no añade ni modifica pruebas. |
 
 ### Ejecución reproducible
 
@@ -274,10 +288,10 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 
 ### Evidencia de no regresión
 
-- Caso funcional relevante comprobado:
-- Resultado esperado:
-- Resultado obtenido:
-- Qué demuestra:
+- Caso funcional relevante comprobado: el país emisor que devuelve `validarDocumento()`. Lo comprueban `normalizarEmailNombreYDocumento` (CP-04), `rechazarDniIncorrectoYDuplicado` (CP-10 y CP-11) y `pasaporteNormalizadoYUnicoPorPais` (CP-03 y CP-13).
+- Resultado esperado: un DNI con país vacío se guarda con `ES`; el mismo DNI enviado con país `FR` se rechaza como duplicado; un pasaporte con país `fr` se guarda como `FR` y su duplicado se rechaza.
+- Resultado obtenido: las tres pasan sobre `main` el 14/12/2026 (Carlos), dentro de las 59 de `clean verify`. Con un defecto deliberado (quitar `paisEmisor =` delante de `validarDocumento(...)`) fallan las tres; al restaurar el código vuelven a pasar.
+- Qué demuestra: la regresión detecta el riesgo principal del cambio. Limitación: las pruebas de servicio no comprueban los mensajes de error del documento; que no cambian se comprobó en el diff de `68d17da`. Detalle en el TEST_PLAN §9.
 
 ## 9. Nuevo análisis de calidad y comparación antes/después
 
@@ -297,7 +311,7 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 | Indicador | Antes | Después | Interpretación |
 |---|---|---|---|
 | Issue / regla seleccionada | java:S3776: 20 (límite 15) | Cerrada (*Fixed*): `registrar()` ya no supera 15 | El problema seleccionado desaparece ([captura 02](../quality/evidencias/hito3/02-s3776-cerrada.jpg)). |
-| Maintainability / deuda | A; 13 Code Smells | A; 13 Code Smells; deuda de 125 min | Se cierra `java:S3776`, pero aparece una `java:S5778` más en `UsuarioServiceTests` (línea 357, prueba CP-33 de #44), ajena al refactor. Las incidencias de mantenibilidad de impacto alto pasan de 4 a 3. Deuda: 130 min el 09/12 y 125 min ahora. |
+| Maintainability / deuda | A; 13 Code Smells | A; 13 Code Smells; deuda de 125 min | Se cierra `java:S3776`, pero aparece una `java:S5778` más en `UsuarioServiceTests` (línea 357, prueba CP-33 de #44), ajena al refactor. Las incidencias de mantenibilidad de impacto alto pasan de 4 a 3. Deuda de mantenibilidad: 130 min el 09/12 y 125 min ahora (−10 min de `java:S3776` y +5 min de `java:S5778`). |
 | Cobertura | 94,9 % | 94,9 % | Sin cambios. |
 | Duplicación | 0,0 % | 0,0 % | Sin cambios. |
 | Quality Profile | Perfil_AlquilaYa (Java); Sonar way (XML) | Perfil_AlquilaYa (Java, reglas sin cambios desde el 06/06/2026); Sonar way (XML) | El mismo. |
@@ -313,43 +327,51 @@ Observaciones registradas al revisar el diff el 13/12/2026 (Alberto, con Claude)
 
 Observaciones de trazabilidad (historial de Sonar consultado el 13/12/2026):
 
-- El análisis del 12/12/2026 a las 18:22 está registrado con el commit `c3336a3`, que aún no tenía el refactor, pero en él `java:S3776` ya aparece como cerrada. Lo más probable es que se analizara la copia local con el cambio sin commitear (`68d17da` es de las 18:32). Pendiente de que Diego lo confirme.
+- El análisis del 12/12/2026 a las 18:22 está registrado con el commit `c3336a3`, que aún no tenía el refactor, pero en él `java:S3776` ya aparece como cerrada. Se analizó la copia local con el cambio sin commitear (`68d17da` es de las 18:32): Diego lo confirmó el 14/12/2026 en la #50.
+- Discrepancia de minutos del 09/12 (150 en el QUALITY_PLAN §9.3 y 130 en esta ficha): revisada por Diego el 14/12/2026 en la #52 con la captura original. Los 150 min son el esfuerzo total y los 130 min, solo mantenibilidad; la diferencia son los 20 min del bug. Ahora hay 145 min en total y 125 min de mantenibilidad. La variación de 5 min encaja con el cierre de `java:S3776` (−10 min) y la nueva `java:S5778` de CP-33 (+5 min).
 - El análisis de Jorge del 12/12/2026 a las 10:13 (`04a014b`, #49) ya no aparece en el historial: el servidor conserva un solo análisis por día. Sus datos están en las capturas de #49.
 - El análisis del 18/11/2026 corresponde al commit `10a3083`.
 
 ### Resultado sobre el problema seleccionado
 
-- [ ] Resuelto.
+- [x] Resuelto.
 - [ ] Mejorado parcialmente.
 - [ ] Se mantiene, pero la decisión queda justificada.
 - [ ] Ha aparecido un efecto no esperado que requiere revisión.
 
-**Propuesta pendiente de confirmar por el equipo:** resuelto.
+**Resultado confirmado por el equipo:** resuelto. Lo confirman Diego (comentario en la #50) y Jorge (revisión de la #50), ambos el 14/12/2026.
 
-Interpretación del cambio (propuesta): `registrar()` deja de concentrar la validación del documento y Sonar cierra `java:S3776` sin que aparezcan incidencias nuevas en el código modificado. El resto de indicadores no cambia.
+Interpretación del cambio: `registrar()` deja de concentrar la validación del documento y Sonar cierra `java:S3776` sin que aparezcan incidencias nuevas en el código modificado. El resto de indicadores no cambia.
 
-¿La mejora de la métrica corresponde realmente a una mejora del código? (propuesta): Sí.
+¿La mejora de la métrica corresponde realmente a una mejora del código?: Sí.
 
-Justificación (propuesta): la regla deja de saltar porque el método se ha dividido, no porque se haya ocultado o aceptado la incidencia, y las 59 pruebas siguen pasando. La mejora es local: el número total de code smells no baja por una incidencia de pruebas ajena al refactor, y el Quality Gate sigue fallando por otras condiciones.
+Justificación: la regla deja de saltar porque el método se ha dividido, no porque se haya ocultado o aceptado la incidencia, y las 59 pruebas siguen pasando. La mejora es local: el número total de code smells no baja por una incidencia de pruebas ajena al refactor, y el Quality Gate sigue fallando por otras condiciones.
 
 La comparación debe hacerse sobre el mismo proyecto y un contexto equivalente. Si cambia la rama, el commit, el alcance analizado o cualquier condición relevante, debe explicarse.
 
 ## 10. Actualización de documentación y deuda técnica
 
 docs/quality/QUALITY_PLAN.md
-- [x] Se ha actualizado la incidencia / deuda seleccionada (§9.6: refactor integrado en #47; falta el Sonar posterior).
+- [x] Se ha actualizado la incidencia / deuda seleccionada (§9.6: refactor integrado en #47; el Sonar posterior se recoge en §9.7 con la #52).
 - [x] Se ha registrado la decisión adoptada (§9.6 y §9.7, #45).
-- [ ] Se ha añadido la evidencia antes/después.
-- [ ] Se ha registrado el Quality Profile y Quality Gate utilizados cuando sean relevantes.
-- [ ] Se ha indicado el commit / fecha correspondiente.
-- [ ] Se han actualizado responsables o acciones, si procede.
+- [x] Se ha añadido la evidencia antes/después (§9.7, #52).
+- [x] Se ha registrado el Quality Profile y Quality Gate utilizados cuando sean relevantes (§9.7, #52).
+- [x] Se ha indicado el commit / fecha correspondiente (`04a014b` el 12/12 y `ffe1a8a` el 13/12, §9.7, #52).
+- [x] Se han actualizado responsables o acciones, si procede (§9.6 y §9.8).
+
+Estas actualizaciones del QUALITY_PLAN llegan con la #52 (Jorge), que debe integrarse junto con esta ficha.
 
 ### Deuda pendiente
 
 - Qué queda pendiente después del Hito 3:
-- Qué se acepta conscientemente:
-- Motivo:
-- Prioridad futura:
+  - El Quality Gate sigue en FAIL por las tres condiciones de la línea base: 1 bug, 13 Code Smells (máximo 10) y 6 incidencias nuevas (máximo 0).
+  - El bug es `java:S5998` (expresión regular del email, línea 17 de `UsuarioService`), junto con `java:S5843` sobre la misma expresión.
+  - Siguen abiertos los avisos `java:S5778` de `UsuarioServiceTests` (líneas 99, 101, 107 y 109, y el de CP-33 en la línea 357), así como `java:S107` (`registrar()` recibe 8 parámetros, uno más del máximo).
+  - La complejidad cognitiva total de `UsuarioService` sigue en 32: se ha repartido entre los dos métodos, no reducido.
+  - Quedan pendientes de formato en `validarDocumento()` (sangría y línea en blanco de más).
+- Qué se acepta conscientemente: que el Gate siga fallando al cerrar el Hito 3 y la deuda de formato del refactor.
+- Motivo: el Hito 3 se limitó a `java:S3776` (§6, «Límites de la intervención»). Las demás incidencias son anteriores al refactor y ajenas a él, y la S10 no admite trabajo nuevo antes de la entrega. El límite de 255 caracteres del email acota el riesgo de `java:S5998` (QUALITY_PLAN §9.7).
+- Prioridad futura: alta para `java:S5998` y `java:S5843`, porque son el bug que hace fallar el Gate. Media para los `java:S5778` de las pruebas (TEST_PLAN §10.4) y `java:S107`. Baja para el formato de `validarDocumento()`.
 
 ## 11. Evidencias
 
@@ -361,13 +383,13 @@ docs/quality/QUALITY_PLAN.md
 | Problema / issue / deuda seleccionada | #46 |
 | Diagnóstico humano previo | §3, registro de Alberto |
 | Prompt y análisis del agente | §4 y §5, registro original de Claude |
-| Comparación humano–agente | §6; alternativa B aprobada por Diego el 12/12/2026 (quedan campos pendientes en la tabla) |
+| Comparación humano–agente | §6; alternativa B aprobada por Diego el 12/12/2026 y ratificada en la #50 el 14/12/2026 |
 | Plan final aprobado | §6, «Plan final aprobado» |
 | Diff / refactorización realizada | [68d17da](https://github.com/albertojramosf06-source/ForjaBiteCompany/commit/68d17da) |
-| Pruebas de regresión | §8: `clean verify` de Alberto del 13/12/2026 sobre `ffe1a8a` (59 pruebas, 0 fallos) |
+| Pruebas de regresión | §8: `clean verify` de Alberto del 13/12/2026 sobre `ffe1a8a` (59 pruebas, 0 fallos); regresión con defecto deliberado de Carlos del 14/12/2026 (TEST_PLAN §9, #56) |
 | clean verify correcto | §8: `BUILD SUCCESS` el 13/12/2026 a las 17:34 |
 | Sonar antes/después | Antes: #49. Después: análisis del 13/12/2026 ([overview](../quality/evidencias/hito3/01-overview.jpg), [S3776 cerrada](../quality/evidencias/hito3/02-s3776-cerrada.jpg), [incidencias de UsuarioService](../quality/evidencias/hito3/03-issues-usuarioservice.jpg), [actividad](../quality/evidencias/hito3/04-actividad.jpg)) |
-| QUALITY_PLAN.md actualizado | #45 (§9.6 y §9.7), integrada el 13/12/2026 |
+| QUALITY_PLAN.md actualizado | #45 (§9.6 y §9.7), integrada el 13/12/2026; comparación antes/después en §9.7 con la #52 |
 | Pull Request / revisión | #47; comentario de Carlos del 12/12/2026 |
 
 ## 12. Pull Request, integración y revisión
@@ -403,49 +425,49 @@ docs/quality/QUALITY_PLAN.md
 
 ### Conclusión
 
-- Problema de calidad seleccionado:
-- Por qué se priorizó:
-- Qué diagnosticó inicialmente el equipo:
-- Qué aportó el agente:
-- En qué coincidieron o discreparon ambos análisis:
-- Qué decisión humana fue más importante:
-- Qué cambio se realizó:
-- Cómo se protegió frente a regresiones:
-- Qué cambió en Sonar / calidad:
-- Qué Quality Profile y Quality Gate se utilizaron y cómo influyeron en el análisis:
-- Qué deuda queda pendiente:
+- Problema de calidad seleccionado: complejidad cognitiva de 20 en `UsuarioService.registrar()` (`java:S3776`, límite 15), issue #46.
+- Por qué se priorizó: era la incidencia de mantenibilidad de prioridad alta del QUALITY_PLAN (§9.5 y §9.7 de #45), en un método que comparten los registros de inquilinos y propietarios, y se podía tratar sin añadir funcionalidad.
+- Qué diagnosticó inicialmente el equipo: un `if` anidado en la validación del DNI, con un recuento propio de 16, y la idea de convertir cada campo en un objeto que valide sus propias reglas.
+- Qué aportó el agente: el recuento completo hasta 20 (faltaban las secuencias de `||`), una alternativa de menor alcance (B) y el riesgo concreto de perder `paisEmisor = "ES"` al extraer el método.
+- En qué coincidieron o discreparon ambos análisis: coincidieron en la causa principal (el anidamiento del bloque del documento) y en la idea de sacar las validaciones de `registrar()`. Discreparon en el alcance: el diagnóstico humano proponía objetos valor para todos los campos y el agente señaló su coste.
+- Qué decisión humana fue más importante: elegir la alternativa B y descartar la A (Diego, 12/12/2026), limitando la intervención a un método sin tocar la entidad, la base de datos ni los mensajes.
+- Qué cambio se realizó: se extrajo la validación del DNI y del pasaporte a `validarDocumento()`, que devuelve el país emisor (`68d17da`, #47).
+- Cómo se protegió frente a regresiones: `clean verify` con las 59 pruebas antes y después, y un defecto deliberado (quitar `paisEmisor =`) que las tres pruebas del país emisor detectan (§8).
+- Qué cambió en Sonar / calidad: `java:S3776` pasa a *Fixed*; las incidencias de mantenibilidad de impacto alto bajan de 4 a 3; la cobertura (94,9 %) y la duplicación (0 %) no cambian; la deuda de mantenibilidad pasa de 130 a 125 min.
+- Qué Quality Profile y Quality Gate se utilizaron y cómo influyeron en el análisis: `Perfil_AlquilaYa` (Java) y `PlayTime-Code-Gate`, sin cambios entre los dos análisis. El perfil marca el límite de 15 que define el problema. El Gate sigue en FAIL por condiciones ajenas al hito, así que se interpreta la regla seleccionada y no el color del Gate.
+- Qué deuda queda pendiente: el bug `java:S5998` y `java:S5843` en la expresión del email, los `java:S5778` de las pruebas, `java:S107` y el formato de `validarDocumento()` (§10).
 
 ### Estado final
 
-- [ ] Problema real de calidad seleccionado y justificado.
-- [ ] Diagnóstico humano realizado antes de usar IA.
-- [ ] Análisis agéntico documentado.
-- [ ] Comparación humano–agente realizada.
-- [ ] Plan aprobado explícitamente.
-- [ ] Cambio / refactorización revisado.
-- [ ] Pruebas de regresión ejecutadas.
-- [ ] Build completo correcto.
-- [ ] Sonar ejecutado antes y después.
-- [ ] Quality Profile identificado y reglas relevantes comprendidas.
-- [ ] Quality Gate identificado e interpretado correctamente.
-- [ ] Cualquier cambio de Quality Profile / Quality Gate está justificado.
-- [ ] Resultado interpretado, no solo capturado.
-- [ ] QUALITY_PLAN.md actualizado.
-- [ ] Evidencias completadas.
-- [ ] PR revisable / integrada según corresponda.
+- [x] Problema real de calidad seleccionado y justificado.
+- [x] Diagnóstico humano realizado antes de usar IA.
+- [x] Análisis agéntico documentado.
+- [x] Comparación humano–agente realizada.
+- [x] Plan aprobado explícitamente.
+- [x] Cambio / refactorización revisado.
+- [x] Pruebas de regresión ejecutadas.
+- [x] Build completo correcto.
+- [x] Sonar ejecutado antes y después.
+- [x] Quality Profile identificado y reglas relevantes comprendidas.
+- [x] Quality Gate identificado e interpretado correctamente.
+- [x] Cualquier cambio de Quality Profile / Quality Gate está justificado (no se cambió ninguno).
+- [x] Resultado interpretado, no solo capturado.
+- [ ] QUALITY_PLAN.md actualizado (pendiente de integrar la #52).
+- [x] Evidencias completadas.
+- [x] PR revisable / integrada según corresponda (#47 integrada; esta ficha, en la #50).
 
 ### Resumen breve para defensa
 
-- Problema seleccionado:
-- Evidencia inicial:
-- Diagnóstico humano:
-- Qué propuso el agente:
-- Qué aceptó / modificó / rechazó el equipo:
-- Cambio realizado:
-- Regresión ejecutada:
-- Resultado Sonar antes/después:
-- Quality Profile / Quality Gate utilizados:
-- Conclusión:
+- Problema seleccionado: `registrar()` tenía una complejidad cognitiva de 20 frente al límite de 15 (`java:S3776`, #46).
+- Evidencia inicial: análisis de Sonar del 12/12/2026 sobre `04a014b` (#49): Quality Gate en FAIL, 13 Code Smells, 1 bug y cobertura del 94,9 %.
+- Diagnóstico humano: `if` anidado en la validación del DNI (recuento de 16) y propuesta de objetos valor.
+- Qué propuso el agente: alternativa A (objetos valor) o B (extraer la validación del documento); recomendó B y avisó del riesgo de `paisEmisor`.
+- Qué aceptó / modificó / rechazó el equipo: aceptó B y rechazó A por su alcance.
+- Cambio realizado: `validarDocumento()` en `68d17da`; un solo archivo de producción.
+- Regresión ejecutada: 59 pruebas en verde antes y después; el defecto deliberado hace fallar las 3 pruebas del país emisor.
+- Resultado Sonar antes/después: `java:S3776` cerrada, misma cobertura y duplicación, impacto alto de 4 a 3, deuda de 130 a 125 min.
+- Quality Profile / Quality Gate utilizados: `Perfil_AlquilaYa` y `PlayTime-Code-Gate`, sin cambios; el Gate sigue en FAIL por condiciones ajenas al hito.
+- Conclusión: el problema seleccionado queda resuelto sin cambiar el comportamiento. La mejora es local y la deuda que queda está identificada y priorizada.
 
 ### Regla final
 
