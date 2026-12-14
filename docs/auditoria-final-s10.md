@@ -190,3 +190,89 @@ el cierre documental.
 
 No se modifican estos documentos durante la auditoría
 para evitar duplicar el trabajo de otros integrantes.
+
+## 7. Ampliación de la auditoría tras la revisión (14/12/2026)
+
+### 7.1. Evidencias de la auditoría
+
+- [Siete capturas de la auditoría S10](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/51#issuecomment-7679503353).
+- [Captura de cobertura global de SonarQube (94,9 %)](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/01-overview.jpg).
+
+La captura de SonarQube de la PR #51 muestra un
+100 % de cobertura sobre 8 líneas de código nuevo.
+La cobertura global del proyecto es del 94,9 %.
+
+Ambas métricas corresponden a ámbitos diferentes.
+Se conservan los resultados originales de la auditoría
+del 13/12/2026, sin atribuirlos a una versión posterior.
+
+### 7.2. Revisión del repositorio
+
+- Se ha actualizado la rama de auditoría con origin/main
+  (commit 02603ac).
+- Se ha resuelto el conflicto en AI_USAGE.md conservando
+  las aportaciones de Alejandro y Carlos.
+- Se ha comprobado el estado de los archivos versionados
+  mediante git ls-files.
+- No se han detectado archivos temporales ni generados
+  según los patrones comprobados.
+- No se han encontrado archivos con nombres asociados
+  a credenciales o claves privadas.
+- La búsqueda mediante git grep no ha encontrado
+  coincidencias con los patrones de tokens de GitHub,
+  SonarQube y claves privadas comprobados.
+
+Estas comprobaciones son una revisión básica de los
+archivos actuales y no garantizan la ausencia de
+secretos en todo el historial del repositorio.
+
+### 7.3. Trazabilidad y seguimiento de las PR
+
+- Hito 1: issue #10 y PR #25, revisada e integrada.
+- Hito 2: issues #41 y #43, PR #42 y #44 integradas.
+- Hito 3: issue #46 y PR #47 integrada en main.
+- La PR #47 se integró sin aprobación formal del
+  cambio final, aunque existían observaciones del revisor.
+- La PR #51 contiene cinco commits iniciales de
+  auditoría, documentación y registro de IA.
+- Las ramas y los mensajes de los commits permiten
+  identificar las aportaciones de cada integrante.
+
+Actualizaciones posteriores a la auditoría del 13/12:
+
+- [PR #48](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/48):
+  cierre documental del Hito 2, revisada e integrada.
+- [PR #50](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/50):
+  cierre documental del Hito 3, pendiente de integración.
+- [PR #52](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/52):
+  actualización del Plan de Calidad tras el Hito 3,
+  pendiente de integración.
+- [PR #56](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/56):
+  regresión del Hito 3 documentada por Carlos e integrada.
+
+Estado comprobado el 14/12/2026.
+Se mantienen los resultados históricos del 13/12/2026.
+
+### 7.4. Revisión de los planes de pruebas y calidad
+
+Según la diapositiva 9 de S10, se comprueba la
+coherencia entre el README y los planes del proyecto.
+
+- [TEST_PLAN](testing/TEST_PLAN.md): actualizado el
+  14/12/2026 mediante la PR #56. Incluye la regresión
+  del Hito 3, 59 pruebas correctas y la comprobación
+  mediante un defecto deliberado. Sus resultados
+  coinciden con la auditoría del 13/12.
+
+- [QUALITY_PLAN](quality/QUALITY_PLAN.md): recoge
+  la cobertura global del 94,9 %, las incidencias,
+  la deuda técnica y el Quality Gate FAILED.
+  La actualización posterior al Hito 3 está pendiente
+  de integración mediante la PR #52.
+
+- [README](../README.md): recoge las instrucciones
+  de recuperación, construcción y ejecución,
+  junto con los resultados de la auditoría S10.
+
+Los tres documentos deberán revisarse nuevamente
+cuando se establezca la versión definitiva de entrega.
