@@ -207,7 +207,7 @@ Se ha detectado una condición sin cubrir en el inicio de sesión y se ha añadi
 
 También se ha actualizado el TEST_PLAN y añadido la skill Software verification en AGENTS.md.
 
-El 12/12/2026, Codex repitió `.\mvnw.cmd clean verify` sobre `main` en `edb89fe`. Las 59 pruebas pasaron sin errores ni omisiones. JaCoCo registró 56 de 56 ramas cubiertas. La comprobación de la cobertura importada en Sonar corresponde a S8.
+El 12/12/2026 se ejecutó `.\mvnw.cmd clean verify` sobre `main` en `edb89fe`. Las 59 pruebas pasaron sin fallos, errores ni omisiones. JaCoCo registró 56 de 56 ramas cubiertas. La comprobación de la cobertura importada en Sonar corresponde a S8.
 
 Regla final: la IA propone y ejecuta comprobaciones; el equipo comprende,
 revisa, decide y conserva la responsabilidad sobre lo entregado.

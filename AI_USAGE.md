@@ -1,6 +1,20 @@
 # Registro de uso de IA
 Este documento recoge los usos relevantes de inteligencia artificial realizados durante el proyecto.
 
+## S8 · Importación de cobertura en SonarQube — 12/12/2026
+
+Jorge pidió comprobar si el equipo ya había conectado JaCoCo y Sonar, completar
+la conexión y guardar evidencias para el Hito 3. Codex revisó las ramas publicadas,
+la configuración de Alejandro en #44, el análisis preliminar de Diego en #45 y
+las diapositivas 11 y 12 de S8. Se reutilizó el informe de JaCoCo existente.
+
+Codex configuró Maven, ejecutó la verificación y preparó el escaneo. Jorge
+introdujo el token en su equipo. Codex comprobó el registro de importación y
+el panel del servidor, guardó las capturas y preparó la PR a petición de Jorge.
+La [evidencia de S8](docs/quality/evidencias/sonar-s8/README.md) distingue la
+cobertura local de la global y recoge las condiciones que siguen fallando.
+Queda pendiente la revisión humana de los cambios.
+
 ## Publicación de la revisión conjunta — 20 de octubre de 2026
 
 Jorge autoriza expresamente guardar y subir todo el paquete revisado y abrir una
@@ -437,4 +451,18 @@ de defectos.
 
 El 09/12/2026 se integraron en `main` el plan inicial y las pruebas de #41 mediante la [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) (`e71ed9b`) y la ampliación de #43 con JaCoCo mediante la [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) (`edb89fe`).
 
-A petición de Jorge, Codex contrastó el historial con AI-02 y el plan de pruebas, actualizó los estados y comprobó los informes de Maven y JaCoCo de la versión integrada. La revisión de esta actualización corresponde al equipo.
+A petición de Jorge, Codex contrastó el historial con AI-02 y el plan de pruebas, actualizó los estados y comprobó los informes de Maven y JaCoCo de la versión integrada. El 14/12, tras la revisión de Carlos en #48, Codex corrigió el §9, unificó la referencia a la ejecución del 12/12 y distinguió la verificación posterior a #47.
+
+## Cierre de S8 (#45) y revisión de PR  12 de diciembre de 2026
+
+**Responsable:** Carlos Ramos Cabañas.
+
+**Herramienta:** Claude, como asistente. Leyó el repositorio público para saber los cambios de mis compañeros y los que faltaba; y las capturas de Sonar de la #45 y la #49; no subió cambios, ni tiene permisos. No pudo ejecutar Maven, así que todas las ejecuciones son mias.
+
+**En qué ayudó la IA:** usé Claude como apoyo. En la #45 me ayudó a relacionar los mensajes de las capturas de Sonar con sus reglas, me propuso una decisión para cada incidencia del §9.6 del Plan de Calidad y me ayudó a unir la versión de Diego con la de `main` (#49). Para el §10.4 del TEST_PLAN me indicó, a partir del código, a qué corresponden las 10 líneas sin cubrir.
+
+**Qué hice yo:** la decisión final de cada incidencia del §9.6 y de las pruebas que quedan pendientes en el TEST_PLAN es mía. Revisé la #48 y pedí cambios (§9 del TEST_PLAN y rama documental), y probé la #49 en su rama antes de aprobarla e integrarla. Acordé con Diego terminar la #45, hice el merge de `main` en su rama, ejecuté las pruebas, comprobé en el informe de JaCoCo que las líneas sin cubrir por paquete (6, 2 y 2) coinciden con el §10.4 y revisé los documentos antes de cada commit. No se ha cambiado código ni pruebas.
+
+**Verificación:** `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas; JaCoCo: 23 de 612 instrucciones, 0 de 56 ramas y 10 líneas sin cubrir. En este cierre no se ha lanzado `sonar:sonar`.
+
+**Pendiente:** que otro integrante revise la #45; revisar la #47 (Hito 3); las incidencias aceptadas del §9.6 y las pruebas pendientes del §7 del TEST_PLAN.
