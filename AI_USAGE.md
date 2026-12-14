@@ -415,7 +415,7 @@ de `< 8`: 1 prueba roja por ausencia de la excepción esperada; servicio
 restaurado; `.\mvnw.cmd clean verify`: BUILD SUCCESS, 58 pruebas, sin fallos,
 errores u omitidas. Producción sin diferencias. Logs en tmp, no versionados.
 
-**Estado:** preparado localmente para revisión; S7/JaCoCo e integración pendientes.
+**Estado antes de S7:** preparado localmente para revisión, con JaCoCo e integración pendientes.
 Detalle: [AI-02](docs/ai/AI-02-hito-pruebas-verificacion.md).
 
 ## Hito 2, parte S7 (#43) — 9 de diciembre de 2026
@@ -443,9 +443,15 @@ con BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
 aumentó del 98 % al 100 %. Esto no garantiza la ausencia
 de defectos.
 
-**Estado:** S7 verificada localmente y revisada por un compañero, pendiente de integración.
+**Estado previo al merge:** S7 verificada localmente y revisada por un compañero.
 
 **Evidencias:** [Capturas finales de Maven y JaCoCo en la PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44#issuecomment-7561613637).
+
+### 12/12/2026 · Cierre documental del Hito 2
+
+El 09/12/2026 se integraron en `main` el plan inicial y las pruebas de #41 mediante la [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) (`e71ed9b`) y la ampliación de #43 con JaCoCo mediante la [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) (`edb89fe`).
+
+A petición de Jorge, Codex contrastó el historial con AI-02 y el plan de pruebas, actualizó los estados y comprobó los informes de Maven y JaCoCo de la versión integrada. El 14/12, tras la revisión de Carlos en #48, Codex corrigió el §9, unificó la referencia a la ejecución del 12/12 y distinguió la verificación posterior a #47.
 
 ## Cierre de S8 (#45) y revisión de PR  12 de diciembre de 2026
 
@@ -502,3 +508,16 @@ de revisión e integración. Retrospectiva y versión
 definitiva pendientes de coordinación con el equipo.
 
 **Documentación:** [Auditoría final S10](docs/auditoria-final-s10.md).
+## Regresión del Hito 3 (#46) y revisión de PR  14 de diciembre de 2026
+
+**Responsable:** Carlos Ramos Cabañas.
+
+**Herramienta:** Claude, como apoyo. Leyó el repositorio público; no subió cambios ni podía ejecutar Maven.
+
+**En qué ayudó la IA:** usé Claude como apoyo. Me ayudó a localizar en el diff de `68d17da` qué pruebas cubren el riesgo del país emisor y me propuso un defecto deliberado para comprobarlo. También me ayudó a redactar la actualización del TEST_PLAN, la evidencia de no regresión de la AI-03 y los comentarios de revisión de la #48, la #50, la #51 y la #52.
+
+**Qué hice yo:** la regresión del Hito 3 la hice yo: ejecuté las pruebas en mi equipo, metí el defecto deliberado, comprobé que fallaban las tres pruebas y restauré el código. Revisé el diff de `68d17da`, aprobé e integré la #48 y revisé el TEST_PLAN antes del commit. La decisión de qué se documenta y qué queda pendiente es mía. No se ha cambiado código ni pruebas.
+
+**Verificación:** con el defecto deliberado fallaron las 3 pruebas elegidas y, al restaurar el código, volvieron a pasar; `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
+
+**Pendiente:** las pruebas débiles del §7 y la prueba del error de integridad de propietarios.
