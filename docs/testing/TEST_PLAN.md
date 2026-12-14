@@ -13,10 +13,10 @@
 
 - **Equipo / empresa:** ForjaBiteCompany  
 - **Repositorio:** [albertojramosf06-source/ForjaBiteCompany](https://github.com/albertojramosf06-source/ForjaBiteCompany)  
-- **Versión del documento:** 0.2  
+- **Versión del documento:** 0.3
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas  
 - **Sprint / iteración actual:** Iteración 4 (propuesta en #34, pendiente de acuerdo del equipo)  
-- **Última actualización:** 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
+- **Última actualización:** 14/12/2026. Cierre documental de S7 tras la integración del 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
 
 ---
 
@@ -176,7 +176,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-29 | `UsuarioServiceTests.rechazarCredencialesVacias` | Integración | Credenciales vacías rechazadas | Implementada |
 | CP-30 | `UsuarioServiceTests.guardarContrasenaCifrada`, `UsuarioControllerTests.noDevolverLaContrasenaTrasUnError`, `UsuarioControllerTests.formularioDeRegistroPideContrasena` | Integración y Web | Contraseña guardada cifrada y no devuelta en el formulario | Implementada |
 | CP-31 | `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Integración | Contraseña no válida rechazada sin guardar | Implementada |
-| CP-32 | `UsuarioServiceTests.aceptarContrasenaEnLosLimites`, `rechazarContrasenaNoValidaAlRegistrar`, `rechazarContrasenaDeSieteCaracteresSinGuardarUsuario`, `aceptarContrasenaDeOchoCaracteresYRecuperarUsuario`, `aceptarContrasenaDeNueveCaracteresYRecuperarUsuario` | Integración | Límites de la contraseña; 7 con mensaje exacto y cero filas; 8 y 9 con recuperación y rol | Ampliación local #43, pendiente de revisión |
+| CP-32 | `UsuarioServiceTests.aceptarContrasenaEnLosLimites`, `rechazarContrasenaNoValidaAlRegistrar`, `rechazarContrasenaDeSieteCaracteresSinGuardarUsuario`, `aceptarContrasenaDeOchoCaracteresYRecuperarUsuario`, `aceptarContrasenaDeNueveCaracteresYRecuperarUsuario` | Integración | Límites de la contraseña; 7 con mensaje exacto y cero filas; 8 y 9 con recuperación y rol | Ampliación de #43 integrada en #44 |
 | CP-33 | `UsuarioServiceTests.rechazarContrasenaDemasiadoLargaAlIniciarSesion` | Integración | Rechazo de contraseñas superiores a 72 bytes durante el inicio de sesión | Implementada |
 
 ### Criterios de diseño
@@ -272,7 +272,12 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 - [x] Los fallos existentes están identificados y documentados.
 - [x] No existen pruebas deshabilitadas o eliminadas únicamente para obtener un build verde.
 
-### Última ejecución
+### Última ejecución del Hito 2
+
+El 12/12/2026 se ejecutó `.\mvnw.cmd clean verify` sobre `main` en `edb89fe`. Las 59 pruebas pasaron sin fallos, errores ni omisiones.
+JaCoCo registró 129 de 139 líneas y 56 de 56 ramas cubiertas. La comprobación posterior al mantenimiento se recoge por separado en el §12.
+
+### Ejecución inicial de S6 — 06/12/2026
 
 - **Fecha:** 06/12/2026
 - **Resultado:** BUILD SUCCESS  Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
@@ -393,7 +398,7 @@ Análisis de Sonar del 12/12/2026 sobre `04a014b` (#49), el primero con la cober
 | Corregir las pruebas débiles de §7 | Deben fallar por la razón correcta | Media | Carlos | En progreso: 1 corregida, el resto pendiente |
 | Añadir casos y pruebas del registro de propietarios (FP-02) | #11 integrada en `main` | Alta | Carlos | Hecho: CP-19 a CP-24 |
 | Añadir casos y pruebas del inicio de sesión (FP-03) | #12 integrada en `main` | Alta | Carlos | Hecho: CP-25 a CP-32 |
-| Hito 2: prueba propuesta por la IA, revisada y mejorada por el equipo (`docs/ai/AI-02-hito-pruebas-verificacion.md`) | Exigido en S6 y S7 | Alta | Carlos | #43: parte S6 preparada localmente por Codex con decisiones de Jorge, pendiente de revisión; S7 verificada por Alejandro, pendiente de revisión e integración |
+| Hito 2: prueba propuesta por la IA, revisada y mejorada por el equipo (`docs/ai/AI-02-hito-pruebas-verificacion.md`) | Exigido en S6 y S7 | Alta | Carlos | Hecho en #44. Jorge revisó la propuesta de Codex para CP-32, Alejandro verificó S7 y Alberto reforzó CP-33 |
 | Selector de documento con JavaScript | Las pruebas web usan MockMvc, sin navegador | Baja | Equipo | Pendiente |
 | Revisar los casos si el cliente cambia los datos obligatorios o el documento | Modelo de usuario provisional, pendiente de #15 | Media | Equipo | Pendiente |
 | Verificación y mejora de cobertura S7 | JaCoCo detectó una rama sin cubrir en iniciarSesion | Alta | Alejandro | Hecho: CP-33 implementado, 59 pruebas correctas y 100 % de cobertura de ramas |
@@ -415,14 +420,14 @@ El plan debe actualizarse cuando:
 
 ## 12. Resumen del estado de pruebas
 
-> Completar en 3–5 líneas y mantenerlo actualizado.
+El 14/12/2026 se repitió `.\mvnw.cmd clean verify` en un clon limpio de `main` (`ffe1a8a`), tras el mantenimiento de #47. El §9 conserva la medición de cierre del Hito 2.
 
 - **Principales comportamientos protegidos:** Registro de usuarios, registro de propietarios e inicio de sesión, incluyendo validaciones, credenciales y persistencia.
 - **Pruebas automatizadas relevantes:** 59 pruebas correctas, incluida la nueva prueba CP-33.
-- **Cobertura actual:** 96 % de instrucciones y 100 % de ramas.
+- **Cobertura actual:** 96,29 % de instrucciones (597/620), 100 % de ramas (56/56) y 92,91 % de líneas (131/141).
 - **Carencias actuales:** Revisar las pruebas débiles del apartado 7 y las líneas todavía no cubiertas.
-- **Próxima prioridad:** Completar AI-02, revisar e integrar el Hito 2 y continuar con S8 (Sonar).
-- **Estado general:** S7 verificada localmente, pendiente de revisión e integración.
+- **Sonar (S8):** La [importación de JaCoCo](../quality/evidencias/sonar-s8/README.md) quedó verificada el 12/12 en #49.
+- **Estado general:** El 09/12/2026 se integraron en `main` el plan inicial y las pruebas de #41 mediante la [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) (`e71ed9b`) y la ampliación de #43 con JaCoCo mediante la [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) (`edb89fe`).
 
 ### Ampliación local #43 del 08/12/2026
 
@@ -432,4 +437,4 @@ lanzó IllegalArgumentException. Restauró producción byte a byte; `clean verif
 volvió a verde: 58 pruebas, 0 fallos, errores u omitidas. No se eliminan tests.
 Diseño asistido, propuesta inicial, decisión de Jorge de ampliar con 8 y 9,
 comandos y limitaciones: [AI-02](../ai/AI-02-hito-pruebas-verificacion.md).
-S7 y la cobertura siguen pendientes; esta ampliación aún no está integrada.
+El 08/12 aún faltaban la verificación de S7 y la integración. El 09/12, con CP-33, la suite pasó de 58 a 59 pruebas.
