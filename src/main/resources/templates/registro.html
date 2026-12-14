@@ -25,7 +25,6 @@
         <h2 id="titulo-registro" th:text="${esPropietario} ? 'Regístrate como propietario' : 'Crea tu usuario'">Crea tu usuario</h2> <!-- Línea cambiada para #11 -->
         <p class="ayuda">Completa tus datos. Todos los campos son obligatorios.</p>
         <div class="mensaje error" role="alert" th:if="${error}" th:text="${error}"></div>
-        <div class="mensaje exito" role="status" th:if="${exito}" th:text="${exito}"></div>
         <form th:action="${esPropietario} ? @{/propietarios/registro} : @{/usuarios/registro}" method="post"> <!-- Línea cambiada para #11 -->
             <div class="campo"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required maxlength="255" th:value="${email}"></div>
             <div class="campo"><label for="contrasena">Contraseña</label><input id="contrasena" name="contrasena" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required minlength="8" maxlength="72"></div> <!--Añadido nuevo para #12-->

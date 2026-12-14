@@ -468,3 +468,7 @@ Jorge eligió incluir título, ubicación, tipo, modalidad de reserva, precio po
 Codex preparó el cierre de sesión, la publicación por propietarios, el listado público, las pruebas y la documentación. La identidad procede de la sesión y el servicio consulta el rol en H2. Se descartó ampliar este cambio a la gestión de reservas.
 
 Verificación por Codex con `.\mvnw.cmd clean verify` en la rama de trabajo. Pasaron 73 pruebas, incluidas 14 nuevas, sin errores ni omisiones. JaCoCo registró 61 de 61 líneas cubiertas entre Propiedad, PropiedadService y PropiedadController. Pendientes la revisión humana, la comprobación visual y el análisis Sonar de la versión que se vaya a entregar.
+
+### Seguimiento de la PR #54 · Registro de usuarios y propietarios
+
+Jorge pidió volver al inicio tras crear una cuenta y aceptó ofrecer el acceso a la sesión en esa primera visita. Codex ajustó las redirecciones de ambos registros y las vistas, manteniendo el formulario ante errores. Se ampliaron las comprobaciones de CP-02 y CP-20 con la misma sesión de MockMvc para verificar la confirmación, su desaparición al recargar y la existencia de una única cuenta. La nueva ejecución de `.\mvnw.cmd clean verify` superó las 73 pruebas sin fallos, errores ni omisiones.

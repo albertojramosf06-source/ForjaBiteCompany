@@ -49,7 +49,7 @@ public class UsuarioController {
         try {
             usuarioService.registrarUsuario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento, contrasena); //Añadido nuevo para #12
             redirectAttributes.addFlashAttribute("exito", "Tu usuario se ha registrado correctamente.");
-            return "redirect:/usuarios/registro";
+            return volverAlInicio(redirectAttributes);
         } catch (IllegalArgumentException exception) {
             model.addAttribute("error", exception.getMessage());
         } catch (DataIntegrityViolationException exception) {
@@ -79,7 +79,7 @@ public class UsuarioController {
         try {
             usuarioService.registrarPropietario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento, contrasena); //Añadido nuevo para #12
             redirectAttributes.addFlashAttribute("exito", "Te has registrado como propietario correctamente.");
-            return "redirect:/propietarios/registro";
+            return volverAlInicio(redirectAttributes);
         } catch (IllegalArgumentException exception) {
             model.addAttribute("error", exception.getMessage());
         } catch (DataIntegrityViolationException exception) {
@@ -89,6 +89,11 @@ public class UsuarioController {
         conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
         model.addAttribute("esPropietario", true);
         return "registro";
+    }
+
+    private String volverAlInicio(RedirectAttributes redirectAttributes) {
+        redirectAttributes.addFlashAttribute("registroCompletado", true);
+        return "redirect:/";
     }
 
     private void conservarDatos(Model model, String email, String nombre, String apellidos,

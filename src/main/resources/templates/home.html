@@ -21,7 +21,9 @@
             <div class="mensaje exito" role="status" th:if="${exito}" th:text="${exito}"></div> <!--Añadido nuevo para #12-->
             <p class="antetitulo"><span class="punto" aria-hidden="true"></span> ALQUILER ENTRE PARTICULARES</p>
             <h1 id="titulo-inicio">El comienzo de<br>un nuevo <em>hogar.</em></h1>
-            <th:block th:if="${session.usuarioId == null}">
+            <a class="boton" th:if="${session.usuarioId == null and registroCompletado == true}"
+               th:href="@{/iniciar-sesion}">Iniciar sesión <span aria-hidden="true">→</span></a>
+            <th:block th:if="${session.usuarioId == null and registroCompletado != true}">
             <p class="descripcion">Cada lugar empieza con una historia. Crea tu usuario y da el primer paso hacia tu próxima estancia.</p>
             <a class="boton" th:href="@{/usuarios/registro}">Crear mi usuario <span aria-hidden="true">→</span></a>
             <p class="detalle">Un primer paso, a tu ritmo.</p>
