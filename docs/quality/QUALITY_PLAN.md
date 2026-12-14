@@ -1,4 +1,8 @@
-# Plan de Calidad — Versión inicial
+# Plan de Calidad
+
+> **Actualización del 14/12/2026.** El [resultado del Hito 3](#97-resultado-del-hito-3)
+> recoge la verificación posterior al mantenimiento. Los apartados iniciales
+> conservan los objetivos y las decisiones de la entrega intermedia.
 
 > **Objetivo:** definir de forma preliminar qué entendemos por calidad en el proyecto, qué problemas, limitaciones y deuda técnica conocemos y qué acciones se irán realizando durante su evolución.
 
@@ -236,7 +240,7 @@ El equipo deberá incorporar estas actividades a sus propios sprints o iteracion
 
 Resultado de S6 (06/12/2026): casos, pruebas y defecto deliberado en el [Plan de Pruebas](../testing/TEST_PLAN.md).
 
-## 9. Análisis de calidad con Sonar — S8
+## 9. Análisis de calidad con Sonar — S8 y S9
 
 ### 9.1. Identificación del análisis
 
@@ -280,6 +284,8 @@ Desde la #49 el plugin y la configuración de Sonar están en el `pom.xml`, así
 
 ### 9.3. Resultados del análisis de calidad
 
+La tabla conserva las mediciones de S8. El §9.7 compara la línea base del 12/12 a las 10:13 con el análisis del 13/12 a las 17:41.
+
 | Indicador | 18/11/2026 13:48 (commit no registrado) | 09/12/2026 (`877f0e1`, Diego) | 12/12/2026 (`04a014b`, Jorge, con JaCoCo) |
 |---|---|---|---|
 | Quality Gate | FAILED | FAILED | FAILED |
@@ -296,9 +302,9 @@ Desde la #49 el plugin y la configuración de Sonar están en el `pom.xml`, así
 | Incidencias aceptadas | 0 | 0 | 0 |
 | Condiciones incumplidas | 1 | 3 | 3 |
 | Líneas de código | No registrado | 409 | 524 |
-| Esfuerzo estimado | No registrado | 2 h 30 min | No registrado |
+| Esfuerzo estimado | No registrado | 2 h 30 min (dato por contrastar, ver §9.7) | No registrado |
 
-En el análisis actual se han detectado 14 incidencias, de las cuales una corresponde a un problema de fiabilidad y las otras 13 están relacionadas con la mantenibilidad del código.
+En la línea base del 12/12 se detectaron 14 incidencias, de las cuales una corresponde a un problema de fiabilidad y las otras 13 están relacionadas con la mantenibilidad del código.
 
 El análisis del 18/11/2026 sale del historial de Sonar ([captura 11](evidencias/sonar-s8/11-historial.jpg)); su commit no está registrado. Del 18/11 al 09/12 los Code Smells pasan de 8 a 13. Esta comparación corresponde a versiones diferentes del proyecto y no a una intervención de mantenimiento aislada.
 
@@ -326,11 +332,11 @@ El Quality Profile establece las reglas que se aplican durante el análisis del 
 
 No se han realizado modificaciones en el Quality Gate ni en los perfiles de calidad para alterar los resultados obtenidos.
 
-El 12/12 (#49) siguen incumpliéndose las mismas tres condiciones.
+El 12/12 (#49) y el 13/12 tras el mantenimiento se incumplieron las mismas tres condiciones.
 
 ---
 
-### 9.5. Incidencias detectadas y priorización
+### 9.5. Incidencias detectadas y priorización inicial (09/12)
 
 | Regla | Problema detectado | Archivo / localización | Tipo | Prioridad propuesta |
 |---|---|---|---|---|
@@ -365,17 +371,17 @@ Las reglas se identifican por el mensaje de cada incidencia en las capturas 04 a
 | Regla | Problema (por qué aparece) | Impacto | Propuesta | Decisión | Evidencia | Resultado | Responsable |
 |---|---|---|---|---|---|---|---|
 | `java:S5998` | La expresión del email (línea 16) tiene una repetición que puede desbordar la pila con entradas muy grandes | Fiabilidad. Riesgo real bajo: el email se limita a 255 caracteres antes de aplicar la expresión (`comprobarLongitud`, línea 54) | Revisar la expresión y comprobarla con entradas válidas, inválidas y largas | Modificar: no se corrige en S8 porque el límite de longitud acota el riesgo. Se valora junto con `java:S5843` después del Hito 3 | Captura 04; `UsuarioService`, líneas 54 y 58 | Abierta | Equipo |
-| `java:S3776` | `registrar()` (línea 40) concentra todas las validaciones con `if` anidados y secuencias de `\|\|` | Mantenibilidad alta: el método es difícil de leer y de cambiar, y lo usan inquilinos y propietarios | Dividir el método en métodos más pequeños | Aceptar: es la intervención del Hito 3 | Capturas 04 y 05; [#46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46), [#47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) | Refactor integrado en `main` el 12/12/2026 (#47); pendiente el Sonar posterior (Hito 3) | Diego |
+| `java:S3776` | `registrar()` (línea 40) concentra todas las validaciones con `if` anidados y secuencias de `\|\|` | Mantenibilidad alta: el método es difícil de leer y de cambiar, y lo usan inquilinos y propietarios | Dividir el método en métodos más pequeños | Aceptar: es la intervención del Hito 3 | Capturas 04 y 05; [#46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46), [#47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) | Resuelta en #47. Sonar muestra *Fixed* el 13/12 (§9.7) | Diego |
 | `java:S2699` | `contextLoads` (línea 10) no tiene aserciones | Bajo: es una prueba de arranque, falla si el contexto de Spring no carga | Añadir una comprobación si aporta valor | Rechazar: se mantiene como prueba de arranque, como decide el [TEST_PLAN §7](../testing/TEST_PLAN.md) | Captura 06; TEST_PLAN §7 y §10.4 | Justificada, sin cambios | Carlos |
 | `java:S107` | El constructor de `Usuario` (línea 50) y `registrar()` (línea 40) reciben 8 parámetros | Mantenibilidad media | Agrupar los datos en un objeto | Modificar: se pospone, porque agrupar los datos es un cambio de diseño mayor (la alternativa A del Hito 3, descartada por su alcance). Queda como deuda conocida | Capturas 04 y 05; AI-03 | Abierta | Equipo |
 | `java:S1192` | Los literales `"registro"` (línea 37) y `"error"` (línea 54) se repiten 4 veces en `UsuarioController` | Mantenibilidad media: cambiar un nombre obliga a tocar varios sitios | Usar constantes | Aceptar: corrección sencilla, pendiente; no se hace en S8 | Captura 06 | Abierta | Equipo |
-| `java:S5778` | 4 lambdas de `assertThrows` en `UsuarioServiceTests` (líneas 99, 101, 107 y 109) calculan el dato dentro (`"a".repeat(...)`) además de llamar al servicio | Bajo: aquí `repeat` no lanza excepciones, pero la prueba queda menos clara | Sacar el dato a una variable antes del `assertThrows` | Aceptar: pendiente, recogida en el [TEST_PLAN §10.4](../testing/TEST_PLAN.md) | Capturas 06 y 07 | Abierta | Carlos |
+| `java:S5778` | 4 lambdas de `assertThrows` en `UsuarioServiceTests` (líneas 99, 101, 107 y 109) calculan el dato dentro (`"a".repeat(...)`) además de llamar al servicio | Bajo: aquí `repeat` no lanza excepciones, pero la prueba queda menos clara | Sacar el dato a una variable antes del `assertThrows` | Aceptar: pendiente, recogida en el [TEST_PLAN §10.4](../testing/TEST_PLAN.md) | Capturas 06 y 07 | Abierta. AI-03 registra otro caso en CP-33 (§9.7) | Carlos |
 | `java:S5843` | La expresión del email (línea 16) tiene una complejidad de 21, por encima de 20 | Mantenibilidad media: difícil de leer y revisar | Simplificar la expresión | Modificar: se trata junto con `java:S5998`, que afecta a la misma expresión, después del Hito 3 | Captura 04 | Abierta | Equipo |
 | `java:S6353` | La expresión del DNI (línea 68) usa `[0-9]` en lugar de `\d` | Bajo: legibilidad | Usar `\d` | Aceptar: cambio sencillo, pendiente | Captura 05 | Abierta | Equipo |
 | `java:S1874` | `new Locale("", codigo)` (línea 30) está obsoleto en versiones recientes de Java | Bajo: hoy funciona | Sustituirlo por una alternativa no obsoleta | Modificar: `Locale.of` no existe en Java 17, la versión del proyecto; si se corrige, con `new Locale.Builder().setRegion(codigo).build()`. Pendiente | Captura 05 | Abierta | Equipo |
 | Cobertura (sin regla) | Sonar registraba un 0,0 % porque no importaba el informe de JaCoCo | No permitía relacionar la calidad con las pruebas | Configurar JaCoCo e importar su XML en Sonar | Aceptar | Capturas 09 a 12; [#44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44), [#49](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/49) | Resuelta el 12/12/2026: 94,9 % | Alejandro y Jorge |
 
-**Decisión de S8:** no se corrige ninguna incidencia en esta sesión; la S8 (diap. 25) plantea la corrección solo «si se corrige». La comparación antes/después se hará en el Hito 3 (#46), con la medición del 12/12/2026 como punto de partida.
+**Decisión de S8:** no se corrige ninguna incidencia en esta sesión; la S8 (diap. 25) plantea la corrección solo «si se corrige». El Hito 3 (#46) tomó como referencia la medición del 12/12/2026 a las 10:13.
 
 No se han realizado correcciones sobre el código durante este análisis preliminar. Las acciones propuestas tienen como objetivo orientar las siguientes actividades de mantenimiento.
 
@@ -385,32 +391,58 @@ En la actualización del 12/12/2026, Claude identificó las reglas a partir de l
 
 ---
 
-### 9.7. Preparación del Hito 3
+### 9.7. Resultado del Hito 3
 
-Para el Hito 3 se ha seleccionado la complejidad cognitiva de `UsuarioService.registrar()` (`java:S3776`, línea 40): [issue #46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46) y [PR #47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47), con la ficha AI-03.
+La [issue #46](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/46) buscaba reducir la complejidad cognitiva de
+`UsuarioService.registrar()` de 20 a 15 o menos manteniendo el comportamiento
+del registro de inquilinos y propietarios. Diego aprobó la alternativa B el
+12/12 y extrajo la validación del documento a `validarDocumento()` en
+[`68d17da`](https://github.com/albertojramosf06-source/ForjaBiteCompany/commit/68d17da). Frente a introducir objetos de valor, esta
+refactorización preventiva permitía conservar la entidad, los formularios y
+el orden de las validaciones. La [PR #47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) se integró el 12/12
+con un comentario de Carlos y sin aprobación formal en GitHub.
 
-Sonar indica que el método presenta una complejidad cognitiva de 20, cuando el máximo establecido es de 15.
+| Indicador | Antes · 12/12, 10:13 | Después · 13/12, 17:41 |
+|---|---|---|
+| Código analizado | [`04a014b`](https://github.com/albertojramosf06-source/ForjaBiteCompany/commit/04a014b) · Jorge | [`ffe1a8a`](https://github.com/albertojramosf06-source/ForjaBiteCompany/commit/ffe1a8a) · Alberto |
+| `java:S3776` en `registrar()` | 20, límite 15 | *Fixed*, dentro del límite |
+| Incidencias de mantenibilidad de impacto alto | 4 | 3 |
+| Bugs / Code Smells | 1 / 13 | 1 / 13 |
+| Cobertura global de Sonar / duplicación | 94,9 % / 0 % | 94,9 % / 0 % |
+| Quality Gate | Failed | Failed |
 
-La intervención consistiría en estudiar la división del método en otros más pequeños, facilitando su comprensión y mantenimiento sin modificar el comportamiento de la aplicación.
+La [línea base de Jorge](evidencias/sonar-s8/README.md) y el
+[panel posterior](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/01-overview.jpg) corresponden al mismo proyecto.
+Según [AI-03, §9](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/ai/AI-03-hito-mantenimiento-calidad.md),
+se mantuvieron el perfil Java `Perfil_AlquilaYa` y el Gate `PlayTime-Code-Gate`.
+La [captura de S3776](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/02-s3776-cerrada.jpg) acredita el cierre de la
+incidencia. El valor exacto posterior por método no figura en esa captura.
 
-En la AI-03 ya están el diagnóstico humano de Alberto, el análisis del agente y la decisión: alternativa B (extraer la validación del documento a un método propio), aprobada por Diego, responsable del Hito 3, el 12/12/2026. La medición de partida es la del 12/12/2026 (`04a014b`, #49).
+**Regresión.** El riesgo principal era perder el país emisor que devuelve el
+nuevo método. En [UsuarioServiceTests](../../src/test/java/es/uclm/rental_platform/service/UsuarioServiceTests.java),
+`normalizarEmailNombreYDocumento` comprueba que un DNI con país vacío recibe
+`ES`. `pasaporteNormalizadoYUnicoPorPais` comprueba que `fr` se guarda como
+`FR` y se rechaza el duplicado. El 14/12 se reprodujo en un clon limpio de
+`ffe1a8a` el resultado del 13/12 con `.\mvnw.cmd clean verify`: 59 pruebas,
+0 fallos, 0 errores y 0 omitidas. JaCoCo cubrió 131/141 líneas y 56/56 ramas.
 
-Antes de realizar esta intervención será necesario:
+**Deuda restante.** AI-03 registra otro aviso `java:S5778` en CP-33
+(`UsuarioServiceTests`, línea 357), lo que explica que sigan apareciendo
+13 Code Smells. CP-33 ya existía antes del refactor. El
+[aviso de la expresión regular](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/03-issues-usuarioservice.jpg)
+(`java:S5998`) continúa abierto. El límite de 255 caracteres acota el riesgo
+y queda pendiente revisar la expresión junto con `java:S5843`. El Gate sigue
+fallando por las tres condiciones del §9.4.
 
-- Confirmar la regla y el código afectado.
-- Realizar un diagnóstico humano del problema.
-- Estudiar diferentes alternativas de refactorización.
-- Revisar la propuesta del agente de IA.
-- Aprobar los cambios antes de implementarlos.
-- Ejecutar las pruebas de regresión.
-- Repetir el análisis de Sonar.
-- Comparar los resultados anteriores y posteriores.
-
-La incidencia está seleccionada (#46). El refactor se integró en `main` el 12/12/2026 (#47); la comparación antes/después con un nuevo análisis de Sonar se recoge en la AI-03.
+El esfuerzo del 09/12 figura como 150 minutos en §9.3 y 130 en AI-03.
+Hasta contrastar la fuente, se deja fuera de la comparación. La referencia
+anterior al cambio es la captura de las 10:13 del 12/12. El
+[historial](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/04-actividad.jpg) muestra otra ejecución a las 18:22
+cuya correspondencia con el código local está pendiente de confirmar.
 
 ---
 
-### 9.8. Acciones de calidad pendientes
+### 9.8. Acciones de calidad
 
 | Acción | Responsable | Estado |
 |---|---|---|
@@ -418,13 +450,13 @@ La incidencia está seleccionada (#46). El refactor se integró en `main` el 12/
 | Ejecutar el análisis preliminar | Diego | Hecho |
 | Obtener las métricas de calidad | Diego | Hecho |
 | Identificar las principales incidencias | Diego | Hecho |
-| Actualizar el Plan de Calidad | Diego y Carlos | En revisión (#45) |
+| Actualizar el Plan de Calidad | Diego y Carlos | Integrado el 13/12 (#45) |
 | Incorporar las evidencias al repositorio | Diego | Hecho |
 | Configurar JaCoCo | Alejandro | Hecho (#44, 09/12/2026) |
 | Repetir el análisis con cobertura | Jorge | Hecho (#49, 12/12/2026): 94,9 % |
-| Revisar y aprobar las prioridades propuestas | Equipo | Decisiones propuestas en 9.6, pendientes de aprobación en la revisión de la #45 |
+| Revisar y aprobar las prioridades propuestas | Equipo | Decisiones de §9.6 registradas en #45, revisada por Alberto |
 | Seleccionar la intervención del Hito 3 | Equipo | Hecho: #46 (complejidad cognitiva de `registrar()`) |
-| Comparar resultados antes y después del mantenimiento | Equipo | Pendiente: en el Hito 3 (#46) |
+| Comparar resultados antes y después del mantenimiento | Alberto y Jorge | Comparación documentada en §9.7. Revisión de AI-03 pendiente en #50 |
 | Relacionar Sonar con las pruebas (TEST_PLAN §10.4) | Carlos | Hecho (#45) |
 
 ---
@@ -475,19 +507,26 @@ Este documento debe actualizarse cuando:
 - **Fecha:** 09/12/2026.
 - **Responsable de la actualización:** Diego.
 - **Actividad:** Análisis preliminar de calidad con SonarQube y actualización del Plan de Calidad.
-- **Estado:** Pendiente de revisión e integración mediante Pull Request.
+- **Estado:** Integrada con #45 el 13/12/2026.
 
 ### Actualización del 12/12/2026
 
 - **Responsable de la actualización:** Carlos.
 - **Actividad:** Línea base con cobertura (#49), registro de incidencias con reglas y decisiones, Hito 3 (#46, #47) y TEST_PLAN §10.4, según las revisiones de Jorge y Alberto.
-- **Estado:** Pendiente de revisión en la #45.
+- **Estado:** Integrada con #45 el 13/12/2026.
 
 Revisión hecha en S6 (06/12/2026, Carlos): se incorporan las pruebas (#41).
 
+### Actualización del 14/12/2026
+
+A petición de Jorge, Codex contrastó las evidencias del análisis de
+Alberto con la línea base de #49. Se actualizan el registro de incidencias
+y la comparación del §9.7. El cierre documental de AI-03 sigue en la
+[PR #50](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/50).
+
 ### Próxima revisión prevista
 
-- **Fecha / sesión:** Tras la intervención del Hito 3 (S9), con un nuevo análisis de Sonar.
+- **Fecha / sesión:** Auditoría de la versión elegida para la entrega (S10).
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas.
 - **Seguimiento de Sonar:** Diego, pendiente de coordinación con el equipo.
 - **Objetivo:** Actualizar las métricas, revisar las incidencias y comparar los resultados antes y después de las intervenciones de mantenimiento.
@@ -518,4 +557,11 @@ Se han detectado 14 incidencias, correspondientes a 1 bug y 13 Code Smells. El p
 
 El Quality Gate no se supera debido a tres condiciones incumplidas. Se han identificado y priorizado los principales problemas y se han propuesto posibles acciones de mejora para las siguientes sesiones.
 
-El 12/12/2026 (#49) Sonar ya importa la cobertura de JaCoCo (94,9 %) y el Quality Gate sigue en Failed por las mismas tres condiciones. Cada incidencia tiene regla, decisión y responsable (9.6). En S8 no se corrige ninguna: la intervención es el Hito 3 (#46), que se comparará con esta medición.
+El 12/12/2026 (#49) Sonar ya importa la cobertura de JaCoCo (94,9 %) y el Quality Gate sigue en Failed por las mismas tres condiciones. Cada incidencia tiene regla, decisión y responsable (9.6). En S8 no se corrige ninguna: la intervención del Hito 3 (#46) se documenta en §9.7.
+
+### 11.3. Resultado del mantenimiento — S9
+
+La validación de documentos queda aislada en un método privado y Sonar
+da por resuelta la incidencia de complejidad de `registrar()`. Pasan las
+59 pruebas. Para S10 queda identificar la versión de entrega, verificarla
+y revisar la deuda abierta junto con las evidencias de AI-03.
