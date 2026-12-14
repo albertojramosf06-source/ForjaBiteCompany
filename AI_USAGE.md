@@ -467,6 +467,47 @@ A petición de Jorge, Codex contrastó el historial con AI-02 y el plan de prueb
 
 **Pendiente:** que otro integrante revise la #45; revisar la #47 (Hito 3); las incidencias aceptadas del §9.6 y las pruebas pendientes del §7 del TEST_PLAN.
 
+## Sesión S10 — Auditoría final (13/12/2026)
+
+**Participante humano:** Alejandro Jiménez García-Oliva.
+
+**Herramienta:** ChatGPT, con acceso de lectura al
+repositorio mediante GitHub.
+
+**Rama de trabajo:** `docs/auditoria-final-s10`.
+
+**Asistencia:** ChatGPT ayudó a revisar el estado del
+repositorio, planificar la auditoría, interpretar los
+resultados y redactar la documentación.
+
+**Intervención humana:** Alejandro realizó manualmente
+el clonado, la ejecución de Maven, las comprobaciones
+funcionales desde el navegador, la consulta de SonarQube,
+la edición de documentos y los commits.
+
+**Verificación real:**
+
+- Auditoría desde una copia limpia del repositorio.
+- Commit auditado: ffe1a8a.
+- Java 17.0.12 y Maven 3.9.16.
+- BUILD SUCCESS.
+- 59 pruebas, sin fallos, errores ni omisiones.
+- JaCoCo: 96 % de instrucciones y 100 % de ramas.
+- Registro de usuarios, propietarios e inicio de sesión
+  comprobados manualmente.
+- Consulta del análisis existente de SonarQube:
+  cobertura del 94,9 % y Quality Gate FAILED.
+- Revisión documental de los tres hitos.
+
+**Decisiones:** No modificar el código de producción,
+las pruebas ni las reglas de Sonar. Conservar la deuda
+técnica identificada y respetar las PR de los compañeros.
+
+**Estado:** Auditoría individual realizada, pendiente
+de revisión e integración. Retrospectiva y versión
+definitiva pendientes de coordinación con el equipo.
+
+**Documentación:** [Auditoría final S10](docs/auditoria-final-s10.md).
 ## Regresión del Hito 3 (#46) y revisión de PR  14 de diciembre de 2026
 
 **Responsable:** Carlos Ramos Cabañas.
@@ -480,3 +521,33 @@ A petición de Jorge, Codex contrastó el historial con AI-02 y el plan de prueb
 **Verificación:** con el defecto deliberado fallaron las 3 pruebas elegidas y, al restaurar el código, volvieron a pasar; `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
 
 **Pendiente:** las pruebas débiles del §7 y la prueba del error de integridad de propietarios.
+
+## Sesión S10 - Correcciones de la auditoría (14/12/2026)
+
+- Responsable: Alejandro Jiménez García-Oliva.
+- Herramienta utilizada: ChatGPT.
+- Objetivo: atender las observaciones de Jorge y Carlos
+  en la revisión de la PR #51.
+
+### Uso de la IA
+
+- Ayuda para resolver el conflicto al actualizar la rama.
+- Propuesta de comandos para comprobar archivos
+  temporales y posibles credenciales.
+- Revisión del estado de las PR y de los planes
+  de pruebas y calidad.
+- Apoyo en la actualización de la auditoría y del README.
+
+### Supervisión humana
+
+Alejandro ha ejecutado los comandos, comprobado sus
+resultados, incorporado los cambios y realizado los commits.
+
+### Resultado y limitaciones
+
+Se han atendido las observaciones documentales de
+ambos revisores. No se ha modificado el código fuente
+ni se han ejecutado nuevas pruebas o análisis de SonarQube.
+
+La verificación de la versión definitiva de entrega
+continúa pendiente.
