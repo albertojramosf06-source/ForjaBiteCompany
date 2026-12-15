@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
@@ -45,16 +46,28 @@ class UsuarioControllerTests {
 
     @Test
     void registrarDesdeFormularioYMostrarConfirmacion() throws Exception {
-        var resultado = mockMvc.perform(post("/usuarios/registro")
+        var sesion = new MockHttpSession();
+        mockMvc.perform(post("/usuarios/registro").session(sesion)
                         .param("email", "ana@example.com").param("nombre", "Ana")
                         .param("apellidos", "García").param("tipoDocumento", "DNI").param("paisEmisor", "ES").param("numeroDocumento", "12345678Z").param("contrasena", CONTRASENA))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/usuarios/registro"))
-                .andExpect(flash().attribute("exito", "Tu usuario se ha registrado correctamente."))
-                .andReturn();
+                .andExpect(redirectedUrl("/"))
+                .andExpect(flash().attribute("exito", "Tu usuario se ha registrado correctamente."));
+        comprobarInicioTrasRegistro(sesion, "Tu usuario se ha registrado correctamente.");
         assertEquals(1, usuarioRepository.count());
-        mockMvc.perform(get("/usuarios/registro").flashAttrs(resultado.getFlashMap()))
-                .andExpect(content().string(containsString("Tu usuario se ha registrado correctamente.")));
+    }
+
+    private void comprobarInicioTrasRegistro(MockHttpSession sesion, String mensaje) throws Exception {
+        mockMvc.perform(get("/").session(sesion))
+                .andExpect(status().isOk())
+                .andExpect(request().sessionAttributeDoesNotExist("usuarioId"))
+                .andExpect(content().string(containsString(mensaje)))
+                .andExpect(content().string(containsString("href=\"/iniciar-sesion\"")))
+                .andExpect(content().string(not(containsString("href=\"/usuarios/registro\""))))
+                .andExpect(content().string(not(containsString("href=\"/propietarios/registro\""))));
+        mockMvc.perform(get("/").session(sesion))
+                .andExpect(content().string(not(containsString(mensaje))))
+                .andExpect(content().string(containsString("href=\"/usuarios/registro\"")));
     }
 
     @Test
@@ -173,17 +186,16 @@ class UsuarioControllerTests {
 
     @Test
     void registrarPropietarioDesdeFormularioYMostrarConfirmacion() throws Exception {
-        var resultado = mockMvc.perform(post("/propietarios/registro")
+        var sesion = new MockHttpSession();
+        mockMvc.perform(post("/propietarios/registro").session(sesion)
                         .param("email", "pedro@example.com").param("nombre", "Pedro")
                         .param("apellidos", "Sánchez").param("tipoDocumento", "DNI").param("paisEmisor", "ES").param("numeroDocumento", "12345678Z").param("contrasena", CONTRASENA))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/propietarios/registro"))
-                .andExpect(flash().attribute("exito", "Te has registrado como propietario correctamente."))
-                .andReturn();
+                .andExpect(redirectedUrl("/"))
+                .andExpect(flash().attribute("exito", "Te has registrado como propietario correctamente."));
+        comprobarInicioTrasRegistro(sesion, "Te has registrado como propietario correctamente.");
         assertEquals(1, usuarioRepository.count());
         assertEquals("PROPIETARIO", usuarioRepository.findAll().get(0).getRol());
-        mockMvc.perform(get("/propietarios/registro").flashAttrs(resultado.getFlashMap()))
-                .andExpect(content().string(containsString("Te has registrado como propietario correctamente.")));
     }
 
     @Test

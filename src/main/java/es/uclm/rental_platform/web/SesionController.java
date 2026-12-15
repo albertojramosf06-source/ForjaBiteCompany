@@ -20,6 +20,12 @@ public class SesionController {
         this.usuarioService = usuarioService;
     }
 
+    @PostMapping("/cerrar-sesion")
+    public String cerrarSesion(HttpSession session) {
+        session.invalidate();
+        return "redirect:/";
+    }
+
     @GetMapping("/iniciar-sesion")
     public String mostrarInicioSesion() {
         return "iniciar-sesion";
@@ -33,6 +39,7 @@ public class SesionController {
             Usuario usuario = usuarioService.iniciarSesion(email, contrasena);
             // La sesión guarda quién ha entrado y con qué rol.
             session.setAttribute("usuarioId", usuario.getId());
+            session.setAttribute("nombre", usuario.getNombre());
             session.setAttribute("rol", usuario.getRol());
             redirectAttributes.addFlashAttribute("exito", "Has iniciado sesión como " + usuario.getNombre() + ".");
             return "redirect:/";

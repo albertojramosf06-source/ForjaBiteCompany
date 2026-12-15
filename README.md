@@ -20,6 +20,15 @@ Portavoz:
 
 Desarrollar una plataforma para la gestión de alquiler de viviendas siguiendo un proceso iterativo e incremental de ingeniería del software.
 
+## Publicar y consultar alojamientos (#5)
+
+1. Con la aplicación en marcha, abre http://localhost:8080/propietarios/registro y crea una cuenta de propietario.
+2. Al terminar el registro, la portada muestra la confirmación y el botón **Iniciar sesión**. Entra con tus credenciales y pulsa **Publicar alojamiento**.
+3. Indica título, ubicación, descripción, precio por noche en euros, tipo de alojamiento y modalidad de reserva. Al publicar, el anuncio aparece en la portada.
+4. Pulsa **Cerrar sesión**. El anuncio sigue visible para visitantes. En H2 puedes comprobar la relación con `SELECT ID, TITULO, PROPIETARIO_ID FROM PROPIEDADES;`.
+
+El propietario se obtiene de la sesión y se verifica en la base de datos. Cada anuncio pertenece a un usuario con rol de propietario. Los anuncios duran hasta que se detiene la aplicación. La modalidad expresa la preferencia del propietario. La tramitación de reservas, las fotos y la búsqueda por fechas quedan pendientes.
+
 ## Encargo y planificación inicial (sesión 1)
 
 El cliente solicita una plataforma de alquiler entre particulares: registro de
@@ -181,6 +190,8 @@ Limitación: las pruebas web usan MockMvc, sin navegador; el selector de documen
 ### Base de datos de laboratorio (S4)
 
 Formularios de registro: http://localhost:8080/usuarios/registro y http://localhost:8080/propietarios/registro (#11).
+
+Ambos registros vuelven al inicio tras guardar la cuenta. La confirmación aparece una vez y el registro no inicia sesión automáticamente. Si hay un error, el formulario conserva los datos salvo la contraseña. El navegador debe aceptar las cookies de sesión. Así se evita que Tomcat añada `;jsessionid` a la URL en la primera redirección.
 Inicio de sesión: http://localhost:8080/iniciar-sesion (#12).
 Registro ampliado e integrado mediante #36: requiere email, nombre, apellidos y
 DNI español o pasaporte. Para pasaportes se selecciona país emisor. Email y

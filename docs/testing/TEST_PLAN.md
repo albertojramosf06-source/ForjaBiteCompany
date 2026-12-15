@@ -68,7 +68,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | ID | Funcionalidad | Criterio protegido | Tipo de caso | Entrada / situación | Resultado esperado | Prioridad |
 |---|---|---|---|---|---|---|
 | CP-01 | Registro de usuarios | #10: el usuario queda guardado y se puede recuperar | Válido | BD vacía; email, nombre, apellidos y DNI válidos (`ana@example.com`, `12345678Z`) | Se guarda con id y se recupera con los mismos datos | Alta |
-| CP-02 | Registro de usuarios | #10: el usuario introduce sus datos de registro | Válido | BD vacía; mismos datos enviados desde el formulario `/usuarios/registro` | Redirige, muestra "Tu usuario se ha registrado correctamente." y hay 1 usuario | Alta |
+| CP-02 | Registro de usuarios | #10: el usuario introduce sus datos de registro | Válido | BD vacía; mismos datos enviados desde el formulario `/usuarios/registro` | Redirige a `/`, muestra una vez "Tu usuario se ha registrado correctamente.", ofrece iniciar sesión y hay 1 usuario tras recargar | Alta |
 | CP-03 | Registro de usuarios | #36: pasaporte con país emisor | Válido | BD vacía; pasaporte `ab12345` con país `fr` | Se guarda como `AB12345` / `FR` | Media |
 | CP-04 | Registro de usuarios | #36: datos normalizados | Válido | BD vacía; `"  ANA@Example.COM  "` y DNI `12345678z` | Se guarda `ana@example.com` y `12345678Z` | Media |
 | CP-05 | Registro de usuarios | #36: DNI conservado como texto | Válido | BD vacía; DNI `00000000t` | Se guarda `00000000T` sin perder los ceros | Media |
@@ -86,7 +86,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-17 | Registro de usuarios | #36: parte local del email hasta 64 caracteres | Límite | Parte local de 64 y de 65 caracteres | 64 se acepta; 65 se rechaza | Media |
 | CP-18 | Registro de usuarios | #36: pasaporte de 1 a 32 caracteres | Límite | Pasaporte de 1, 32 y 33 caracteres | 1 y 32 se aceptan; 33 se rechaza | Media |
 | CP-19 | Registro de propietarios | #11: el propietario queda guardado y se puede recuperar | Válido | BD vacía; datos válidos de propietario (`pedro@example.com`, `12345678Z`) | Se guarda con id y rol `PROPIETARIO` y se recupera con los mismos datos | Alta |
-| CP-20 | Registro de propietarios | #11: el propietario introduce sus datos de registro | Válido | BD vacía; mismos datos enviados desde el formulario `/propietarios/registro` | Redirige, muestra "Te has registrado como propietario correctamente." y hay 1 usuario con rol `PROPIETARIO` | Alta |
+| CP-20 | Registro de propietarios | #11: el propietario introduce sus datos de registro | Válido | BD vacía; mismos datos enviados desde el formulario `/propietarios/registro` | Redirige a `/`, muestra una vez "Te has registrado como propietario correctamente.", ofrece iniciar sesión y hay 1 usuario con rol `PROPIETARIO` tras recargar | Alta |
 | CP-21 | Registro de usuarios | #11 no cambia el registro de usuarios | Regresión | BD vacía; alta desde `registrarUsuario` y formulario `/usuarios/registro` | Se guarda con rol `INQUILINO` y el formulario de usuarios sigue igual | Media |
 | CP-22 | Registro de propietarios | #11: no se permiten datos obligatorios vacíos | Inválido | BD vacía; cada obligatorio `null`, vacío o solo espacios | Error "Todos los campos son obligatorios.", conserva los datos en el formulario y no se guarda nada | Alta |
 | CP-23 | Registro de propietarios | #11: no se permiten dos propietarios con el mismo email | Inválido | Ya existe el propietario `pedro@example.com`; otro propietario con ese email | Error "Ya existe un usuario con ese email." y sigue habiendo 1 usuario | Alta |
@@ -475,3 +475,18 @@ volvió a verde: 58 pruebas, 0 fallos, errores u omitidas. No se eliminan tests.
 Diseño asistido, propuesta inicial, decisión de Jorge de ampliar con 8 y 9,
 comandos y limitaciones: [AI-02](../ai/AI-02-hito-pruebas-verificacion.md).
 El 08/12 aún faltaban la verificación de S7 y la integración. El 09/12, con CP-33, la suite pasó de 58 a 59 pruebas.
+
+## Ampliación funcional posterior al Hito 2 · Publicación (#5)
+
+Los siguientes casos de `PropiedadControllerTests` usan MockMvc y una H2 aislada. Las mediciones anteriores se conservan como evidencia de sus respectivas versiones.
+
+Para CP-02 y CP-20, comprobar también el JAR con Tomcat. Abrir una sesión limpia por rol con cookies permitidas, registrar la cuenta y comprobar que la redirección lleva a `/` sin `;jsessionid` y la portada responde HTTP 200. Al recargar debe desaparecer la confirmación. MockMvc por sí solo no detectó el 404 de la primera visita.
+
+| Caso | Entrada | Comprobación |
+|---|---|---|
+| Alta y sesión | Propietario autenticado, vivienda inmediata o habitación con confirmación, ID ajeno en el formulario | Se guarda una sola oferta con el propietario de la sesión. Al salir se invalida la sesión y el anuncio sigue visible con precio y modalidad. |
+| Precio con coma | El servidor recibe `75,50` | Se publica un único anuncio y H2 guarda exactamente `75.50`. |
+| Cierre de sesión | Tras entrar como propietario, enviar POST a `/cerrar-sesion` | Se invalida la sesión autenticada y se redirige a la portada. |
+| Permisos | Visitante o inquilino con rol de sesión incoherente | GET y POST redirigen al visitante al inicio de sesión o devuelven 403 al inquilino. Cero altas. |
+| Datos incorrectos | Precio cero, tres decimales, nueve cifras, tipo o modalidad desconocidos | Mensaje específico, título y descripción conservados y cero altas. |
+| Límites | Título vacío, título y ubicación de 101 caracteres, descripción de 1001 | Se rechazan con el mensaje del campo correspondiente. Se aceptan 100, 100 y 1000 respectivamente con precio de 0,01 €. |

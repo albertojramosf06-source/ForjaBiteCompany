@@ -8,8 +8,12 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
+<header class="cabecera" th:fragment="cabecera">
     <a class="marca" th:href="@{/}" aria-label="ForjaBiteCompany, inicio"><span class="icono-marca" aria-hidden="true">F</span> ForjaBiteCompany</a>
+    <div class="cuenta" th:if="${session.usuarioId != null}">
+        <span th:text="${session.nombre}"></span>
+        <form method="post" th:action="@{/cerrar-sesion}"><button>Cerrar sesión</button></form>
+    </div>
 </header>
 <main id="contenido" class="inicio">
     <section class="portada" aria-labelledby="titulo-inicio">
@@ -17,11 +21,17 @@
             <div class="mensaje exito" role="status" th:if="${exito}" th:text="${exito}"></div> <!--Añadido nuevo para #12-->
             <p class="antetitulo"><span class="punto" aria-hidden="true"></span> ALQUILER ENTRE PARTICULARES</p>
             <h1 id="titulo-inicio">El comienzo de<br>un nuevo <em>hogar.</em></h1>
+            <a class="boton" th:if="${session.usuarioId == null and registroCompletado == true}"
+               th:href="@{/iniciar-sesion}">Iniciar sesión <span aria-hidden="true">→</span></a>
+            <th:block th:if="${session.usuarioId == null and registroCompletado != true}">
             <p class="descripcion">Cada lugar empieza con una historia. Crea tu usuario y da el primer paso hacia tu próxima estancia.</p>
             <a class="boton" th:href="@{/usuarios/registro}">Crear mi usuario <span aria-hidden="true">→</span></a>
             <p class="detalle">Un primer paso, a tu ritmo.</p>
             <p class="detalle">¿Tienes una vivienda o habitación? <a th:href="@{/propietarios/registro}">Regístrate como propietario</a></p> <!-- Línea añadida para #11 -->
             <p class="detalle">¿Ya tienes cuenta? <a th:href="@{/iniciar-sesion}">Inicia sesión</a></p> <!--Añadido nuevo para #12-->
+            </th:block>
+            <a class="boton" th:if="${session.rol == 'PROPIETARIO'}" th:href="@{/propiedades/nueva}">Publicar alojamiento <span aria-hidden="true">→</span></a>
+            <a class="boton" th:if="${session.rol == 'INQUILINO'}" href="#ofertas">Explorar alojamientos <span aria-hidden="true">↓</span></a>
         </div>
         <div class="escena" aria-hidden="true">
             <span class="escena-numero">01 / UN NUEVO COMIENZO</span>
@@ -43,6 +53,21 @@
                 <path d="M50 355 H424" stroke="#254c3e" stroke-width="3"/>
             </svg>
             <span class="escena-pie">Espacio para lo que viene.<span>ForjaBiteCompany</span></span>
+        </div>
+    </section>
+    <section id="ofertas">
+        <p class="antetitulo">Viviendas y habitaciones</p>
+        <h2>Últimos alojamientos</h2>
+        <p class="ayuda" th:if="${ofertas.isEmpty()}">Aún no hay alojamientos publicados.</p>
+        <div class="ofertas">
+            <article class="tarjeta" th:each="oferta : ${ofertas}">
+                <p class="antetitulo" th:text="${oferta.tipo == 'VIVIENDA' ? 'Vivienda completa' : 'Habitación individual'}"></p>
+                <h3 th:text="${oferta.titulo}"></h3>
+                <strong th:text="${oferta.ubicacion}"></strong>
+                <p class="resumen" th:text="${oferta.descripcion}"></p>
+                <span class="modalidad" th:text="${oferta.modalidad == 'INMEDIATA' ? 'Reserva inmediata' : 'Con confirmación'}"></span>
+                <p class="precio"><strong th:text="${#numbers.formatDecimal(oferta.precio, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong> / noche</p>
+            </article>
         </div>
     </section>
 </main>

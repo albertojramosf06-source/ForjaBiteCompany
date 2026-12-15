@@ -565,3 +565,21 @@ ni se han ejecutado nuevas pruebas o análisis de SonarQube.
 
 La verificación de la versión definitiva de entrega
 continúa pendiente.
+
+## 14/12/2026 · Jorge Martín Sánchez · Codex · Publicar alojamientos (#5)
+
+Jorge eligió incluir título, ubicación, tipo, modalidad de reserva, precio por noche y descripción. Los campos y límites de esta primera versión son decisiones de diseño pendientes de revisión del equipo.
+
+Codex preparó el cierre de sesión, la publicación por propietarios, el listado público, las pruebas y la documentación. La identidad procede de la sesión y el servicio consulta el rol en H2. Se descartó ampliar este cambio a la gestión de reservas.
+
+Verificación por Codex con `.\mvnw.cmd clean verify` en la rama de trabajo. Pasaron 73 pruebas, incluidas 14 nuevas, sin errores ni omisiones. JaCoCo registró 61 de 61 líneas cubiertas entre Propiedad, PropiedadService y PropiedadController. Pendientes la revisión humana, la comprobación visual y el análisis Sonar de la versión que se vaya a entregar.
+
+### 15/12/2026 · Revisión de la PR #54 · Jorge Martín Sánchez
+
+Carlos detectó un 404 al registrar la primera cuenta y Diego contrastó el ajuste de cookies. El equipo compartió la configuración en la carpeta 1 del ZIP generado con Claude. Codex reprodujo el fallo en `0f84b5a` con ambos roles, aplicó el ajuste, conservó la documentación de main y añadió pruebas independientes del precio con coma y del cierre de sesión.
+
+Con `.\mvnw.cmd clean verify` pasaron 75 pruebas, sin fallos, errores ni omisiones. MockMvc no reproducía la reescritura de URLs. Codex comprobó el JAR con clientes HTTP nuevos y cookies habilitadas. Ambos registros redirigieron a la portada sin `;jsessionid`, la confirmación desapareció al recargar y se pudo iniciar y cerrar sesión. Queda la revisión humana.
+
+### Seguimiento de la PR #54 · Registro de usuarios y propietarios
+
+Jorge pidió volver al inicio tras crear una cuenta y aceptó ofrecer el acceso a la sesión en esa primera visita. Codex ajustó las redirecciones de ambos registros y las vistas, manteniendo el formulario ante errores. Se ampliaron las comprobaciones de CP-02 y CP-20 con la misma sesión de MockMvc para verificar la confirmación, su desaparición al recargar y la existencia de una única cuenta. La nueva ejecución de `.\mvnw.cmd clean verify` superó las 73 pruebas sin fallos, errores ni omisiones.
