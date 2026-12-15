@@ -467,6 +467,91 @@ A petición de Jorge, Codex contrastó el historial con AI-02 y el plan de prueb
 
 **Pendiente:** que otro integrante revise la #45; revisar la #47 (Hito 3); las incidencias aceptadas del §9.6 y las pruebas pendientes del §7 del TEST_PLAN.
 
+## Sesión S10 — Auditoría final (13/12/2026)
+
+**Participante humano:** Alejandro Jiménez García-Oliva.
+
+**Herramienta:** ChatGPT, con acceso de lectura al
+repositorio mediante GitHub.
+
+**Rama de trabajo:** `docs/auditoria-final-s10`.
+
+**Asistencia:** ChatGPT ayudó a revisar el estado del
+repositorio, planificar la auditoría, interpretar los
+resultados y redactar la documentación.
+
+**Intervención humana:** Alejandro realizó manualmente
+el clonado, la ejecución de Maven, las comprobaciones
+funcionales desde el navegador, la consulta de SonarQube,
+la edición de documentos y los commits.
+
+**Verificación real:**
+
+- Auditoría desde una copia limpia del repositorio.
+- Commit auditado: ffe1a8a.
+- Java 17.0.12 y Maven 3.9.16.
+- BUILD SUCCESS.
+- 59 pruebas, sin fallos, errores ni omisiones.
+- JaCoCo: 96 % de instrucciones y 100 % de ramas.
+- Registro de usuarios, propietarios e inicio de sesión
+  comprobados manualmente.
+- Consulta del análisis existente de SonarQube:
+  cobertura del 94,9 % y Quality Gate FAILED.
+- Revisión documental de los tres hitos.
+
+**Decisiones:** No modificar el código de producción,
+las pruebas ni las reglas de Sonar. Conservar la deuda
+técnica identificada y respetar las PR de los compañeros.
+
+**Estado:** Auditoría individual realizada, pendiente
+de revisión e integración. Retrospectiva y versión
+definitiva pendientes de coordinación con el equipo.
+
+**Documentación:** [Auditoría final S10](docs/auditoria-final-s10.md).
+## Regresión del Hito 3 (#46) y revisión de PR  14 de diciembre de 2026
+
+**Responsable:** Carlos Ramos Cabañas.
+
+**Herramienta:** Claude, como apoyo. Leyó el repositorio público; no subió cambios ni podía ejecutar Maven.
+
+**En qué ayudó la IA:** usé Claude como apoyo. Me ayudó a localizar en el diff de `68d17da` qué pruebas cubren el riesgo del país emisor y me propuso un defecto deliberado para comprobarlo. También me ayudó a redactar la actualización del TEST_PLAN, la evidencia de no regresión de la AI-03 y los comentarios de revisión de la #48, la #50, la #51 y la #52.
+
+**Qué hice yo:** la regresión del Hito 3 la hice yo: ejecuté las pruebas en mi equipo, metí el defecto deliberado, comprobé que fallaban las tres pruebas y restauré el código. Revisé el diff de `68d17da`, aprobé e integré la #48 y revisé el TEST_PLAN antes del commit. La decisión de qué se documenta y qué queda pendiente es mía. No se ha cambiado código ni pruebas.
+
+**Verificación:** con el defecto deliberado fallaron las 3 pruebas elegidas y, al restaurar el código, volvieron a pasar; `.\mvnw.cmd clean verify` → BUILD SUCCESS, 59 pruebas, 0 fallos, 0 errores y 0 omitidas.
+
+**Pendiente:** las pruebas débiles del §7 y la prueba del error de integridad de propietarios.
+
+## Sesión S10 - Correcciones de la auditoría (14/12/2026)
+
+- Responsable: Alejandro Jiménez García-Oliva.
+- Herramienta utilizada: ChatGPT.
+- Objetivo: atender las observaciones de Jorge y Carlos
+  en la revisión de la PR #51.
+
+### Uso de la IA
+
+- Ayuda para resolver el conflicto al actualizar la rama.
+- Propuesta de comandos para comprobar archivos
+  temporales y posibles credenciales.
+- Revisión del estado de las PR y de los planes
+  de pruebas y calidad.
+- Apoyo en la actualización de la auditoría y del README.
+
+### Supervisión humana
+
+Alejandro ha ejecutado los comandos, comprobado sus
+resultados, incorporado los cambios y realizado los commits.
+
+### Resultado y limitaciones
+
+Se han atendido las observaciones documentales de
+ambos revisores. No se ha modificado el código fuente
+ni se han ejecutado nuevas pruebas o análisis de SonarQube.
+
+La verificación de la versión definitiva de entrega
+continúa pendiente.
+
 ## 14/12/2026 · Jorge Martín Sánchez · Codex · Publicar alojamientos (#5)
 
 Jorge eligió incluir título, ubicación, tipo, modalidad de reserva, precio por noche y descripción. Los campos y límites de esta primera versión son decisiones de diseño pendientes de revisión del equipo.
@@ -474,6 +559,12 @@ Jorge eligió incluir título, ubicación, tipo, modalidad de reserva, precio po
 Codex preparó el cierre de sesión, la publicación por propietarios, el listado público, las pruebas y la documentación. La identidad procede de la sesión y el servicio consulta el rol en H2. Se descartó ampliar este cambio a la gestión de reservas.
 
 Verificación por Codex con `.\mvnw.cmd clean verify` en la rama de trabajo. Pasaron 73 pruebas, incluidas 14 nuevas, sin errores ni omisiones. JaCoCo registró 61 de 61 líneas cubiertas entre Propiedad, PropiedadService y PropiedadController. Pendientes la revisión humana, la comprobación visual y el análisis Sonar de la versión que se vaya a entregar.
+
+### 15/12/2026 · Revisión de la PR #54 · Jorge Martín Sánchez
+
+Carlos detectó un 404 al registrar la primera cuenta y Diego contrastó el ajuste de cookies. El equipo compartió la configuración en la carpeta 1 del ZIP generado con Claude. Codex reprodujo el fallo en `0f84b5a` con ambos roles, aplicó el ajuste, conservó la documentación de main y añadió pruebas independientes del precio con coma y del cierre de sesión.
+
+Con `.\mvnw.cmd clean verify` pasaron 75 pruebas, sin fallos, errores ni omisiones. MockMvc no reproducía la reescritura de URLs. Codex comprobó el JAR con clientes HTTP nuevos y cookies habilitadas. Ambos registros redirigieron a la portada sin `;jsessionid`, la confirmación desapareció al recargar y se pudo iniciar y cerrar sesión. Queda la revisión humana.
 
 ### Seguimiento de la PR #54 · Registro de usuarios y propietarios
 
@@ -484,3 +575,5 @@ Jorge pidió volver al inicio tras crear una cuenta y aceptó ofrecer el acceso 
 Jorge eligió preparar una rama separada sobre la #54. Codex añadió enlaces desde el catálogo, consulta por identificador y una ficha pública sin datos personales del propietario. El cambio aprovecha el repositorio JPA existente. Quedan fuera las fotos, la búsqueda por fechas y las reservas.
 
 Codex ejecutó `.\mvnw.cmd clean verify` en una copia aislada de la rama. Las 76 pruebas pasaron, incluidas tres nuevas para el listado vacío, la consulta entre dos anuncios y el identificador inexistente. La revisión humana y la verificación de la versión final siguen pendientes.
+
+**15/12/2026.** Al sincronizar la #55 con la #54 (`287fd8b`), Codex repitió la verificación en una copia limpia con 78 pruebas superadas. En otra copia temporal probó el conjunto de funcionalidades del ZIP generado con Claude, manteniendo las cookies de la #54. Pasaron 127 pruebas. Esta última cifra corresponde al ensayo del ZIP y queda fuera del alcance de la #55.

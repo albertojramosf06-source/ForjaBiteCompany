@@ -13,10 +13,10 @@
 
 - **Equipo / empresa:** ForjaBiteCompany  
 - **Repositorio:** [albertojramosf06-source/ForjaBiteCompany](https://github.com/albertojramosf06-source/ForjaBiteCompany)  
-- **Versión del documento:** 0.3
+- **Versión del documento:** 0.4
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas  
 - **Sprint / iteración actual:** Iteración 4 (propuesta en #34, pendiente de acuerdo del equipo)  
-- **Última actualización:** 14/12/2026. Cierre documental de S7 tras la integración del 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
+- **Última actualización:** 14/12/2026. Regresión del Hito 3 (#46), por Carlos. Cierre documental de S7 tras la integración del 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
 
 ---
 
@@ -222,6 +222,8 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 | `UsuarioServiceTests.aceptarLimitesDePasaporteYRechazarTipoDesconocido` | Mezcla dos objetivos: límites del pasaporte y tipo de documento desconocido | Dividir | Pendiente |
 | `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` | No comprueba que no se guarde nada después de los rechazos. Además, Sonar (`java:S5778`, S8): las lambdas de `assertThrows` construyen el dato (`repeat(256)`) además de llamar al servicio | Modificar: comprobar que no se guarda nada y preparar los datos antes del `assertThrows` | Pendiente |
 | `UsuarioServiceTests.rechazarEmailDemasiadoLargo` | Sonar (`java:S5778`, S8): las lambdas de `assertThrows` construyen el email (`"a".repeat(...)`) además de llamar al servicio. Si la excepción viniese de otra llamada, la prueba pasaría sin probar el servicio (riesgo bajo: `repeat` no falla con estos valores) | Modificar: preparar los emails antes del `assertThrows` | Pendiente |
+| `UsuarioServiceTests.rechazarContrasenaDemasiadoLargaAlIniciarSesion` (CP-33) | Sonar (`java:S5778`, análisis del 13/12): la lambda de `assertThrows` construye la contraseña (`"a".repeat(73)`) además de llamar al servicio | Modificar: preparar la contraseña antes del `assertThrows` | Pendiente |
+| `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Solo comprueba el tipo de excepción: no distingue "Selecciona el país emisor del pasaporte.", "Selecciona un país emisor válido." y el error de formato. Detectado en la regresión del Hito 3 (§9) | Modificar: comprobar el mensaje | Pendiente |
 | `RentalPlatformApplicationTests.contextLoads` | No tiene aserciones: solo falla si la aplicación no arranca | Mantener justificada | Decidido en S8: se mantiene como prueba de arranque (Sonar `java:S2699`, QUALITY_PLAN §9.6) |
 
 ---
@@ -272,10 +274,39 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 - [x] Los fallos existentes están identificados y documentados.
 - [x] No existen pruebas deshabilitadas o eliminadas únicamente para obtener un build verde.
 
-### Última ejecución del Hito 2
+### Última ejecución
+
+- **Fecha:** 14/12/2026
+- **Resultado:** BUILD SUCCESS  Tests run: 59, Failures: 0, Errors: 0, Skipped: 0 (`.\mvnw.cmd clean verify` sobre `main` después de integrar #48; mismo código que `ffe1a8a`)
+- **Incidencias:** Ninguna
+
+### Regresión del Hito 3 (#46) — 14/12/2026
+
+- **Responsable:** Carlos.
+- **Cambio verificado:** `68d17da` (#47) saca la validación del documento de `UsuarioService.registrar()` a `validarDocumento()`, que devuelve el país emisor normalizado. No cambia ninguna prueba.
+- **Riesgo:** perder el país emisor que devuelve el método nuevo (`ES` para el DNI y el país en mayúsculas para el pasaporte). Si se pierde, el DNI se guarda sin `ES` y la comprobación de documento duplicado deja de funcionar.
+- **Regresión cubierta:** las pruebas del registro (CP-01 a CP-24 y CP-30 a CP-32). Las que comprueban el riesgo directamente son:
+  - `normalizarEmailNombreYDocumento` (CP-04): un DNI con país vacío se guarda con `ES`.
+  - `rechazarDniIncorrectoYDuplicado` (CP-10 y CP-11): el mismo DNI enviado con país `FR` se rechaza como duplicado.
+  - `pasaporteNormalizadoYUnicoPorPais` (CP-03 y CP-13): `fr` se guarda como `FR` y el duplicado se rechaza.
+
+  JaCoCo mantiene 56 de 56 ramas, así que se ejecutan todas las ramas de `validarDocumento()`.
+- **Defecto deliberado:** en `registrar()` se quitó la asignación `paisEmisor =` delante de `validarDocumento(...)`, sin tocar las pruebas. Las tres pruebas fallaron: `normalizarEmailNombreYDocumento` (`expected: <ES> but was: <>`), `pasaporteNormalizadoYUnicoPorPais` (`expected: <FR> but was: <fr>`) y `rechazarDniIncorrectoYDuplicado` (no se lanzó la excepción). Se restauró el código con `git restore` y volvieron a pasar.
+- **Comandos:**
+
+  ```powershell
+  .\mvnw.cmd test "-Dtest=UsuarioServiceTests#normalizarEmailNombreYDocumento+rechazarDniIncorrectoYDuplicado+pasaporteNormalizadoYUnicoPorPais"
+  .\mvnw.cmd clean verify
+  ```
+
+- **Resultado:** 59 pruebas, 0 fallos, 0 errores y 0 omitidas; BUILD SUCCESS. JaCoCo: 131 de 141 líneas y 56 de 56 ramas.
+- **Pruebas añadidas o modificadas:** ninguna; las existentes detectan el riesgo.
+- **Limitaciones:** las pruebas de servicio del documento comprueban que se lanza la excepción, pero no el mensaje. De los mensajes de `validarDocumento()`, solo el del DNI se comprueba (en `UsuarioControllerTests`). Que los mensajes no cambian se comprobó revisando el diff de `68d17da`, donde se mueven sin modificarse. Queda anotado en §7.
+
+### Ejecución de cierre del Hito 2 — 12/12/2026
 
 El 12/12/2026 se ejecutó `.\mvnw.cmd clean verify` sobre `main` en `edb89fe`. Las 59 pruebas pasaron sin fallos, errores ni omisiones.
-JaCoCo registró 129 de 139 líneas y 56 de 56 ramas cubiertas. La comprobación posterior al mantenimiento se recoge por separado en el §12.
+JaCoCo registró 129 de 139 líneas y 56 de 56 ramas cubiertas. La comprobación posterior al mantenimiento está en «Regresión del Hito 3».
 
 ### Ejecución inicial de S6 — 06/12/2026
 
@@ -381,9 +412,11 @@ Análisis de Sonar del 12/12/2026 sobre `04a014b` (#49), el primero con la cober
   - **`java:S2699`** en `RentalPlatformApplicationTests.contextLoads` (sin aserciones): se mantiene como prueba de arranque, como ya recogía §7.
   - **`java:S5778`** en `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` y `rechazarEmailDemasiadoLargo`: las lambdas de `assertThrows` hacen más de una llamada. Riesgo bajo; se registra en §7 para preparar los datos antes del `assertThrows`.
   - **`java:S3776`** (complejidad de `UsuarioService.registrar`): se corregirá en el Hito 3 (#46). Las pruebas actuales del registro (CP-01 a CP-24 y CP-30 a CP-32) son la regresión y deben seguir en verde después del cambio.
+  - **Actualización del 14/12/2026 (Hito 3):** en el análisis del 13/12 sobre `ffe1a8a`, la `java:S3776` aparece resuelta. La cobertura sigue en el 94,9 % (131 de 141 líneas y 56 de 56 ramas) y las 10 líneas sin cubrir son las mismas. Sonar marca también `java:S5778` en CP-33 (`rechazarContrasenaDemasiadoLargaAlIniciarSesion`); se registra en §7.
 
 - Pruebas añadidas o modificadas como consecuencia del análisis de calidad:
   - Ninguna en S8. El análisis deja la línea base; los cambios se harán en el Hito 3 y se comprobarán con un nuevo análisis.
+  - Ninguna en el Hito 3. La regresión se hizo con las pruebas existentes y un defecto deliberado (§9).
   - `.\mvnw.cmd clean verify` del 12/12/2026: 59 pruebas, 0 fallos, 0 errores y 0 omitidas, BUILD SUCCESS. No se ha eliminado ni desactivado ninguna prueba.
 
 > **La cobertura no se interpreta como un objetivo aislado.** Debe relacionarse con requisitos, casos de prueba, defectos que se pretende detectar y zonas relevantes del código.
@@ -402,6 +435,7 @@ Análisis de Sonar del 12/12/2026 sobre `04a014b` (#49), el primero con la cober
 | Selector de documento con JavaScript | Las pruebas web usan MockMvc, sin navegador | Baja | Equipo | Pendiente |
 | Revisar los casos si el cliente cambia los datos obligatorios o el documento | Modelo de usuario provisional, pendiente de #15 | Media | Equipo | Pendiente |
 | Verificación y mejora de cobertura S7 | JaCoCo detectó una rama sin cubrir en iniciarSesion | Alta | Alejandro | Hecho: CP-33 implementado, 59 pruebas correctas y 100 % de cobertura de ramas |
+| Regresión del Hito 3 (#46) | S9: comprobar que la refactorización de `registrar()` conserva el comportamiento | Alta | Carlos | Hecho (14/12/2026): 59 pruebas y defecto deliberado detectado (§9) |
 | Probar el error de integridad del registro de propietarios | Sonar y JaCoCo (S8): son 2 de las 10 líneas sin cubrir; en usuarios sí está probado (CP-08) | Baja | Carlos | Pendiente |
 
 El plan debe actualizarse cuando:
@@ -420,14 +454,17 @@ El plan debe actualizarse cuando:
 
 ## 12. Resumen del estado de pruebas
 
+> Completar en 3–5 líneas y mantenerlo actualizado.
+
 El 14/12/2026 se repitió `.\mvnw.cmd clean verify` en un clon limpio de `main` (`ffe1a8a`), tras el mantenimiento de #47. El §9 conserva la medición de cierre del Hito 2.
 
 - **Principales comportamientos protegidos:** Registro de usuarios, registro de propietarios e inicio de sesión, incluyendo validaciones, credenciales y persistencia.
-- **Pruebas automatizadas relevantes:** 59 pruebas correctas, incluida la nueva prueba CP-33.
+- **Pruebas automatizadas relevantes:** 59 pruebas correctas, incluida la nueva prueba CP-33. Tras el Hito 3 siguen pasando las 59 y detectan el defecto deliberado de la regresión (§9).
 - **Cobertura actual:** 96,29 % de instrucciones (597/620), 100 % de ramas (56/56) y 92,91 % de líneas (131/141).
-- **Carencias actuales:** Revisar las pruebas débiles del apartado 7 y las líneas todavía no cubiertas.
+- **Carencias actuales:** Revisar las pruebas débiles del apartado 7 (incluidos los mensajes de error del documento) y las líneas todavía no cubiertas.
 - **Sonar (S8):** La [importación de JaCoCo](../quality/evidencias/sonar-s8/README.md) quedó verificada el 12/12 en #49.
-- **Estado general:** El 09/12/2026 se integraron en `main` el plan inicial y las pruebas de #41 mediante la [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) (`e71ed9b`) y la ampliación de #43 con JaCoCo mediante la [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) (`edb89fe`).
+- **Próxima prioridad de pruebas:** corregir las pruebas débiles de §7, incluidos los avisos `java:S5778`, y añadir la prueba del error de integridad de propietarios (§11).
+- **Estado general:** El 09/12/2026 se integraron en `main` el plan inicial y las pruebas de #41 mediante la [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) (`e71ed9b`) y la ampliación de #43 con JaCoCo mediante la [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) (`edb89fe`). El 12/12/2026 se integró la refactorización del Hito 3 (#47); su regresión está en el §9.
 
 ### Ampliación local #43 del 08/12/2026
 
@@ -443,9 +480,13 @@ El 08/12 aún faltaban la verificación de S7 y la integración. El 09/12, con C
 
 Los siguientes casos de `PropiedadControllerTests` usan MockMvc y una H2 aislada. Las mediciones anteriores se conservan como evidencia de sus respectivas versiones.
 
+Para CP-02 y CP-20, comprobar también el JAR con Tomcat. Abrir una sesión limpia por rol con cookies permitidas, registrar la cuenta y comprobar que la redirección lleva a `/` sin `;jsessionid` y la portada responde HTTP 200. Al recargar debe desaparecer la confirmación. MockMvc por sí solo no detectó el 404 de la primera visita.
+
 | Caso | Entrada | Comprobación |
 |---|---|---|
 | Alta y sesión | Propietario autenticado, vivienda inmediata o habitación con confirmación, ID ajeno en el formulario | Se guarda una sola oferta con el propietario de la sesión. Al salir se invalida la sesión y el anuncio sigue visible con precio y modalidad. |
+| Precio con coma | El servidor recibe `75,50` | Se publica un único anuncio y H2 guarda exactamente `75.50`. |
+| Cierre de sesión | Tras entrar como propietario, enviar POST a `/cerrar-sesion` | Se invalida la sesión autenticada y se redirige a la portada. |
 | Permisos | Visitante o inquilino con rol de sesión incoherente | GET y POST redirigen al visitante al inicio de sesión o devuelven 403 al inquilino. Cero altas. |
 | Datos incorrectos | Precio cero, tres decimales, nueve cifras, tipo o modalidad desconocidos | Mensaje específico, título y descripción conservados y cero altas. |
 | Límites | Título vacío, título y ubicación de 101 caracteres, descripción de 1001 | Se rechazan con el mensaje del campo correspondiente. Se aceptan 100, 100 y 1000 respectivamente con precio de 0,01 €. |

@@ -174,6 +174,25 @@ class PropiedadControllerTests {
         assertEquals(0, propiedades.count());
     }
 
+    @Test
+    void guardarPrecioConComaSinPerderCentimos() throws Exception {
+        web.perform(anuncio("VIVIENDA", "INMEDIATA", "75,50").sessionAttr("usuarioId", propietario))
+                .andExpect(redirectedUrl("/"));
+        assertEquals(1, propiedades.count());
+        assertEquals("75.50", propiedades.findAll().get(0).getPrecio().toPlainString());
+    }
+
+    @Test
+    void cerrarSesionInvalidaLaSesionDelPropietario() throws Exception {
+        var sesion = new MockHttpSession();
+        web.perform(post("/iniciar-sesion").session(sesion)
+                        .param("email", "eva@example.com").param("contrasena", "secreta123"))
+                .andExpect(request().sessionAttribute("usuarioId", propietario));
+        web.perform(post("/cerrar-sesion").session(sesion))
+                .andExpect(redirectedUrl("/"));
+        assertTrue(sesion.isInvalid());
+    }
+
     @ParameterizedTest
     @CsvSource({"VIVIENDA,INMEDIATA,0,El precio debe ser mayor que cero.",
             "VIVIENDA,INMEDIATA,1.005,Introduce un precio de hasta ocho cifras y dos decimales.",
