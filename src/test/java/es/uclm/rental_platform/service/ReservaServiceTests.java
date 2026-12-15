@@ -150,5 +150,28 @@ class ReservaServiceTests {
 
         assertEquals("Ese alojamiento ya no existe.", error.getMessage());
     }
+    //Añadido nuevo para #62
+    @Test
+    void cadaInquilinoVeSoloSusReservas() {
+        Usuario otro = usuarioService.registrarUsuario(
+                "luis@example.com", "Luis", "Gil",
+                "DNI", "ES", "00000000T", CONTRASENA);
+
+        Reserva primera = reservaService.reservar(
+                inquilino.getId(), conSolicitud.getId(),
+                dentroDe(10), dentroDe(12));
+
+        Reserva segunda = reservaService.reservar(
+                inquilino.getId(), inmediata.getId(),
+                dentroDe(20), dentroDe(21));
+
+        Long propietarioId = propietario.getId();
+
+        assertEquals(2, reservaService.misReservas(inquilino.getId()).size());
+        assertEquals(segunda.getId(), reservaService.misReservas(inquilino.getId()).get(0).getId());
+        assertEquals(primera.getId(), reservaService.misReservas(inquilino.getId()).get(1).getId());
+        assertEquals(0, reservaService.misReservas(otro.getId()).size());
+        assertThrows(SecurityException.class, () -> reservaService.misReservas(propietarioId));
+    }
 
 }

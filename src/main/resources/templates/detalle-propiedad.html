@@ -33,6 +33,7 @@
                     <p id="resumen-reserva" class="ayuda" aria-live="polite">Elige las fechas para ver el total.</p>
                     <button><span th:text="${oferta.modalidad == 'INMEDIATA' ? 'Reservar' : 'Enviar solicitud'}"></span> <span aria-hidden="true">→</span></button>
                 </form>
+<p class="ayuda" th:if="${session.rol == 'INQUILINO'}"><a th:href="@{/reservas}">Ver mis reservas</a></p> <!--Añadido nuevo para #62-->                
                 <p class="ayuda" th:if="${session.usuarioId == null}"><a th:href="@{/iniciar-sesion}">Inicia sesión</a> como inquilino para reservar.</p>
             </div>
         </section>

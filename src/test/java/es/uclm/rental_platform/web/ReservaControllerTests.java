@@ -137,5 +137,50 @@ class ReservaControllerTests {
 
         assertEquals(0, reservaRepository.count());
     }
+        //Añadido nuevo para #62
+    @Test
+    void misReservasMuestraCadaEstadoConSuTexto() throws Exception {
+        MockHttpSession sesion = sesionDe(inquilino);
+
+        mockMvc.perform(post("/propiedades/{id}/reservar", conSolicitud.getId())
+                        .session(sesion)
+                        .param("entrada", dentroDe(10))
+                        .param("salida", dentroDe(12)))
+                .andExpect(redirectedUrl("/propiedades/" + conSolicitud.getId()));
+
+        mockMvc.perform(get("/").session(sesion))
+                .andExpect(content().string(containsString("href=\"/reservas\"")));
+
+        mockMvc.perform(get("/reservas").session(sesion))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Habitación norte")))
+                .andExpect(content().string(containsString("60,00 €")))
+                .andExpect(content().string(containsString("Pendiente de confirmar")));
+
+        var reserva = reservaRepository.findAll().get(0);
+        reserva.setEstado("CONFIRMADA");
+        reservaRepository.saveAndFlush(reserva);
+
+        mockMvc.perform(get("/reservas").session(sesion))
+                .andExpect(content().string(containsString(">Confirmada<")));
+
+        reserva.setEstado("RECHAZADA");
+        reservaRepository.saveAndFlush(reserva);
+
+        mockMvc.perform(get("/reservas").session(sesion))
+                .andExpect(content().string(containsString(">Rechazada<")));
+    }
+
+    @Test
+    void misReservasVaciasYSinPermiso() throws Exception {
+        mockMvc.perform(get("/reservas").session(sesionDe(inquilino)))
+                .andExpect(content().string(containsString("Todavía no tienes reservas.")));
+
+        mockMvc.perform(get("/reservas"))
+                .andExpect(redirectedUrl("/iniciar-sesion"));
+
+        mockMvc.perform(get("/reservas").session(sesionDe(propietario)))
+                .andExpect(status().isForbidden());
+    }
 
 }

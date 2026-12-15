@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!--Añadido nuevo para #62-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mis reservas · ForjaBiteCompany</title>
+    <link rel="stylesheet" th:href="@{/css/registro.css}">
+</head>
+<body>
+<header th:replace="~{home :: cabecera}"></header>
+<main class="inicio">
+    <a class="enlace-ficha" th:href="@{/}"><span aria-hidden="true">←</span> Volver al inicio</a>
+    <p class="antetitulo">Espacio del inquilino</p>
+    <h2>Mis reservas</h2>
+    <p class="ayuda" th:if="${reservas.isEmpty()}">Todavía no tienes reservas.</p>
+    <div class="ofertas">
+        <article class="tarjeta" th:each="reserva : ${reservas}">
+            <!--El estado con color y texto, para que se entienda aunque no se distinga el color-->
+            <span class="estado confirmada" th:if="${reserva.estado == 'CONFIRMADA'}">Confirmada</span>
+            <span class="estado pendiente" th:if="${reserva.estado == 'PENDIENTE'}">Pendiente de confirmar</span>
+            <span class="estado rechazada" th:if="${reserva.estado == 'RECHAZADA'}">Rechazada</span>
+            <h3 th:text="${reserva.propiedad.titulo}"></h3>
+            <p class="datos-reserva">
+                <strong th:text="${reserva.propiedad.ubicacion}"></strong><br>
+                Del <span th:text="${#temporals.format(reserva.fechaEntrada, 'dd/MM/yyyy')}"></span>
+                al <span th:text="${#temporals.format(reserva.fechaSalida, 'dd/MM/yyyy')}"></span>
+            </p>
+            <p class="precio"><strong th:text="${#numbers.formatDecimal(reserva.total, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong> en total</p>
+            <a class="enlace-ficha" th:href="@{/propiedades/{id}(id=${reserva.propiedad.id})}">Ver alojamiento <span aria-hidden="true">→</span></a>
+        </article>
+    </div>
+</main>
+<footer><span>ForjaBiteCompany</span><span>Viviendas y habitaciones · Proyecto universitario</span></footer>
+</body>
+</html>

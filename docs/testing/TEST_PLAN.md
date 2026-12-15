@@ -526,3 +526,21 @@ Verificación del 15/12/2026: 83 pruebas superadas, sin fallos, errores ni omisi
 | Cálculo del importe | Número de noches multiplicado por el precio por noche. |
 
 Verificación del 15/12/2026: 97 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS.
+
+## Consulta de mis reservas (#62)
+
+| Caso | Resultado esperado |
+|---|---|
+| Consulta de reservas propias | El inquilino únicamente puede consultar sus reservas. |
+| Ordenación de reservas | Se muestran ordenadas por fecha de entrada descendente. |
+| Inquilino sin reservas | Se muestra un mensaje informativo. |
+| Visitante sin sesión | Se redirige al inicio de sesión. |
+| Acceso de un propietario | Se deniega el acceso con HTTP 403. |
+| Información de la reserva | Se muestran el alojamiento, las fechas, el precio total y el estado. |
+| Estados de reserva | Se distinguen los estados CONFIRMADA, PENDIENTE y RECHAZADA. |
+
+Verificación del 15/12/2026: 100 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS. Tiempo de ejecución: 36,689 segundos.
+
+Comprobación manual: pantalla sin reservas y consulta de una reserva confirmada de tres noches, con un importe total de 150 euros.
+
+Los estados pendiente y rechazada se han verificado mediante pruebas automatizadas. No se ha realizado un nuevo análisis de SonarQube.
