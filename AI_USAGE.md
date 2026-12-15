@@ -659,3 +659,9 @@ Pendiente de revisión por otro integrante e integración en main.
 **Verificación humana:** he pasado `.\mvnw.cmd clean verify` con 109 pruebas correctas, 0 fallos y BUILD SUCCESS. En el navegador envié dos solicitudes y comprobé el orden, las noches, el total y el aviso.
 
 **Pendiente:** ver en el navegador el arreglo y los dos botones, que de momento están comprobados con las pruebas automáticas.
+
+## 15/12/2026 · Jorge Martín Sánchez · Pago simulado (#63)
+
+Claude generó la propuesta de código y pruebas compartida por el equipo en la carpeta 6. Jorge pidió preparar la #63 en una copia local separada. Codex revisó el flujo de pago y devolución, comprobó la referencia tras recuperar el pago de H2 y añadió una prueba del selector de métodos y del aviso de simulación.
+
+Codex adaptó el pago a main (cd3bd84) conservando las pruebas de reservas y solicitudes del equipo. Tras corregir los argumentos de pago en las pruebas, .\mvnw.cmd -o clean verify ejecutó 115 pruebas sin fallos, errores ni omisiones. Pendiente de revisión humana.

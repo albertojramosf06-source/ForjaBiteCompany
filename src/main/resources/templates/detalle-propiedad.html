@@ -30,8 +30,19 @@
                       th:action="@{/propiedades/{id}/reservar(id=${oferta.id})}" th:attr="data-precio=${oferta.precio}">
                     <div class="campo"><label for="entrada">Entrada</label><input id="entrada" name="entrada" type="date" required th:min="${hoy}" th:value="${entrada}"></div>
                     <div class="campo"><label for="salida">Salida</label><input id="salida" name="salida" type="date" required th:min="${hoy}" th:value="${salida}"></div>
+                    <!--Añadido nuevo para #63-->
+                    <div class="campo">
+                        <label for="metodoPago">Forma de pago</label>
+                        <select id="metodoPago" name="metodoPago" required>
+                            <option value="">Elige una</option>
+                            <option value="TARJETA_CREDITO" th:selected="${metodoPago == 'TARJETA_CREDITO'}">Tarjeta de crédito</option>
+                            <option value="TARJETA_DEBITO" th:selected="${metodoPago == 'TARJETA_DEBITO'}">Tarjeta de débito</option>
+                            <option value="PAYPAL" th:selected="${metodoPago == 'PAYPAL'}">PayPal</option>
+                        </select>
+                    </div>
                     <p id="resumen-reserva" class="ayuda" aria-live="polite">Elige las fechas para ver el total.</p>
-                    <button><span th:text="${oferta.modalidad == 'INMEDIATA' ? 'Reservar' : 'Enviar solicitud'}"></span> <span aria-hidden="true">→</span></button>
+                    <button><span th:text="${oferta.modalidad == 'INMEDIATA' ? 'Pagar y reservar' : 'Pagar y enviar solicitud'}"></span> <span aria-hidden="true">→</span></button>
+                    <p class="detalle">El pago es simulado, no te pedimos datos de la tarjeta.<span th:if="${oferta.modalidad != 'INMEDIATA'}"> Si el propietario rechaza la solicitud se te devuelve.</span></p> <!--Añadido nuevo para #63-->
                 </form>
 <p class="ayuda" th:if="${session.rol == 'INQUILINO'}"><a th:href="@{/reservas}">Ver mis reservas</a></p> <!--Añadido nuevo para #62-->                
                 <p class="ayuda" th:if="${session.usuarioId == null}"><a th:href="@{/iniciar-sesion}">Inicia sesión</a> como inquilino para reservar.</p>

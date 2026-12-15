@@ -1,5 +1,6 @@
 package es.uclm.rental_platform.repository;
 
+import es.uclm.rental_platform.domain.Pago; //Añadido nuevo para #63
 import es.uclm.rental_platform.domain.Propiedad;
 import es.uclm.rental_platform.domain.Reserva;
 import es.uclm.rental_platform.domain.Usuario;
@@ -47,7 +48,8 @@ class ReservaRepositoryTests {
 
     private Reserva guardar(String estado) {
         return reservaRepository.saveAndFlush(
-                new Reserva(inquilino, casa, DIA_10, DIA_15, new BigDecimal("250.00"), estado));
+                new Reserva(inquilino, casa, DIA_10, DIA_15, new BigDecimal("250.00"), estado,
+                        new Pago("PAYPAL"))); //Añadido nuevo para #63
     }
 
     private boolean ocupada(LocalDate entrada, LocalDate salida) {
@@ -57,7 +59,9 @@ class ReservaRepositoryTests {
 
     @Test
     void guardarYRecuperarReserva() {
-        Long id = guardar("PENDIENTE").getId();
+        Reserva guardada = guardar("PENDIENTE");
+        Long id = guardada.getId();
+        String referencia = guardada.getPago().getReferencia();
 
         entityManager.clear();
         Reserva recuperada = reservaRepository.findById(id).orElseThrow();
@@ -68,6 +72,9 @@ class ReservaRepositoryTests {
         assertEquals(DIA_15, recuperada.getFechaSalida());
         assertEquals(new BigDecimal("250.00"), recuperada.getTotal());
         assertEquals("PENDIENTE", recuperada.getEstado());
+        assertEquals("PAYPAL", recuperada.getPago().getMetodo()); //Añadido nuevo para #63
+        assertEquals(referencia, recuperada.getPago().getReferencia());
+        assertFalse(recuperada.getPago().isDevuelto());
     }
 
     @Test
@@ -103,7 +110,7 @@ class ReservaRepositoryTests {
     void buscarPorInquilinoYPendientesDelPropietario() {
         Reserva pendiente = guardar("PENDIENTE");
         Reserva confirmada = reservaRepository.saveAndFlush(new Reserva(inquilino, casa,
-                DIA_15, DIA_15.plusDays(1), new BigDecimal("50.00"), "CONFIRMADA"));
+                DIA_15, DIA_15.plusDays(1), new BigDecimal("50.00"), "CONFIRMADA", new Pago("PAYPAL"))); //Añadido nuevo para #63
 
         List<Reserva> mias = reservaRepository.findByInquilinoIdOrderByFechaEntradaDesc(inquilino.getId());
         List<Reserva> pendientes = reservaRepository

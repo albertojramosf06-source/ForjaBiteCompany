@@ -27,6 +27,13 @@
                 al <span th:text="${#temporals.format(reserva.fechaSalida, 'dd/MM/yyyy')}"></span>
             </p>
             <p class="precio"><strong th:text="${#numbers.formatDecimal(reserva.total, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong> en total</p>
+            <!--Añadido nuevo para #63-->
+            <p class="datos-reserva">
+                <span th:if="${reserva.pago.metodo == 'TARJETA_CREDITO'}">Tarjeta de crédito</span>
+                <span th:if="${reserva.pago.metodo == 'TARJETA_DEBITO'}">Tarjeta de débito</span>
+                <span th:if="${reserva.pago.metodo == 'PAYPAL'}">PayPal</span>
+                · <span th:text="${reserva.pago.devuelto ? 'Dinero devuelto' : 'Pagado'}"></span>
+            </p>
             <a class="enlace-ficha" th:href="@{/propiedades/{id}(id=${reserva.propiedad.id})}">Ver alojamiento <span aria-hidden="true">→</span></a>
         </article>
     </div>

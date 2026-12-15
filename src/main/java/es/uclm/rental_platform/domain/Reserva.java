@@ -1,6 +1,8 @@
 package es.uclm.rental_platform.domain;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -43,13 +45,18 @@ public class Reserva {
     @Column(nullable = false, length = 20)
     private String estado;
 
+    @OneToOne(optional = false, cascade = CascadeType.ALL)
+    @JoinColumn(name = "pago_id", nullable = false, unique = true)
+    private Pago pago;
+
     protected Reserva() {
         // JPA necesita un constructor sin argumentos para recuperar las entidades.
     }
 
     public Reserva(Usuario inquilino, Propiedad propiedad, LocalDate fechaEntrada, LocalDate fechaSalida,
-                   BigDecimal total, String estado) {
+                   BigDecimal total, String estado, Pago pago) {
 
+        this.pago = pago;
         this.inquilino = inquilino;
         this.propiedad = propiedad;
         this.fechaEntrada = fechaEntrada;
@@ -58,6 +65,8 @@ public class Reserva {
         this.estado = estado;
 
     }
+
+    public Pago getPago() { return pago; }
 
     public Long getId() { return id; }
 

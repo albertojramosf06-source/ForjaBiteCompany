@@ -566,3 +566,16 @@ Comprobación manual: dos solicitudes, del 28 al 31 y del 17 al 19 de diciembre.
 - **Por qué no lo vieron las pruebas:** comprueban el contenido de la página, no cómo se ve.
 - **Solución:** en ventanas de menos de 1150 px se juntan las columnas y los botones van uno encima del otro.
 - **Pendiente:** volver a mirarlo en el navegador.
+
+## Pago simulado de una reserva (#63)
+
+Se usan datos ficticios. El formulario permite seleccionar el método sin solicitar credenciales ni datos de tarjeta.
+
+| Prueba | Entrada | Resultado esperado |
+|---|---|---|
+| Selector en la ficha | Inquilino autenticado | Aparecen crédito, débito y PayPal y se indica que el pago es simulado. |
+| Alta y persistencia | Reserva con método válido | El pago queda asociado a la reserva. Se recuperan método y referencia desde H2 y el pago figura como pagado. |
+| Método inválido | Ausente, vacío o EFECTIVO | Se rechaza con «Elige cómo quieres pagar.» y no se guarda la reserva. El formulario conserva las fechas. |
+| Confirmación o rechazo | Propietario resuelve una solicitud pendiente | Confirmar mantiene el pago. Rechazar marca la devolución y el inquilino ve «Dinero devuelto». |
+
+Evidencias automatizadas en `ReservaRepositoryTests`, `ReservaServiceTests` y `ReservaControllerTests`.
