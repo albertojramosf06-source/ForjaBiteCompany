@@ -1,0 +1,60 @@
+package es.uclm.rental_platform.web;
+
+import es.uclm.rental_platform.domain.Reserva;
+import es.uclm.rental_platform.service.ReservaService;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+//Añadido nuevo para #60
+@Controller
+public class ReservaController {
+
+    private final ReservaService reservaService;
+
+    public ReservaController(ReservaService reservaService) {
+        this.reservaService = reservaService;
+    }
+
+    @PostMapping("/propiedades/{id}/reservar")
+    public String reservar(@PathVariable Long id,
+                           @SessionAttribute(required = false) Long usuarioId,
+                           @RequestParam(defaultValue = "") String entrada,
+                           @RequestParam(defaultValue = "") String salida,
+                           RedirectAttributes redirectAttributes) {
+
+        if (usuarioId == null) {
+            return "redirect:/iniciar-sesion";
+        }
+        try {
+            Reserva reserva = reservaService.reservar(usuarioId, id, entrada, salida);
+            if ("CONFIRMADA".equals(reserva.getEstado())) {
+                redirectAttributes.addFlashAttribute("exito", "Tu reserva está confirmada.");
+            } else {
+                redirectAttributes.addFlashAttribute("exito", "Solicitud enviada. Falta que el propietario la confirme.");
+            }
+        } catch (IllegalArgumentException exception) {
+            //Se guardan las fechas para que no tenga que ponerlas otra vez
+            redirectAttributes.addFlashAttribute("error", exception.getMessage());
+            redirectAttributes.addFlashAttribute("entrada", entrada);
+            redirectAttributes.addFlashAttribute("salida", salida);
+        }
+        return "redirect:/propiedades/" + id;
+
+    }
+
+    // Igual que en PropiedadController.
+    @ExceptionHandler(SecurityException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    @ResponseBody
+    public String accesoDenegado(SecurityException exception) {
+        return exception.getMessage();
+    }
+}

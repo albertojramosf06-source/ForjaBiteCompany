@@ -121,3 +121,7 @@ textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; paddin
     .ficha > .enlace-ficha { margin-bottom: 20px; }
 }
 [hidden] { display: none !important; }
+
+/* Añadido nuevo para #60 */
+.reservar { margin-top: 24px; padding-top: 24px; border-top: 1px solid #dce1d5; }
+.reservar .ayuda { margin-bottom: 18px; }

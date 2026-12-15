@@ -512,3 +512,17 @@ Casos de `PropiedadControllerTests` con MockMvc y H2 sin iniciar sesión.
 | Consultar reservas | Se recuperan las del inquilino y las pendientes del propietario. |
 
 Verificación del 15/12/2026: 83 pruebas superadas, sin fallos, errores ni omisiones.
+
+## Reserva de alojamientos (#60)
+
+| Caso | Resultado esperado |
+|---|---|
+| Inquilino autenticado | Puede realizar una reserva válida. |
+| Visitante o propietario | No puede realizar reservas. |
+| Fechas pasadas o incorrectas | Se rechaza la reserva. |
+| Fechas ocupadas | Se impide la reserva. |
+| Reserva inmediata | Estado CONFIRMADA. |
+| Reserva con confirmación | Estado PENDIENTE. |
+| Cálculo del importe | Número de noches multiplicado por el precio por noche. |
+
+Verificación del 15/12/2026: 97 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS.

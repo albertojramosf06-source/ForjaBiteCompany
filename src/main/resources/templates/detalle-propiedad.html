@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${oferta != null ? oferta.titulo : 'Alojamiento no encontrado'} + ' · ForjaBiteCompany'"></title>
     <link rel="stylesheet" th:href="@{/css/registro.css}">
+    <script defer th:src="@{/js/reserva.js}"></script> <!--Añadido nuevo para #60-->
 </head>
 <body>
 <header th:replace="~{home :: cabecera}"></header>
 <main class="inicio ficha">
     <a class="enlace-ficha" th:href="@{/#ofertas}"><span aria-hidden="true">←</span> Todos los alojamientos</a>
+    <div class="mensaje exito" role="status" th:if="${exito}" th:text="${exito}"></div> <!--Añadido nuevo para #60-->
     <article th:if="${oferta != null}" class="detalle-alojamiento">
         <div>
             <p class="antetitulo" th:text="${oferta.tipo == 'VIVIENDA' ? 'Vivienda completa' : 'Habitación individual'}"></p>
@@ -21,6 +23,18 @@
             <h2 class="antetitulo">Precio por noche</h2>
             <p class="importe" th:text="${#numbers.formatDecimal(oferta.precio, 1, 'POINT', 2, 'COMMA')} + ' €'"></p>
             <span class="modalidad" th:text="${oferta.modalidad == 'INMEDIATA' ? 'Reserva inmediata' : 'Con confirmación'}"></span>
+            <!--Añadido nuevo para #60-->
+            <div class="reservar">
+                <div class="mensaje error" role="alert" th:if="${error}" th:text="${error}"></div>
+                <form id="form-reserva" method="post" th:if="${session.rol == 'INQUILINO'}"
+                      th:action="@{/propiedades/{id}/reservar(id=${oferta.id})}" th:attr="data-precio=${oferta.precio}">
+                    <div class="campo"><label for="entrada">Entrada</label><input id="entrada" name="entrada" type="date" required th:min="${hoy}" th:value="${entrada}"></div>
+                    <div class="campo"><label for="salida">Salida</label><input id="salida" name="salida" type="date" required th:min="${hoy}" th:value="${salida}"></div>
+                    <p id="resumen-reserva" class="ayuda" aria-live="polite">Elige las fechas para ver el total.</p>
+                    <button><span th:text="${oferta.modalidad == 'INMEDIATA' ? 'Reservar' : 'Enviar solicitud'}"></span> <span aria-hidden="true">→</span></button>
+                </form>
+                <p class="ayuda" th:if="${session.usuarioId == null}"><a th:href="@{/iniciar-sesion}">Inicia sesión</a> como inquilino para reservar.</p>
+            </div>
         </section>
     </article>
     <h1 th:unless="${oferta != null}">Alojamiento no encontrado</h1>
