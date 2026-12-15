@@ -1,5 +1,8 @@
+// ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.web;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import es.uclm.rental_platform.service.FormularioException; //Añadido nuevo para #65
 import es.uclm.rental_platform.service.UsuarioService;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -16,105 +19,115 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class UsuarioController {
-    private static final String VISTA_REGISTRO = "registro";
-    private static final String ERROR = "error";
+
+  private static final Logger LOG = LoggerFactory.getLogger(UsuarioController.class);
+  private static final String VISTA_REGISTRO = "registro";
+  private static final String ERROR = "error";
 
 
-    private final UsuarioService usuarioService;
+  private final UsuarioService usuarioService;
 
-    public UsuarioController(UsuarioService usuarioService) {
-        this.usuarioService = usuarioService;
+  public UsuarioController(UsuarioService usuarioService) {
+    this.usuarioService = usuarioService;
+  }
+
+  @ModelAttribute("paises")
+  public Map<String, String> paises() {
+    Map<String, String> paises = new TreeMap<>();
+    Locale idioma = Locale.forLanguageTag("es");
+    for (String codigo : Locale.getISOCountries()) {
+      paises.put(codigo, new Locale("", codigo).getDisplayCountry(idioma));
     }
+    return paises;
+  }
 
-    @ModelAttribute("paises")
-    public Map<String, String> paises() {
-        Map<String, String> paises = new TreeMap<>();
-        Locale idioma = Locale.forLanguageTag("es");
-        for (String codigo : Locale.getISOCountries()) {
-            paises.put(codigo, new Locale("", codigo).getDisplayCountry(idioma));
-        }
-        return paises;
+  //Añadido nuevo para #65: al abrir el formulario todavia no hay errores
+  @ModelAttribute("errores")
+  public Map<String, String> errores() {
+    return Map.of();
+  }
+
+  @GetMapping("/usuarios/registro")
+  public String mostrarRegistro() {
+    return VISTA_REGISTRO;
+  }
+
+  @PostMapping("/usuarios/registro")
+  public String registrarUsuario(@RequestParam(defaultValue = "") String email,
+                 @RequestParam(defaultValue = "") String nombre,
+                 @RequestParam(defaultValue = "") String apellidos,
+                 @RequestParam(defaultValue = "") String tipoDocumento,
+                 @RequestParam(defaultValue = "") String paisEmisor,
+                 @RequestParam(defaultValue = "") String numeroDocumento,
+                 @RequestParam(defaultValue = "") String contrasena, //Añadido nuevo para #12
+                 Model model, RedirectAttributes redirectAttributes) {
+    try {
+      usuarioService.registrarUsuario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento,
+          contrasena); //Añadido nuevo para #12
+      redirectAttributes.addFlashAttribute("exito", "Tu usuario se ha registrado correctamente.");
+      return volverAlInicio(redirectAttributes);
+    } catch (FormularioException exception) { //Añadido nuevo para #65
+      LOG.debug("Solicitud rechazada por validacion", exception);
+      model.addAttribute(ERROR, exception.getMessage());
+      model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
+    } catch (DataIntegrityViolationException exception) {
+      LOG.warn("Registro rechazado por integridad de datos ({})", exception.getClass().getSimpleName());
+      model.addAttribute(ERROR, "No se ha podido guardar el usuario."
+          + " Revisa los datos y comprueba que el email o el documento no estén registrados.");
     }
-
-    //Añadido nuevo para #65: al abrir el formulario todavia no hay errores
-    @ModelAttribute("errores")
-    public Map<String, String> errores() {
-        return Map.of();
-    }
-
-    @GetMapping("/usuarios/registro")
-    public String mostrarRegistro() {
-        return VISTA_REGISTRO;
-    }
-
-    @PostMapping("/usuarios/registro")
-    public String registrarUsuario(@RequestParam(defaultValue = "") String email,
-                                   @RequestParam(defaultValue = "") String nombre,
-                                   @RequestParam(defaultValue = "") String apellidos,
-                                   @RequestParam(defaultValue = "") String tipoDocumento,
-                                   @RequestParam(defaultValue = "") String paisEmisor,
-                                   @RequestParam(defaultValue = "") String numeroDocumento,
-                                   @RequestParam(defaultValue = "") String contrasena, //Añadido nuevo para #12
-                                   Model model, RedirectAttributes redirectAttributes) {
-        try {
-            usuarioService.registrarUsuario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento, contrasena); //Añadido nuevo para #12
-            redirectAttributes.addFlashAttribute("exito", "Tu usuario se ha registrado correctamente.");
-            return volverAlInicio(redirectAttributes);
-        } catch (FormularioException exception) { //Añadido nuevo para #65
-            model.addAttribute(ERROR, exception.getMessage());
-            model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
-        } catch (DataIntegrityViolationException exception) {
-            model.addAttribute(ERROR, "No se ha podido guardar el usuario. Revisa los datos y comprueba que el email o el documento no estén registrados.");
-        }
-            //Apartir de esta linea he modificado y añadido para #11
-                conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
-        return VISTA_REGISTRO;
-    }
-
-    // Mismo formulario que el de usuarios, con los textos de propietario.
-    @GetMapping("/propietarios/registro")
-    public String mostrarRegistroPropietario(Model model) {
-        model.addAttribute("esPropietario", true);
-        return VISTA_REGISTRO;
-    }
-
-    @PostMapping("/propietarios/registro")
-    public String registrarPropietario(@RequestParam(defaultValue = "") String email,
-                                       @RequestParam(defaultValue = "") String nombre,
-                                       @RequestParam(defaultValue = "") String apellidos,
-                                       @RequestParam(defaultValue = "") String tipoDocumento,
-                                       @RequestParam(defaultValue = "") String paisEmisor,
-                                       @RequestParam(defaultValue = "") String numeroDocumento,
-                                       @RequestParam(defaultValue = "") String contrasena, //Añadido nuevo para #12
-                                       Model model, RedirectAttributes redirectAttributes) {
-        try {
-            usuarioService.registrarPropietario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento, contrasena); //Añadido nuevo para #12
-            redirectAttributes.addFlashAttribute("exito", "Te has registrado como propietario correctamente.");
-            return volverAlInicio(redirectAttributes);
-        } catch (FormularioException exception) { //Añadido nuevo para #65
-            model.addAttribute(ERROR, exception.getMessage());
-            model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
-        } catch (DataIntegrityViolationException exception) {
-            model.addAttribute(ERROR, "No se ha podido guardar el propietario. Revisa los datos y comprueba que el email o el documento no estén registrados.");
-        }
-
+      //Apartir de esta linea he modificado y añadido para #11
         conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
-        model.addAttribute("esPropietario", true);
-        return VISTA_REGISTRO;
+    return VISTA_REGISTRO;
+  }
+
+  // Mismo formulario que el de usuarios, con los textos de propietario.
+  @GetMapping("/propietarios/registro")
+  public String mostrarRegistroPropietario(Model model) {
+    model.addAttribute("esPropietario", true);
+    return VISTA_REGISTRO;
+  }
+
+  @PostMapping("/propietarios/registro")
+  public String registrarPropietario(@RequestParam(defaultValue = "") String email,
+                   @RequestParam(defaultValue = "") String nombre,
+                   @RequestParam(defaultValue = "") String apellidos,
+                   @RequestParam(defaultValue = "") String tipoDocumento,
+                   @RequestParam(defaultValue = "") String paisEmisor,
+                   @RequestParam(defaultValue = "") String numeroDocumento,
+                   @RequestParam(defaultValue = "") String contrasena, //Añadido nuevo para #12
+                   Model model, RedirectAttributes redirectAttributes) {
+    try {
+      usuarioService.registrarPropietario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento,
+          contrasena); //Añadido nuevo para #12
+      redirectAttributes.addFlashAttribute("exito", "Te has registrado como propietario correctamente.");
+      return volverAlInicio(redirectAttributes);
+    } catch (FormularioException exception) { //Añadido nuevo para #65
+      LOG.debug("Solicitud rechazada por validacion", exception);
+      model.addAttribute(ERROR, exception.getMessage());
+      model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
+    } catch (DataIntegrityViolationException exception) {
+      LOG.warn("Registro rechazado por integridad de datos ({})", exception.getClass().getSimpleName());
+      model.addAttribute(ERROR, "No se ha podido guardar el propietario."
+          + " Revisa los datos y comprueba que el email o el documento no estén registrados.");
     }
 
-    private String volverAlInicio(RedirectAttributes redirectAttributes) {
-        redirectAttributes.addFlashAttribute("registroCompletado", true);
-        return "redirect:/";
-    }
+    conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
+    model.addAttribute("esPropietario", true);
+    return VISTA_REGISTRO;
+  }
 
-    private void conservarDatos(Model model, String email, String nombre, String apellidos,
-                                String tipoDocumento, String paisEmisor, String numeroDocumento) {
-        model.addAttribute("email", email);
-        model.addAttribute("nombre", nombre);
-        model.addAttribute("apellidos", apellidos);
-        model.addAttribute("tipoDocumento", tipoDocumento);
-        model.addAttribute("paisEmisor", paisEmisor);
-        model.addAttribute("numeroDocumento", numeroDocumento);
-    }
+  private String volverAlInicio(RedirectAttributes redirectAttributes) {
+    redirectAttributes.addFlashAttribute("registroCompletado", true);
+    return "redirect:/";
+  }
+
+  private void conservarDatos(Model model, String email, String nombre, String apellidos,
+                String tipoDocumento, String paisEmisor, String numeroDocumento) {
+    model.addAttribute("email", email);
+    model.addAttribute("nombre", nombre);
+    model.addAttribute("apellidos", apellidos);
+    model.addAttribute("tipoDocumento", tipoDocumento);
+    model.addAttribute("paisEmisor", paisEmisor);
+    model.addAttribute("numeroDocumento", numeroDocumento);
+  }
 }

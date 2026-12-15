@@ -1,5 +1,8 @@
+// ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.web;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import es.uclm.rental_platform.service.DeseoService; //Añadido nuevo para #64
 import es.uclm.rental_platform.service.PropiedadService;
 import org.springframework.http.HttpStatus;
@@ -21,62 +24,65 @@ import java.time.LocalDate; //Añadido nuevo para #60
 @Controller
 @RequestMapping("/propiedades")
 public class PropiedadController {
-    private final PropiedadService propiedades;
-    private final DeseoService deseos; //Añadido nuevo para #64
 
-    public PropiedadController(PropiedadService propiedades, DeseoService deseos) { //Añadido nuevo para #64
-        this.propiedades = propiedades;
-        this.deseos = deseos;
-    }
+  private static final Logger LOG = LoggerFactory.getLogger(PropiedadController.class);
+  private final PropiedadService propiedades;
+  private final DeseoService deseos; //Añadido nuevo para #64
 
-    @GetMapping("/{id}")
-    public ModelAndView detalle(@PathVariable Long id,
-                                @SessionAttribute(required = false) Long usuarioId) { //Añadido nuevo para #64
-        var inmueble = propiedades.buscarPorId(id);
-        ModelAndView vista = new ModelAndView("detalle-propiedad");
-        if (inmueble.isEmpty()) {
-            vista.setStatus(HttpStatus.NOT_FOUND);
-        } else {
-            vista.addObject("oferta", inmueble.get());
-            vista.addObject("hoy", LocalDate.now().toString()); //Añadido nuevo para #60, para no dejar elegir dias pasados
-            vista.addObject("guardado", deseos.estaGuardado(usuarioId, id)); //Añadido nuevo para #64
-        }
-        return vista;
-    }
+  public PropiedadController(PropiedadService propiedades, DeseoService deseos) { //Añadido nuevo para #64
+    this.propiedades = propiedades;
+    this.deseos = deseos;
+  }
 
-    @GetMapping("/nueva")
-    public String formulario(@SessionAttribute(required = false) Long usuarioId) {
-        if (usuarioId == null) {
-            return "redirect:/iniciar-sesion";
-        }
-        propiedades.exigirPropietario(usuarioId);
-        return "propiedad";
+  @GetMapping("/{id}")
+  public ModelAndView detalle(@PathVariable Long id,
+                @SessionAttribute(required = false) Long usuarioId) { //Añadido nuevo para #64
+    var inmueble = propiedades.buscarPorId(id);
+    ModelAndView vista = new ModelAndView("detalle-propiedad");
+    if (inmueble.isEmpty()) {
+      vista.setStatus(HttpStatus.NOT_FOUND);
+    } else {
+      vista.addObject("oferta", inmueble.get());
+      vista.addObject("hoy", LocalDate.now().toString()); //Añadido nuevo para #60, para no dejar elegir dias pasados
+      vista.addObject("guardado", deseos.estaGuardado(usuarioId, id)); //Añadido nuevo para #64
     }
+    return vista;
+  }
 
-    @PostMapping("/nueva")
-    public String publicar(@SessionAttribute(required = false) Long usuarioId,
-                           @RequestParam(defaultValue = "") String titulo,
-                           @RequestParam(defaultValue = "") String ubicacion,
-                           @RequestParam(defaultValue = "") String descripcion,
-                           @RequestParam(defaultValue = "") String precio,
-                           @RequestParam(defaultValue = "") String tipo,
-                           @RequestParam(defaultValue = "") String modalidad,
-                           Model model, RedirectAttributes redirect) {
-        if (usuarioId == null) {
-            return "redirect:/iniciar-sesion";
-        }
-        try {
-            propiedades.publicar(usuarioId, titulo, ubicacion, descripcion, precio, tipo, modalidad);
-            redirect.addFlashAttribute("exito", "Tu alojamiento ya está publicado.");
-            return "redirect:/";
-        } catch (IllegalArgumentException ex) {
-            model.addAttribute("error", ex.getMessage());
-            return "propiedad";
-        }
+  @GetMapping("/nueva")
+  public String formulario(@SessionAttribute(required = false) Long usuarioId) {
+    if (usuarioId == null) {
+      return "redirect:/iniciar-sesion";
     }
+    propiedades.exigirPropietario(usuarioId);
+    return "propiedad";
+  }
 
-    @ExceptionHandler(SecurityException.class)
-    public ResponseEntity<String> accesoDenegado(SecurityException exception) {
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
+  @PostMapping("/nueva")
+  public String publicar(@SessionAttribute(required = false) Long usuarioId,
+             @RequestParam(defaultValue = "") String titulo,
+             @RequestParam(defaultValue = "") String ubicacion,
+             @RequestParam(defaultValue = "") String descripcion,
+             @RequestParam(defaultValue = "") String precio,
+             @RequestParam(defaultValue = "") String tipo,
+             @RequestParam(defaultValue = "") String modalidad,
+             Model model, RedirectAttributes redirect) {
+    if (usuarioId == null) {
+      return "redirect:/iniciar-sesion";
     }
+    try {
+      propiedades.publicar(usuarioId, titulo, ubicacion, descripcion, precio, tipo, modalidad);
+      redirect.addFlashAttribute("exito", "Tu alojamiento ya está publicado.");
+      return "redirect:/";
+    } catch (IllegalArgumentException ex) {
+      LOG.debug("Solicitud rechazada por validacion", ex);
+      model.addAttribute("error", ex.getMessage());
+      return "propiedad";
+    }
+  }
+
+  @ExceptionHandler(SecurityException.class)
+  public ResponseEntity<String> accesoDenegado(SecurityException exception) {
+    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
+  }
 }

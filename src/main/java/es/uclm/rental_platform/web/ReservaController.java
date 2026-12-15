@@ -1,5 +1,8 @@
+// ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.web;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import es.uclm.rental_platform.domain.Reserva;
 import es.uclm.rental_platform.service.ReservaService;
 import org.springframework.http.HttpStatus;
@@ -18,101 +21,107 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class ReservaController {
 
-    //Añadido nuevo para #61, se repetian mucho
-    private static final String LOGIN = "redirect:/iniciar-sesion";
-    private static final String EXITO = "exito";
-    private static final String ERROR = "error";
+  private static final Logger LOG = LoggerFactory.getLogger(ReservaController.class);
 
-    private final ReservaService reservaService;
+  //Añadido nuevo para #61, se repetian mucho
+  private static final String LOGIN = "redirect:/iniciar-sesion";
+  private static final String EXITO = "exito";
+  private static final String ERROR = "error";
 
-    public ReservaController(ReservaService reservaService) {
-        this.reservaService = reservaService;
+  private final ReservaService reservaService;
+
+  public ReservaController(ReservaService reservaService) {
+    this.reservaService = reservaService;
+  }
+
+  @PostMapping("/propiedades/{id}/reservar")
+  public String reservar(@PathVariable Long id,
+             @SessionAttribute(required = false) Long usuarioId,
+             @RequestParam(defaultValue = "") String entrada,
+             @RequestParam(defaultValue = "") String salida,
+             @RequestParam(defaultValue = "") String metodoPago,
+             RedirectAttributes redirectAttributes) {
+
+    if (usuarioId == null) {
+      return LOGIN;
     }
-
-    @PostMapping("/propiedades/{id}/reservar")
-    public String reservar(@PathVariable Long id,
-                           @SessionAttribute(required = false) Long usuarioId,
-                           @RequestParam(defaultValue = "") String entrada,
-                           @RequestParam(defaultValue = "") String salida,
-                           @RequestParam(defaultValue = "") String metodoPago,
-                           RedirectAttributes redirectAttributes) {
-
-        if (usuarioId == null) {
-            return LOGIN;
-        }
-        try {
-            Reserva reserva = reservaService.reservar(usuarioId, id, entrada, salida, metodoPago);
-            if ("CONFIRMADA".equals(reserva.getEstado())) {
-                redirectAttributes.addFlashAttribute(EXITO, "Tu reserva está confirmada.");
-            } else {
-                redirectAttributes.addFlashAttribute(EXITO, "Solicitud enviada. Falta que el propietario la confirme.");
-            }
-        } catch (IllegalArgumentException exception) {
-            //Se guardan las fechas para que no tenga que ponerlas otra vez
-            redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
-            redirectAttributes.addFlashAttribute("entrada", entrada);
-            redirectAttributes.addFlashAttribute("salida", salida);
-            redirectAttributes.addFlashAttribute("metodoPago", metodoPago);
-        }
-        return "redirect:/propiedades/" + id;
-
+    try {
+      Reserva reserva = reservaService.reservar(usuarioId, id, entrada, salida, metodoPago);
+      if ("CONFIRMADA".equals(reserva.getEstado())) {
+        redirectAttributes.addFlashAttribute(EXITO, "Tu reserva está confirmada.");
+      } else {
+        redirectAttributes.addFlashAttribute(EXITO, "Solicitud enviada. Falta que el propietario la confirme.");
+      }
+    } catch (IllegalArgumentException exception) {
+      LOG.debug("Solicitud rechazada por validacion", exception);
+      //Se guardan las fechas para que no tenga que ponerlas otra vez
+      redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
+      redirectAttributes.addFlashAttribute("entrada", entrada);
+      redirectAttributes.addFlashAttribute("salida", salida);
+      redirectAttributes.addFlashAttribute("metodoPago", metodoPago);
     }
+    return "redirect:/propiedades/" + id;
 
-    //Añadido nuevo para #61
-    @GetMapping("/reservas/solicitudes")
-    public String mostrarSolicitudes(@SessionAttribute(required = false) Long usuarioId, Model model) {
-        if (usuarioId == null) {
-            return LOGIN;
-        }
-        model.addAttribute("solicitudes", reservaService.solicitudesPendientes(usuarioId));
-        return "solicitudes";
-    }
+  }
 
-    //Añadido nuevo para #61
-    @PostMapping("/reservas/{id}/confirmar")
-    public String confirmar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
-                            RedirectAttributes redirectAttributes) {
-        if (usuarioId == null) {
-            return LOGIN;
-        }
-        try {
-            reservaService.confirmar(usuarioId, id);
-            redirectAttributes.addFlashAttribute(EXITO, "Reserva confirmada.");
-        } catch (IllegalArgumentException exception) {
-            redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
-        }
-        return "redirect:/reservas/solicitudes";
+  //Añadido nuevo para #61
+  @GetMapping("/reservas/solicitudes")
+  public String mostrarSolicitudes(@SessionAttribute(required = false) Long usuarioId, Model model) {
+    if (usuarioId == null) {
+      return LOGIN;
     }
+    model.addAttribute("solicitudes", reservaService.solicitudesPendientes(usuarioId));
+    return "solicitudes";
+  }
 
-    //Añadido nuevo para #61
-    @PostMapping("/reservas/{id}/rechazar")
-    public String rechazar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
-                           RedirectAttributes redirectAttributes) {
-        if (usuarioId == null) {
-            return LOGIN;
-        }
-        try {
-            reservaService.rechazar(usuarioId, id);
-            redirectAttributes.addFlashAttribute(EXITO, "Solicitud rechazada. Se ha devuelto el dinero y las fechas vuelven a estar libres.");
-        } catch (IllegalArgumentException exception) {
-            redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
-        }
-        return "redirect:/reservas/solicitudes";
+  //Añadido nuevo para #61
+  @PostMapping("/reservas/{id}/confirmar")
+  public String confirmar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
+              RedirectAttributes redirectAttributes) {
+    if (usuarioId == null) {
+      return LOGIN;
     }
+    try {
+      reservaService.confirmar(usuarioId, id);
+      redirectAttributes.addFlashAttribute(EXITO, "Reserva confirmada.");
+    } catch (IllegalArgumentException exception) {
+      LOG.debug("Solicitud rechazada por validacion", exception);
+      redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
+    }
+    return "redirect:/reservas/solicitudes";
+  }
 
-        //Añadido nuevo para #62
-    @GetMapping("/reservas")
-    public String mostrarMisReservas(@SessionAttribute(required = false) Long usuarioId, Model model) {
-        if (usuarioId == null) {
-            return LOGIN;
-        }
-        model.addAttribute("reservas", reservaService.misReservas(usuarioId));
-        return "reservas";
+  //Añadido nuevo para #61
+  @PostMapping("/reservas/{id}/rechazar")
+  public String rechazar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
+             RedirectAttributes redirectAttributes) {
+    if (usuarioId == null) {
+      return LOGIN;
     }
+    try {
+      reservaService.rechazar(usuarioId, id);
+      redirectAttributes.addFlashAttribute(EXITO,
+          "Solicitud rechazada. Se ha devuelto el dinero y las fechas vuelven a estar libres.");
+    } catch (IllegalArgumentException exception) {
+      LOG.debug("Solicitud rechazada por validacion", exception);
+      redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
+    }
+    return "redirect:/reservas/solicitudes";
+  }
 
-    // Igual que en PropiedadController.
-    @ExceptionHandler(SecurityException.class)
-    public ResponseEntity<String> accesoDenegado(SecurityException exception) {
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
+    //Añadido nuevo para #62
+  @GetMapping("/reservas")
+  public String mostrarMisReservas(@SessionAttribute(required = false) Long usuarioId, Model model) {
+    if (usuarioId == null) {
+      return LOGIN;
     }
+    model.addAttribute("reservas", reservaService.misReservas(usuarioId));
+    return "reservas";
+  }
+
+  // Igual que en PropiedadController.
+  @ExceptionHandler(SecurityException.class)
+  public ResponseEntity<String> accesoDenegado(SecurityException exception) {
+    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
+  }
 }

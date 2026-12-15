@@ -1,0 +1,6 @@
+mvnw.cmd -o clean verify
+[INFO] Tests run: 163, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-15T23:20:06+01:00
+{'type': 'BRANCH', 'missed': '5', 'covered': '179'}
+{'type': 'LINE', 'missed': '14', 'covered': '494'}
