@@ -1,7 +1,8 @@
 package es.uclm.rental_platform.web;
 
 import es.uclm.rental_platform.domain.Propiedad;
-import es.uclm.rental_platform.domain.Reserva; //Añadido nuevo para #61
+import es.uclm.rental_platform.domain.Reserva;
+import es.uclm.rental_platform.domain.Pago; //Añadido nuevo para #61
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.repository.PropiedadRepository;
 import es.uclm.rental_platform.repository.ReservaRepository;
@@ -94,7 +95,7 @@ class ReservaControllerTests {
         MockHttpSession sesion = sesionDe(inquilino);
 
         mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId()).session(sesion)
-                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)))
+                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)).param("metodoPago", "PAYPAL"))
                 .andExpect(redirectedUrl("/propiedades/" + inmediata.getId()))
                 .andExpect(flash().attribute("exito", "Tu reserva está confirmada."));
         mockMvc.perform(get("/propiedades/{id}", inmediata.getId()).session(sesion))
@@ -107,7 +108,7 @@ class ReservaControllerTests {
     @Test
     void enviarSolicitudSiHaceFaltaConfirmacion() throws Exception {
         mockMvc.perform(post("/propiedades/{id}/reservar", conSolicitud.getId()).session(sesionDe(inquilino))
-                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)))
+                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)).param("metodoPago", "PAYPAL"))
                 .andExpect(flash().attribute("exito", "Solicitud enviada. Falta que el propietario la confirme."));
 
         assertEquals("PENDIENTE", reservaRepository.findAll().get(0).getEstado());
@@ -118,7 +119,7 @@ class ReservaControllerTests {
         MockHttpSession sesion = sesionDe(inquilino);
 
         mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId()).session(sesion)
-                        .param("entrada", dentroDe(12)).param("salida", dentroDe(10)))
+                        .param("entrada", dentroDe(12)).param("salida", dentroDe(10)).param("metodoPago", "PAYPAL"))
                 .andExpect(redirectedUrl("/propiedades/" + inmediata.getId()));
         mockMvc.perform(get("/propiedades/{id}", inmediata.getId()).session(sesion))
                 .andExpect(content().string(containsString("La fecha de salida debe ser posterior a la de entrada.")))
@@ -131,10 +132,10 @@ class ReservaControllerTests {
     @Test
     void sinSesionOSiendoPropietarioNoSePuedeReservar() throws Exception {
         mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId())
-                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)))
+                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)).param("metodoPago", "PAYPAL"))
                 .andExpect(redirectedUrl("/iniciar-sesion"));
         mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId()).session(sesionDe(propietario))
-                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)))
+                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)).param("metodoPago", "PAYPAL"))
                 .andExpect(status().isForbidden());
 
         assertEquals(0, reservaRepository.count());
@@ -143,7 +144,7 @@ class ReservaControllerTests {
     //Añadido nuevo para #61
     private Long crearSolicitud() {
         Reserva reserva = reservaRepository.saveAndFlush(new Reserva(inquilino, conSolicitud,
-                LocalDate.of(2030, 5, 10), LocalDate.of(2030, 5, 12), new BigDecimal("60.00"), "PENDIENTE"));
+                LocalDate.of(2030, 5, 10), LocalDate.of(2030, 5, 12), new BigDecimal("60.00"), "PENDIENTE", new Pago("TARJETA_DEBITO")));
         return reserva.getId();
     }
 
@@ -176,7 +177,7 @@ class ReservaControllerTests {
         Long id = crearSolicitud();
 
         mockMvc.perform(post("/reservas/{id}/rechazar", id).session(sesion))
-                .andExpect(flash().attribute("exito", "Solicitud rechazada. Las fechas vuelven a estar libres."));
+                .andExpect(flash().attribute("exito", "Solicitud rechazada. Se ha devuelto el dinero y las fechas vuelven a estar libres."));
         assertEquals("RECHAZADA", reservaRepository.findById(id).orElseThrow().getEstado());
 
         mockMvc.perform(post("/reservas/{id}/rechazar", id).session(sesion))
@@ -236,7 +237,7 @@ class ReservaControllerTests {
         mockMvc.perform(post("/propiedades/{id}/reservar", conSolicitud.getId())
                         .session(sesion)
                         .param("entrada", dentroDe(10))
-                        .param("salida", dentroDe(12)))
+                        .param("salida", dentroDe(12)).param("metodoPago", "PAYPAL"))
                 .andExpect(redirectedUrl("/propiedades/" + conSolicitud.getId()));
 
         mockMvc.perform(get("/").session(sesion))
@@ -272,6 +273,46 @@ class ReservaControllerTests {
 
         mockMvc.perform(get("/reservas").session(sesionDe(propietario)))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void elPagoSeVeEnMisReservasYSeDevuelveAlRechazar() throws Exception {
+        MockHttpSession sesion = sesionDe(inquilino);
+        Long id = crearSolicitud();
+
+        mockMvc.perform(get("/reservas").session(sesion))
+                .andExpect(content().string(containsString("Tarjeta de débito")))
+                .andExpect(content().string(containsString(">Pagado<")));
+
+        mockMvc.perform(post("/reservas/{id}/rechazar", id).session(sesionDe(propietario)));
+        mockMvc.perform(get("/reservas").session(sesion))
+                .andExpect(content().string(containsString(">Rechazada<")))
+                .andExpect(content().string(containsString(">Dinero devuelto<")));
+    }
+
+    @Test
+    void mostrarLosTresMetodosDePagoSimulado() throws Exception {
+        mockMvc.perform(get("/propiedades/{id}", inmediata.getId()).session(sesionDe(inquilino)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("name=\"metodoPago\"")))
+                .andExpect(content().string(containsString("value=\"TARJETA_CREDITO\"")))
+                .andExpect(content().string(containsString("value=\"TARJETA_DEBITO\"")))
+                .andExpect(content().string(containsString("value=\"PAYPAL\"")))
+                .andExpect(content().string(containsString("El pago es simulado")));
+    }
+
+    @Test
+    void sinFormaDePagoNoSeReservaYSeConservanLasFechas() throws Exception {
+        MockHttpSession sesion = sesionDe(inquilino);
+
+        mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId()).session(sesion)
+                        .param("entrada", dentroDe(10)).param("salida", dentroDe(12)))
+                .andExpect(flash().attribute("error", "Elige cómo quieres pagar."));
+        mockMvc.perform(get("/propiedades/{id}", inmediata.getId()).session(sesion))
+                .andExpect(content().string(containsString("Elige cómo quieres pagar.")))
+                .andExpect(content().string(containsString("value=\"" + dentroDe(10) + "\"")));
+
+        assertEquals(0, reservaRepository.count());
     }
 
 }

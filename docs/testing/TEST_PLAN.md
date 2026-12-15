@@ -527,6 +527,31 @@ Verificación del 15/12/2026: 83 pruebas superadas, sin fallos, errores ni omisi
 
 Verificación del 15/12/2026: 97 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS.
 
+## Pago simulado de una reserva (#63)
+
+Se usan datos ficticios. El formulario permite seleccionar el método sin solicitar credenciales ni datos de tarjeta.
+
+| Prueba | Entrada | Resultado esperado |
+|---|---|---|
+| Selector en la ficha | Inquilino autenticado | Aparecen crédito, débito y PayPal y se indica que el pago es simulado. |
+| Alta y persistencia | Reserva con método válido | El pago queda asociado a la reserva. Se recuperan método y referencia desde H2 y el pago figura como pagado. |
+| Método inválido | Ausente, vacío o EFECTIVO | Se rechaza con «Elige cómo quieres pagar.» y no se guarda la reserva. El formulario conserva las fechas. |
+| Confirmación o rechazo | Propietario resuelve una solicitud pendiente | Confirmar mantiene el pago. Rechazar marca la devolución y el inquilino ve «Dinero devuelto». |
+
+Evidencias automatizadas en `ReservaRepositoryTests`, `ReservaServiceTests` y `ReservaControllerTests`.
+
+## Lista de deseos (#64)
+
+Pruebas de integración en `DeseoControllerTests` con MockMvc y H2.
+
+| Caso | Resultado esperado |
+|---|---|
+| Lista vacía, guardar y quitar | Se informa de la lista vacía. La ficha cambia de Guardar a Quitar y la eliminación se refleja en H2. |
+| Repetir ambas acciones | Una sola fila tras dos altas y ninguna tras dos bajas. |
+| Dos inquilinos | El primero ve su anuncio guardado y el segundo no lo ve. |
+| Visitante o propietario | Redirección al inicio de sesión o respuesta 403, respectivamente. |
+| Anuncio inexistente | Aviso de que el alojamiento ya no existe y ningún registro nuevo. |
+
 ## Consulta de mis reservas (#62)
 
 | Caso | Resultado esperado |
@@ -565,6 +590,21 @@ Comprobación manual: dos solicitudes, del 28 al 31 y del 17 al 19 de diciembre.
 - **Causa:** la tabla tiene ocho columnas y no cabía.
 - **Por qué no lo vieron las pruebas:** comprueban el contenido de la página, no cómo se ve.
 - **Solución:** en ventanas de menos de 1150 px se juntan las columnas y los botones van uno encima del otro.
+- **Comprobado** en el navegador el 15/12/2026: los botones se ven sin mover la barra, y confirmar y rechazar funcionan.
+
+## Errores junto al campo (#65)
+
+| Caso | Resultado esperado |
+|---|---|
+| Varios campos mal | Salen todos los errores a la vez, cada uno en su campo. |
+| Un solo campo mal | Solo se marca ese. |
+| Email y documento repetidos | Salen los dos avisos juntos. |
+| Registro de usuarios y de propietarios | Funciona igual en los dos y conserva lo escrito, menos la contraseña. |
+
+Verificación del 15/12/2026: 113 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS.
+
+Comprobación manual: registro con un email repetido y el DNI 12345678A. Salieron los dos errores a la vez, cada uno debajo de su campo.
+
 - **Pendiente:** volver a mirarlo en el navegador.
 
 ## Búsqueda de alojamientos (#4)
@@ -590,5 +630,5 @@ Casos de `BusquedaPropiedadesTests` (servicio con H2 aislada) y `BusquedaControl
 
 **Limitación.** Las propiedades no tienen periodos de disponibilidad propios; «disponible» significa sin reservas pendientes o confirmadas que coincidan con el periodo.
 
-Verificación del 15/12/2026 (Alberto), sobre `main` con #62: `.\mvnw.cmd clean verify` con 126 pruebas (100 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,5 s. Tras traer `main` con #61 (17:36): 135 pruebas (109 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,2 s.
+Verificación del 15/12/2026 (Alberto), sobre `main` con #62: `.\mvnw.cmd clean verify` con 126 pruebas (100 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,5 s. Tras traer `main` con #61 (17:36): 135 pruebas (109 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,2 s. Tras traer `main` con #63, #64 y #65: _pendiente de repetir (las pruebas de la búsqueda crean las reservas con `new Pago("PAYPAL")`)_.
 

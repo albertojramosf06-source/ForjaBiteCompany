@@ -15,6 +15,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -22,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:reservas_test;DB_CLOSE_ON_EXIT=FALSE")
 @Transactional
 class ReservaServiceTests {
+    private static final String PAYPAL = "PAYPAL";
 
     private static final String CONTRASENA = "secreta123";
 
@@ -56,7 +59,7 @@ class ReservaServiceTests {
         long antes = reservaRepository.count();
 
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
-                reservaService.reservar(usuarioId, propiedadId, entrada, salida));
+                reservaService.reservar(usuarioId, propiedadId, entrada, salida, PAYPAL));
 
         assertEquals(mensaje, error.getMessage());
         assertEquals(antes, reservaRepository.count());
@@ -64,7 +67,7 @@ class ReservaServiceTests {
 
     @Test
     void reservaInmediataQuedaConfirmadaConSuTotal() {
-        Reserva reserva = reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13));
+        Reserva reserva = reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13), PAYPAL);
 
         assertNotNull(reserva.getId());
         assertEquals("CONFIRMADA", reserva.getEstado());
@@ -75,7 +78,7 @@ class ReservaServiceTests {
 
     @Test
     void conConfirmacionQuedaPendiente() {
-        Reserva reserva = reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(11));
+        Reserva reserva = reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(11), PAYPAL);
 
         assertEquals("PENDIENTE", reserva.getEstado());
         assertEquals(new BigDecimal("30.00"), reserva.getTotal());
@@ -85,7 +88,7 @@ class ReservaServiceTests {
     void sePuedeEntrarHoyPeroNoAyer() {
         comprobarError("La fecha de entrada no puede ser un día pasado.", inmediata, dentroDe(-1), dentroDe(2));
 
-        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(0), dentroDe(1));
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(0), dentroDe(1), PAYPAL);
         assertEquals(1, reservaRepository.count());
     }
 
@@ -109,7 +112,7 @@ class ReservaServiceTests {
 
     @Test
     void noSePuedeReservarSiEstaOcupado() {
-        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13));
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13), PAYPAL);
 
         comprobarError("El alojamiento está ocupado en esas fechas. Prueba con otras.",
                 inmediata, dentroDe(12), dentroDe(15));
@@ -117,10 +120,10 @@ class ReservaServiceTests {
 
     @Test
     void sePuedeReservarJustoDespuesDeOtraOEnOtroAlojamiento() {
-        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13));
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13), PAYPAL);
 
-        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(13), dentroDe(14));
-        reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(13));
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(13), dentroDe(14), PAYPAL);
+        reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(13), PAYPAL);
 
         assertEquals(3, reservaRepository.count());
     }
@@ -133,7 +136,7 @@ class ReservaServiceTests {
         String salida = dentroDe(11);
 
         SecurityException error = assertThrows(SecurityException.class, () ->
-                reservaService.reservar(propietarioId, propiedadId, entrada, salida));
+                reservaService.reservar(propietarioId, propiedadId, entrada, salida, PAYPAL));
 
         assertEquals("Solo los inquilinos pueden reservar.", error.getMessage());
         assertEquals(0, reservaRepository.count());
@@ -146,19 +149,19 @@ class ReservaServiceTests {
         String salida = dentroDe(11);
 
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
-                reservaService.reservar(usuarioId, 99999L, entrada, salida));
+                reservaService.reservar(usuarioId, 99999L, entrada, salida, PAYPAL));
 
         assertEquals("Ese alojamiento ya no existe.", error.getMessage());
     }
 
     //Añadido nuevo para #61
     private Reserva crearSolicitud() {
-        return reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(13));
+        return reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(13), PAYPAL);
     }
 
     @Test
     void elPropietarioVeSusPendientesYLasConfirma() {
-        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13)); //esta no sale, ya esta confirmada
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13), PAYPAL); //esta no sale, ya esta confirmada
         Reserva solicitud = crearSolicitud();
 
         assertEquals(1, reservaService.solicitudesPendientes(propietario.getId()).size());
@@ -228,11 +231,11 @@ class ReservaServiceTests {
 
         Reserva primera = reservaService.reservar(
                 inquilino.getId(), conSolicitud.getId(),
-                dentroDe(10), dentroDe(12));
+                dentroDe(10), dentroDe(12), PAYPAL);
 
         Reserva segunda = reservaService.reservar(
                 inquilino.getId(), inmediata.getId(),
-                dentroDe(20), dentroDe(21));
+                dentroDe(20), dentroDe(21), PAYPAL);
 
         Long propietarioId = propietario.getId();
 
@@ -241,6 +244,50 @@ class ReservaServiceTests {
         assertEquals(primera.getId(), reservaService.misReservas(inquilino.getId()).get(1).getId());
         assertEquals(0, reservaService.misReservas(otro.getId()).size());
         assertThrows(SecurityException.class, () -> reservaService.misReservas(propietarioId));
+    }
+
+    @Test
+    void laReservaGuardaElPagoConSuReferencia() {
+        String[] metodos = {"TARJETA_CREDITO", "TARJETA_DEBITO", "PAYPAL"};
+        int dia = 10;
+
+        for (String metodo : metodos) {
+            Reserva reserva = reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(dia), dentroDe(dia + 1), metodo);
+
+            assertEquals(metodo, reserva.getPago().getMetodo());
+            assertEquals(36, reserva.getPago().getReferencia().length());
+            assertFalse(reserva.getPago().isDevuelto());
+            dia++;
+        }
+        assertEquals(3, reservaRepository.count());
+    }
+
+    @Test
+    void sinMetodoDePagoValidoNoSeReserva() {
+        Long usuarioId = inquilino.getId();
+        Long propiedadId = inmediata.getId();
+        String entrada = dentroDe(10);
+        String salida = dentroDe(11);
+        String[] metodosMalos = {null, "", "EFECTIVO"};
+
+        for (String metodoMalo : metodosMalos) {
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                    reservaService.reservar(usuarioId, propiedadId, entrada, salida, metodoMalo));
+            assertEquals("Elige cómo quieres pagar.", error.getMessage());
+        }
+        assertEquals(0, reservaRepository.count());
+    }
+
+    @Test
+    void seDevuelveElDineroSoloSiSeRechaza() {
+        Long confirmada = reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(20), dentroDe(21), PAYPAL).getId();
+        Long rechazada = crearSolicitud().getId();
+
+        reservaService.confirmar(propietario.getId(), confirmada);
+        reservaService.rechazar(propietario.getId(), rechazada);
+
+        assertFalse(reservaRepository.findById(confirmada).orElseThrow().getPago().isDevuelto());
+        assertTrue(reservaRepository.findById(rechazada).orElseThrow().getPago().isDevuelto());
     }
 
 }

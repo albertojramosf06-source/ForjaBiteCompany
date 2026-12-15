@@ -31,7 +31,7 @@ Desarrollar una plataforma para la gestión de alquiler de viviendas siguiendo u
 
 En [Últimos alojamientos](http://localhost:8080/#ofertas), pulsa **Ver detalle**. La ficha pública en `/propiedades/{id}` muestra la descripción completa, el tipo, la ubicación, el precio por noche y la modalidad de reserva. **Todos los alojamientos** vuelve al listado. Si el anuncio no existe se muestra un aviso y se devuelve HTTP 404. El catálogo vacío sigue disponible con HTTP 200.
 
-El propietario se obtiene de la sesión y se verifica en la base de datos. Cada anuncio pertenece a un usuario con rol de propietario. Los anuncios duran hasta que se detiene la aplicación. La modalidad expresa la preferencia del propietario. La tramitación de reservas y las fotos quedan pendientes; la búsqueda se explica a continuación.
+El propietario se obtiene de la sesión y se verifica en la base de datos. Cada anuncio pertenece a un usuario con rol de propietario. Los anuncios duran hasta que se detiene la aplicación. La modalidad expresa la preferencia del propietario. Desde la ficha se puede reservar con pago simulado (#60 y #63), consultar las reservas propias (#62), confirmar o rechazar solicitudes como propietario (#61) y guardar el alojamiento en la lista de deseos (#64). Las fotos quedan pendientes. La búsqueda se explica a continuación.
 
 ### Buscar alojamientos (#4)
 

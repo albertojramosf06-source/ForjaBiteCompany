@@ -1,5 +1,6 @@
 package es.uclm.rental_platform.service;
 
+import es.uclm.rental_platform.domain.Pago;
 import es.uclm.rental_platform.domain.Propiedad;
 import es.uclm.rental_platform.domain.Reserva;
 import es.uclm.rental_platform.domain.Usuario;
@@ -59,7 +60,8 @@ class BusquedaPropiedadesTests {
 
     private void reservar(Propiedad propiedad, int entrada, int salida, String estado) {
         reservas.saveAndFlush(new Reserva(inquilino, propiedad, LocalDate.now().plusDays(entrada),
-                LocalDate.now().plusDays(salida), new BigDecimal("150.00"), estado));
+                LocalDate.now().plusDays(salida), new BigDecimal("150.00"), estado,
+                new Pago("PAYPAL"))); // #63: toda reserva lleva su pago simulado
     }
 
     private List<String> titulos(List<Propiedad> encontradas) {

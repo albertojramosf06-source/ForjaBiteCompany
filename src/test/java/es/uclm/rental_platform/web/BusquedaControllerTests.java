@@ -1,5 +1,6 @@
 package es.uclm.rental_platform.web;
 
+import es.uclm.rental_platform.domain.Pago;
 import es.uclm.rental_platform.domain.Propiedad;
 import es.uclm.rental_platform.domain.Reserva;
 import es.uclm.rental_platform.domain.Usuario;
@@ -82,7 +83,7 @@ class BusquedaControllerTests {
         Usuario inquilino = servicio.registrarUsuario("ana@example.com", "Ana", "García",
                 "DNI", "ES", "12345678Z", "secreta123");
         reservas.save(new Reserva(inquilino, casa, LocalDate.now().plusDays(5), LocalDate.now().plusDays(9),
-                new BigDecimal("302.00"), "CONFIRMADA"));
+                new BigDecimal("302.00"), "CONFIRMADA", new Pago("PAYPAL"))); // #63
         web.perform(get("/").param("destino", "Toledo").param("entrada", dia(6)).param("salida", dia(8)))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("No hay alojamientos disponibles con esos criterios.")))

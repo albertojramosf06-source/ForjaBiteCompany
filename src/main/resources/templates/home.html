@@ -34,6 +34,7 @@
             <p class="detalle" th:if="${session.rol == 'PROPIETARIO'}"><a th:href="@{/reservas/solicitudes}">Ver solicitudes de reserva</a></p> <!--Añadido nuevo para #61-->
             <a class="boton" th:if="${session.rol == 'INQUILINO'}" href="#ofertas">Explorar alojamientos <span aria-hidden="true">↓</span></a>
             <p class="detalle" th:if="${session.rol == 'INQUILINO'}"><a th:href="@{/reservas}">Ver mis reservas</a></p> <!--Añadido nuevo para #62-->
+            <p class="detalle" th:if="${session.rol == 'INQUILINO'}"><a th:href="@{/deseos}">Ver mi lista de deseos</a></p> <!--Añadido nuevo para #64-->
         </div>
         <div class="escena" aria-hidden="true">
             <span class="escena-numero">01 / UN NUEVO COMIENZO</span>

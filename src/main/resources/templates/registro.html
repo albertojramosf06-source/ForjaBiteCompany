@@ -24,33 +24,36 @@
         <p class="antetitulo" th:text="${esPropietario} ? 'REGISTRO DE PROPIETARIOS' : 'REGISTRO DE USUARIOS'">REGISTRO DE USUARIOS</p> <!-- Línea cambiada para #11 -->
         <h2 id="titulo-registro" th:text="${esPropietario} ? 'Regístrate como propietario' : 'Crea tu usuario'">Crea tu usuario</h2> <!-- Línea cambiada para #11 -->
         <p class="ayuda">Completa tus datos. Todos los campos son obligatorios.</p>
-        <div class="mensaje error" role="alert" th:if="${error}" th:text="${error}"></div>
+        <div class="mensaje error" role="alert" th:if="${error}" th:text="${errores.isEmpty()} ? ${error} : 'Revisa los campos marcados.'"></div> <!--Cambiado para #65-->
         <form th:action="${esPropietario} ? @{/propietarios/registro} : @{/usuarios/registro}" method="post"> <!-- Línea cambiada para #11 -->
-            <div class="campo"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required maxlength="255" th:value="${email}"></div>
-            <div class="campo"><label for="contrasena">Contraseña</label><input id="contrasena" name="contrasena" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required minlength="8" maxlength="72"></div> <!--Añadido nuevo para #12-->
+            <div class="campo"><label for="email">Email</label><input id="email" th:classappend="${errores['email']} ? 'campo-mal'" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required maxlength="255" th:value="${email}"><p class="texto-error" role="alert" th:if="${errores['email']}" th:text="${errores['email']}"></p></div>
+            <div class="campo"><label for="contrasena">Contraseña</label><input id="contrasena" th:classappend="${errores['contrasena']} ? 'campo-mal'" name="contrasena" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required minlength="8" maxlength="72"><p class="texto-error" role="alert" th:if="${errores['contrasena']}" th:text="${errores['contrasena']}"></p></div> <!--Añadido nuevo para #12-->
             <div class="fila">
-                <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required maxlength="255" th:value="${nombre}"></div>
-                <div class="campo"><label for="apellidos">Apellidos</label><input id="apellidos" name="apellidos" autocomplete="family-name" placeholder="Tus apellidos" required maxlength="255" th:value="${apellidos}"></div>
+                <div class="campo"><label for="nombre">Nombre</label><input id="nombre" th:classappend="${errores['nombre']} ? 'campo-mal'" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required maxlength="255" th:value="${nombre}"><p class="texto-error" role="alert" th:if="${errores['nombre']}" th:text="${errores['nombre']}"></p></div>
+                <div class="campo"><label for="apellidos">Apellidos</label><input id="apellidos" th:classappend="${errores['apellidos']} ? 'campo-mal'" name="apellidos" autocomplete="family-name" placeholder="Tus apellidos" required maxlength="255" th:value="${apellidos}"><p class="texto-error" role="alert" th:if="${errores['apellidos']}" th:text="${errores['apellidos']}"></p></div>
             </div>
             <div class="campo">
                 <label for="tipoDocumento">Tipo de documento</label>
-                <select id="tipoDocumento" name="tipoDocumento" required>
+                <select id="tipoDocumento" th:classappend="${errores['tipoDocumento']} ? 'campo-mal'" name="tipoDocumento" required>
                     <option value="">Selecciona un documento</option>
                     <option value="DNI" th:selected="${tipoDocumento == 'DNI'}">DNI español</option>
                     <option value="PASAPORTE" th:selected="${tipoDocumento == 'PASAPORTE'}">Pasaporte</option>
                 </select>
+                <p class="texto-error" role="alert" th:if="${errores['tipoDocumento']}" th:text="${errores['tipoDocumento']}"></p>
             </div>
             <div id="datos-documento" hidden>
                 <div id="campo-pais" class="campo" hidden>
                     <label for="paisEmisor">País emisor</label>
-                    <select id="paisEmisor" name="paisEmisor" disabled>
+                    <select id="paisEmisor" th:classappend="${errores['paisEmisor']} ? 'campo-mal'" name="paisEmisor" disabled>
                         <option value="">Selecciona un país</option>
                         <option th:each="pais : ${paises}" th:value="${pais.key}" th:text="${pais.value}" th:selected="${paisEmisor == pais.key}"></option>
                     </select>
+                    <p class="texto-error" role="alert" th:if="${errores['paisEmisor']}" th:text="${errores['paisEmisor']}"></p>
                 </div>
                 <div class="campo">
                     <label id="etiqueta-documento" for="numeroDocumento">Número de documento</label>
-                    <input id="numeroDocumento" name="numeroDocumento" maxlength="32" th:value="${numeroDocumento}" disabled>
+                    <input id="numeroDocumento" th:classappend="${errores['numeroDocumento']} ? 'campo-mal'" name="numeroDocumento" maxlength="32" th:value="${numeroDocumento}" disabled>
+                    <p class="texto-error" role="alert" th:if="${errores['numeroDocumento']}" th:text="${errores['numeroDocumento']}"></p>
                 </div>
             </div>
             <button type="submit"><span th:text="${esPropietario} ? 'Registrarme como propietario' : 'Crear usuario'">Crear usuario</span> <span aria-hidden="true">→</span></button> <!-- Línea cambiada para #11 -->
