@@ -540,6 +540,18 @@ Se usan datos ficticios. El formulario permite seleccionar el método sin solici
 
 Evidencias automatizadas en `ReservaRepositoryTests`, `ReservaServiceTests` y `ReservaControllerTests`.
 
+## Lista de deseos (#64)
+
+Pruebas de integración en `DeseoControllerTests` con MockMvc y H2.
+
+| Caso | Resultado esperado |
+|---|---|
+| Lista vacía, guardar y quitar | Se informa de la lista vacía. La ficha cambia de Guardar a Quitar y la eliminación se refleja en H2. |
+| Repetir ambas acciones | Una sola fila tras dos altas y ninguna tras dos bajas. |
+| Dos inquilinos | El primero ve su anuncio guardado y el segundo no lo ve. |
+| Visitante o propietario | Redirección al inicio de sesión o respuesta 403, respectivamente. |
+| Anuncio inexistente | Aviso de que el alojamiento ya no existe y ningún registro nuevo. |
+
 ## Consulta de mis reservas (#62)
 
 | Caso | Resultado esperado |

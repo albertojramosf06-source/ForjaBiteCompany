@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--Añadido nuevo para #64-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lista de deseos · ForjaBiteCompany</title>
+    <link rel="stylesheet" th:href="@{/css/registro.css}">
+</head>
+<body>
+<header th:replace="~{home :: cabecera}"></header>
+<main class="inicio">
+    <a class="enlace-ficha" th:href="@{/}"><span aria-hidden="true">←</span> Volver al inicio</a>
+    <p class="antetitulo">Espacio del inquilino</p>
+    <h2>Mi lista de deseos</h2>
+    <p class="ayuda" th:if="${deseos.isEmpty()}">Todavía no has guardado ningún alojamiento.</p>
+    <div class="ofertas">
+        <article class="tarjeta" th:each="oferta : ${deseos}">
+            <p class="antetitulo" th:text="${oferta.tipo == 'VIVIENDA' ? 'Vivienda completa' : 'Habitación individual'}"></p>
+            <h3 th:text="${oferta.titulo}"></h3>
+            <strong th:text="${oferta.ubicacion}"></strong>
+            <p class="precio"><strong th:text="${#numbers.formatDecimal(oferta.precio, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong> / noche</p>
+            <a class="enlace-ficha" th:href="@{/propiedades/{id}(id=${oferta.id})}"
+               th:aria-label="|Ver detalle de ${oferta.titulo}|">Ver detalle <span aria-hidden="true">→</span></a>
+        </article>
+    </div>
+</main>
+<footer><span>ForjaBiteCompany</span><span>Viviendas y habitaciones · Proyecto universitario</span></footer>
+</body>
+</html>
