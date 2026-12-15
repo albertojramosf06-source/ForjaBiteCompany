@@ -13,10 +13,10 @@
 
 - **Equipo / empresa:** ForjaBiteCompany  
 - **Repositorio:** [albertojramosf06-source/ForjaBiteCompany](https://github.com/albertojramosf06-source/ForjaBiteCompany)  
-- **Versión del documento:** 0.4
+- **Versión del documento:** 0.5
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas  
 - **Sprint / iteración actual:** Iteración 4 (propuesta en #34, pendiente de acuerdo del equipo)  
-- **Última actualización:** 14/12/2026. Regresión del Hito 3 (#46), por Carlos. Cierre documental de S7 tras la integración del 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
+- **Última actualización:** 15/12/2026. Corrección de las pruebas débiles de §7 (#57), por Carlos. 14/12/2026: regresión del Hito 3 (#46), por Carlos. Cierre documental de S7 tras la integración del 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
 
 ---
 
@@ -100,6 +100,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-31 | Registro de usuarios | #12: contraseña de 8 a 72 caracteres | Inválido | BD vacía; contraseña vacía, corta (`corta`) o demasiado larga | Error y no se guarda nada | Media |
 | CP-32 | Registro de usuarios | #12: mínimo 8 caracteres y máximo 72 bytes | Límite | Contraseñas ASCII de 7, 8, 9, 72 y 73 caracteres; 37 "ñ" (74 bytes) | 7 se rechaza con "La contraseña debe tener entre 8 y 72 caracteres." y sin guardar; 8, 9 y 72 se aceptan; 73 caracteres ASCII y 74 bytes se rechazan | Media |
 | CP-33 | Inicio de sesión | #12: rechazo de contraseñas superiores a 72 bytes | Inválido / Límite | Usuario registrado con una contraseña ASCII de 72 caracteres; inicio de sesión con esa misma contraseña más un carácter (73) | Error "El email o la contraseña no son correctos." | Alta |
+| CP-34 | Registro de propietarios | #11: no se permiten dos propietarios con el mismo email | Inválido | La base de datos rechaza el alta (por ejemplo, dos altas a la vez con el mismo email) | Error "No se ha podido guardar el propietario. Revisa los datos y comprueba que el email o el documento no estén registrados.", conserva los datos y no confirma el registro | Media |
 
 ### Convención
 
@@ -154,15 +155,15 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-07 | `UsuarioServiceTests.rechazarEmailDuplicado`, `UsuarioServiceTests.normalizarEmailNombreYDocumento`, `UsuarioControllerTests.rechazarEmailRepetidoDesdeFormulario`, `UsuarioRepositoryTests.baseDeDatosImpideEmailRepetido` | Integración y Web | Email duplicado rechazado | Implementada |
 | CP-08 | `UsuarioControllerTests.dosRegistrosSimultaneosConMismoEmailCreanUnaSolaFila`, `UsuarioControllerErrorTests.errorDeIntegridadConservaLosDatosYSoloMuestraError` | Web y Unitaria | Duplicado simultáneo con error controlado | Implementada |
 | CP-09 | `UsuarioServiceTests.rechazarEmailsMalFormados`, `UsuarioControllerTests.peticionDirectaRechazaEmailIncorrectoYLongitudExcesiva` | Integración y Web | Email mal formado rechazado | Implementada |
-| CP-10 | `UsuarioServiceTests.rechazarDniIncorrectoYDuplicado`, `UsuarioControllerTests.validarDniEnServidorYConservarDocumento` | Integración y Web | DNI incorrecto rechazado | Implementada |
-| CP-11 | `UsuarioServiceTests.rechazarDniIncorrectoYDuplicado`, `UsuarioRepositoryTests.baseDeDatosImpideDniRepetido` | Integración | DNI duplicado rechazado | Implementada |
+| CP-10 | `UsuarioServiceTests.rechazarDniIncorrecto`, `UsuarioControllerTests.validarDniEnServidorYConservarDocumento` | Integración y Web | DNI incorrecto rechazado | Implementada |
+| CP-11 | `UsuarioServiceTests.rechazarDniDuplicado`, `UsuarioRepositoryTests.baseDeDatosImpideDniRepetido` | Integración | DNI duplicado rechazado | Implementada |
 | CP-12 | `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Integración | Pasaporte incompleto o mal formado rechazado | Implementada |
 | CP-13 | `UsuarioServiceTests.pasaporteNormalizadoYUnicoPorPais`, `UsuarioRepositoryTests.baseDeDatosImpideDocumentoRepetido` | Integración | Pasaporte duplicado en el mismo país rechazado | Implementada |
-| CP-14 | `UsuarioServiceTests.rechazarTipoDeDocumentoAusente`, `UsuarioServiceTests.aceptarLimitesDePasaporteYRechazarTipoDesconocido` | Integración | Tipo de documento obligatorio y conocido | Implementada |
+| CP-14 | `UsuarioServiceTests.rechazarTipoDeDocumentoAusente`, `UsuarioServiceTests.rechazarTipoDeDocumentoDesconocido` | Integración | Tipo de documento obligatorio y conocido | Implementada |
 | CP-15 | `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` | Integración | Límite de nombre y apellidos | Implementada |
 | CP-16 | `UsuarioServiceTests.aceptarEmailEnLimiteYRechazarElSiguienteCaracter` | Integración | Límite del email | Implementada |
 | CP-17 | `UsuarioServiceTests.aceptarEmailEnLimiteYRechazarElSiguienteCaracter`, `UsuarioServiceTests.rechazarEmailDemasiadoLargo` | Integración | Límite de la parte local del email | Implementada |
-| CP-18 | `UsuarioServiceTests.aceptarLimitesDePasaporteYRechazarTipoDesconocido`, `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Integración | Límite del pasaporte | Implementada |
+| CP-18 | `UsuarioServiceTests.aceptarLimitesDePasaporte`, `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Integración | Límite del pasaporte | Implementada |
 | CP-19 | `UsuarioServiceTests.registrarPropietarioConDatosCorrectos`, `UsuarioRepositoryTests.guardarYRecuperarPropietarioConSuRol` | Integración | Alta de propietario guardada con su rol y recuperada | Implementada |
 | CP-20 | `UsuarioControllerTests.registrarPropietarioDesdeFormularioYMostrarConfirmacion`, `UsuarioControllerTests.mostrarFormularioDePropietario` | Web | Alta de propietario desde el formulario con confirmación | Implementada |
 | CP-21 | `UsuarioServiceTests.registrarUsuarioGuardaRolInquilino`, `UsuarioControllerTests.formularioDeUsuariosNoCambia` | Integración y Web | El registro de usuarios sigue guardando `INQUILINO` | Implementada |
@@ -178,6 +179,7 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | CP-31 | `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Integración | Contraseña no válida rechazada sin guardar | Implementada |
 | CP-32 | `UsuarioServiceTests.aceptarContrasenaEnLosLimites`, `rechazarContrasenaNoValidaAlRegistrar`, `rechazarContrasenaDeSieteCaracteresSinGuardarUsuario`, `aceptarContrasenaDeOchoCaracteresYRecuperarUsuario`, `aceptarContrasenaDeNueveCaracteresYRecuperarUsuario` | Integración | Límites de la contraseña; 7 con mensaje exacto y cero filas; 8 y 9 con recuperación y rol | Ampliación de #43 integrada en #44 |
 | CP-33 | `UsuarioServiceTests.rechazarContrasenaDemasiadoLargaAlIniciarSesion` | Integración | Rechazo de contraseñas superiores a 72 bytes durante el inicio de sesión | Implementada |
+| CP-34 | `UsuarioControllerErrorTests.errorDeIntegridadDePropietarioConservaLosDatosYSoloMuestraError` | Unitaria | Error controlado si la base de datos rechaza al propietario | Implementada (#57) |
 
 ### Criterios de diseño
 
@@ -202,11 +204,11 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 - [x] Las pruebas están relacionadas con requisitos, criterios o comportamientos relevantes.
 - [x] Existen casos válidos, inválidos y límite cuando corresponda.
-- [ ] Las aserciones comprueban resultados significativos.
-- [ ] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido.
-- [ ] No existen pruebas vacías o que siempre pasen.
-- [ ] No se mezclan demasiados objetivos no relacionados en una misma prueba.
-- [ ] Se han detectado y corregido pruebas frágiles cuando ha sido necesario.
+- [x] Las aserciones comprueban resultados significativos.
+- [x] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido.
+- [x] No existen pruebas vacías o que siempre pasen.
+- [x] No se mezclan demasiados objetivos no relacionados en una misma prueba.
+- [x] Se han detectado y corregido pruebas frágiles cuando ha sido necesario.
 - [ ] El equipo comprende qué protege cada prueba relevante.
 - [x] Las pruebas pueden ejecutarse de forma reproducible con Maven.
 
@@ -215,15 +217,15 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 | Prueba | Problema detectado | Decisión | Estado |
 |---|---|---|---|
 | `UsuarioServiceTests.rechazarCadaCampoObligatorioVacio` | Solo comprueba el tipo de excepción. Con email o documento vacíos, el error puede venir de la validación de formato y no de la de obligatorios, y la prueba no lo distingue | Modificar: ahora comprueba también el mensaje "Todos los campos son obligatorios." | Corregida (06/12/2026) y comprobada con el defecto deliberado (§8) |
-| `UsuarioServiceTests.rechazarPropietarioConCampoObligatorioVacio` | Mismo problema que la anterior: solo comprueba el tipo de excepción | Modificar | Pendiente |
-| `UsuarioServiceTests.rechazarCredencialesVacias` | Solo comprueba el tipo de excepción: no distingue el error de credenciales vacías ("Introduce tu email y tu contraseña.") del de credenciales incorrectas | Modificar | Pendiente |
-| `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Solo comprueba el tipo de excepción y mezcla dos errores: obligatorios (contraseña vacía) y longitud de la contraseña | Modificar | Pendiente |
-| `UsuarioServiceTests.rechazarDniIncorrectoYDuplicado` | Mezcla dos objetivos: DNI incorrecto y DNI duplicado | Dividir | Pendiente |
-| `UsuarioServiceTests.aceptarLimitesDePasaporteYRechazarTipoDesconocido` | Mezcla dos objetivos: límites del pasaporte y tipo de documento desconocido | Dividir | Pendiente |
-| `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` | No comprueba que no se guarde nada después de los rechazos. Además, Sonar (`java:S5778`, S8): las lambdas de `assertThrows` construyen el dato (`repeat(256)`) además de llamar al servicio | Modificar: comprobar que no se guarda nada y preparar los datos antes del `assertThrows` | Pendiente |
-| `UsuarioServiceTests.rechazarEmailDemasiadoLargo` | Sonar (`java:S5778`, S8): las lambdas de `assertThrows` construyen el email (`"a".repeat(...)`) además de llamar al servicio. Si la excepción viniese de otra llamada, la prueba pasaría sin probar el servicio (riesgo bajo: `repeat` no falla con estos valores) | Modificar: preparar los emails antes del `assertThrows` | Pendiente |
-| `UsuarioServiceTests.rechazarContrasenaDemasiadoLargaAlIniciarSesion` (CP-33) | Sonar (`java:S5778`, análisis del 13/12): la lambda de `assertThrows` construye la contraseña (`"a".repeat(73)`) además de llamar al servicio | Modificar: preparar la contraseña antes del `assertThrows` | Pendiente |
-| `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Solo comprueba el tipo de excepción: no distingue "Selecciona el país emisor del pasaporte.", "Selecciona un país emisor válido." y el error de formato. Detectado en la regresión del Hito 3 (§9) | Modificar: comprobar el mensaje | Pendiente |
+| `UsuarioServiceTests.rechazarPropietarioConCampoObligatorioVacio` | Mismo problema que la anterior: solo comprueba el tipo de excepción | Modificar: ahora comprueba también el mensaje "Todos los campos son obligatorios." | Corregida (15/12/2026, #57) |
+| `UsuarioServiceTests.rechazarCredencialesVacias` | Solo comprueba el tipo de excepción: no distingue el error de credenciales vacías ("Introduce tu email y tu contraseña.") del de credenciales incorrectas | Modificar: ahora comprueba también el mensaje | Corregida (15/12/2026, #57) |
+| `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Solo comprueba el tipo de excepción y mezcla dos errores: obligatorios (contraseña vacía) y longitud de la contraseña | Modificar: se separan las vacías de las de longitud incorrecta y cada grupo comprueba su mensaje | Corregida (15/12/2026, #57) |
+| `UsuarioServiceTests.rechazarDniIncorrectoYDuplicado` | Mezcla dos objetivos: DNI incorrecto y DNI duplicado | Dividir: `rechazarDniIncorrecto` y `rechazarDniDuplicado`, cada una con su mensaje | Corregida (15/12/2026, #57) |
+| `UsuarioServiceTests.aceptarLimitesDePasaporteYRechazarTipoDesconocido` | Mezcla dos objetivos: límites del pasaporte y tipo de documento desconocido | Dividir: `aceptarLimitesDePasaporte` y `rechazarTipoDeDocumentoDesconocido` | Corregida (15/12/2026, #57) |
+| `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` | No comprueba que no se guarde nada después de los rechazos. Además, Sonar (`java:S5778`, S8): las lambdas de `assertThrows` construyen el dato (`repeat(256)`) además de llamar al servicio | Modificar: los datos se preparan antes del `assertThrows` y se comprueba que solo queda el usuario válido | Corregida (15/12/2026, #57) |
+| `UsuarioServiceTests.rechazarEmailDemasiadoLargo` | Sonar (`java:S5778`, S8): las lambdas de `assertThrows` construyen el email (`"a".repeat(...)`) además de llamar al servicio. Si la excepción viniese de otra llamada, la prueba pasaría sin probar el servicio (riesgo bajo: `repeat` no falla con estos valores) | Modificar: los emails se preparan antes del `assertThrows` | Corregida (15/12/2026, #57) |
+| `UsuarioServiceTests.rechazarContrasenaDemasiadoLargaAlIniciarSesion` (CP-33) | Sonar (`java:S5778`, análisis del 13/12): la lambda de `assertThrows` construye la contraseña (`"a".repeat(73)`) además de llamar al servicio | Modificar: la contraseña se prepara antes del `assertThrows` | Corregida (15/12/2026, #57) |
+| `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Solo comprueba el tipo de excepción: no distingue "Selecciona el país emisor del pasaporte.", "Selecciona un país emisor válido." y el error de formato. Detectado en la regresión del Hito 3 (§9) | Modificar: cada caso comprueba su campo y su mensaje (sin país, país que no existe, signos y más de 32 caracteres) | Corregida (15/12/2026, #57) |
 | `RentalPlatformApplicationTests.contextLoads` | No tiene aserciones: solo falla si la aplicación no arranca | Mantener justificada | Decidido en S8: se mantiene como prueba de arranque (Sonar `java:S2699`, QUALITY_PLAN §9.6) |
 
 ---
@@ -276,9 +278,11 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 
 ### Última ejecución
 
-- **Fecha:** 14/12/2026
-- **Resultado:** BUILD SUCCESS  Tests run: 59, Failures: 0, Errors: 0, Skipped: 0 (`.\mvnw.cmd clean verify` sobre `main` después de integrar #48; mismo código que `ffe1a8a`)
+- **Fecha:** 15/12/2026
+- **Resultado:** BUILD SUCCESS  Tests run: 153, Failures: 0, Errors: 0, Skipped: 0 (`.\mvnw.cmd clean verify` en la rama de la #57, que sale de `main` en `5e25769`)
 - **Incidencias:** Ninguna
+
+Las ejecuciones anteriores se conservan debajo y en el apartado de cada funcionalidad.
 
 ### Regresión del Hito 3 (#46) — 14/12/2026
 
@@ -287,7 +291,7 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 - **Riesgo:** perder el país emisor que devuelve el método nuevo (`ES` para el DNI y el país en mayúsculas para el pasaporte). Si se pierde, el DNI se guarda sin `ES` y la comprobación de documento duplicado deja de funcionar.
 - **Regresión cubierta:** las pruebas del registro (CP-01 a CP-24 y CP-30 a CP-32). Las que comprueban el riesgo directamente son:
   - `normalizarEmailNombreYDocumento` (CP-04): un DNI con país vacío se guarda con `ES`.
-  - `rechazarDniIncorrectoYDuplicado` (CP-10 y CP-11): el mismo DNI enviado con país `FR` se rechaza como duplicado.
+  - `rechazarDniIncorrectoYDuplicado` (CP-10 y CP-11): el mismo DNI enviado con país `FR` se rechaza como duplicado. Desde la #57 esta comprobación está en `rechazarDniDuplicado`.
   - `pasaporteNormalizadoYUnicoPorPais` (CP-03 y CP-13): `fr` se guarda como `FR` y el duplicado se rechaza.
 
   JaCoCo mantiene 56 de 56 ramas, así que se ejecutan todas las ramas de `validarDocumento()`.
@@ -417,6 +421,7 @@ Análisis de Sonar del 12/12/2026 sobre `04a014b` (#49), el primero con la cober
 - Pruebas añadidas o modificadas como consecuencia del análisis de calidad:
   - Ninguna en S8. El análisis deja la línea base; los cambios se harán en el Hito 3 y se comprobarán con un nuevo análisis.
   - Ninguna en el Hito 3. La regresión se hizo con las pruebas existentes y un defecto deliberado (§9).
+  - **Actualización del 15/12/2026 (#57):** se añade la prueba del error de integridad de propietarios (CP-34) y se preparan los datos antes del `assertThrows` en las tres pruebas marcadas con `java:S5778`. Falta comprobarlo con un análisis nuevo de Sonar.
   - `.\mvnw.cmd clean verify` del 12/12/2026: 59 pruebas, 0 fallos, 0 errores y 0 omitidas, BUILD SUCCESS. No se ha eliminado ni desactivado ninguna prueba.
 
 > **La cobertura no se interpreta como un objetivo aislado.** Debe relacionarse con requisitos, casos de prueba, defectos que se pretende detectar y zonas relevantes del código.
@@ -428,7 +433,7 @@ Análisis de Sonar del 12/12/2026 sobre `04a014b` (#49), el primero con la cober
 | Pendiente / mejora | Motivo | Prioridad | Responsable | Estado |
 |---|---|---|---|---|
 | Defecto deliberado (§8) | Exigido en S6 para demostrar que una prueba detecta el defecto que protege | Alta | Carlos | Hecho (06/12/2026) |
-| Corregir las pruebas débiles de §7 | Deben fallar por la razón correcta | Media | Carlos | En progreso: 1 corregida, el resto pendiente |
+| Corregir las pruebas débiles de §7 | Deben fallar por la razón correcta | Media | Carlos | Hecho (15/12/2026, #57): corregidas las 9 que quedaban y comprobado con un defecto deliberado |
 | Añadir casos y pruebas del registro de propietarios (FP-02) | #11 integrada en `main` | Alta | Carlos | Hecho: CP-19 a CP-24 |
 | Añadir casos y pruebas del inicio de sesión (FP-03) | #12 integrada en `main` | Alta | Carlos | Hecho: CP-25 a CP-32 |
 | Hito 2: prueba propuesta por la IA, revisada y mejorada por el equipo (`docs/ai/AI-02-hito-pruebas-verificacion.md`) | Exigido en S6 y S7 | Alta | Carlos | Hecho en #44. Jorge revisó la propuesta de Codex para CP-32, Alejandro verificó S7 y Alberto reforzó CP-33 |
@@ -436,7 +441,7 @@ Análisis de Sonar del 12/12/2026 sobre `04a014b` (#49), el primero con la cober
 | Revisar los casos si el cliente cambia los datos obligatorios o el documento | Modelo de usuario provisional, pendiente de #15 | Media | Equipo | Pendiente |
 | Verificación y mejora de cobertura S7 | JaCoCo detectó una rama sin cubrir en iniciarSesion | Alta | Alejandro | Hecho: CP-33 implementado, 59 pruebas correctas y 100 % de cobertura de ramas |
 | Regresión del Hito 3 (#46) | S9: comprobar que la refactorización de `registrar()` conserva el comportamiento | Alta | Carlos | Hecho (14/12/2026): 59 pruebas y defecto deliberado detectado (§9) |
-| Probar el error de integridad del registro de propietarios | Sonar y JaCoCo (S8): son 2 de las 10 líneas sin cubrir; en usuarios sí está probado (CP-08) | Baja | Carlos | Pendiente |
+| Probar el error de integridad del registro de propietarios | Sonar y JaCoCo (S8): son 2 de las 10 líneas sin cubrir; en usuarios sí está probado (CP-08) | Baja | Carlos | Hecho (15/12/2026, #57): CP-34 |
 
 El plan debe actualizarse cuando:
 
@@ -456,14 +461,14 @@ El plan debe actualizarse cuando:
 
 > Completar en 3–5 líneas y mantenerlo actualizado.
 
-El 14/12/2026 se repitió `.\mvnw.cmd clean verify` en un clon limpio de `main` (`ffe1a8a`), tras el mantenimiento de #47. El §9 conserva la medición de cierre del Hito 2.
+El 15/12/2026 se corrigieron las pruebas débiles de §7 (#57) y `.\mvnw.cmd clean verify` terminó con 153 pruebas y BUILD SUCCESS.
 
-- **Principales comportamientos protegidos:** Registro de usuarios, registro de propietarios e inicio de sesión, incluyendo validaciones, credenciales y persistencia.
-- **Pruebas automatizadas relevantes:** 59 pruebas correctas, incluida la nueva prueba CP-33. Tras el Hito 3 siguen pasando las 59 y detectan el defecto deliberado de la regresión (§9).
-- **Cobertura actual:** 96,29 % de instrucciones (597/620), 100 % de ramas (56/56) y 92,91 % de líneas (131/141).
-- **Carencias actuales:** Revisar las pruebas débiles del apartado 7 (incluidos los mensajes de error del documento) y las líneas todavía no cubiertas.
+- **Principales comportamientos protegidos:** registro de usuarios y propietarios, inicio de sesión, publicación, consulta y búsqueda de alojamientos, reservas, solicitudes, pago simulado y lista de deseos.
+- **Pruebas automatizadas relevantes:** 153 pruebas correctas. Cada funcionalidad nueva tiene su apartado al final de este documento.
+- **Cobertura:** la última medida recogida aquí es la del 14/12/2026, con 59 pruebas: 92,91 % de líneas (131/141) y 100 % de ramas (56/56). No incluye las funcionalidades integradas después.
+- **Carencias actuales:** las pruebas miran el contenido de las páginas, no cómo se ven, así que el diseño hay que comprobarlo en el navegador (ver #61).
 - **Sonar (S8):** La [importación de JaCoCo](../quality/evidencias/sonar-s8/README.md) quedó verificada el 12/12 en #49.
-- **Próxima prioridad de pruebas:** corregir las pruebas débiles de §7, incluidos los avisos `java:S5778`, y añadir la prueba del error de integridad de propietarios (§11).
+- **Próxima prioridad de pruebas:** repetir el análisis de Sonar y la medición de JaCoCo sobre la versión final.
 - **Estado general:** El 09/12/2026 se integraron en `main` el plan inicial y las pruebas de #41 mediante la [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) (`e71ed9b`) y la ampliación de #43 con JaCoCo mediante la [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) (`edb89fe`). El 12/12/2026 se integró la refactorización del Hito 3 (#47); su regresión está en el §9.
 
 ### Ampliación local #43 del 08/12/2026
@@ -605,8 +610,6 @@ Verificación del 15/12/2026: 113 pruebas ejecutadas correctamente, sin fallos, 
 
 Comprobación manual: registro con un email repetido y el DNI 12345678A. Salieron los dos errores a la vez, cada uno debajo de su campo.
 
-- **Pendiente:** volver a mirarlo en el navegador.
-
 ## Búsqueda de alojamientos (#4)
 
 Casos de `BusquedaPropiedadesTests` (servicio con H2 aislada) y `BusquedaControllerTests` (MockMvc sin sesión). Las fechas son relativas al día de ejecución para que las pruebas no caduquen. La ocupación reutiliza `ReservaService.estaLibre` (#59 y #60).
@@ -632,3 +635,20 @@ Casos de `BusquedaPropiedadesTests` (servicio con H2 aislada) y `BusquedaControl
 
 Verificación del 15/12/2026 (Alberto), sobre `main` con #62: `.\mvnw.cmd clean verify` con 126 pruebas (100 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,5 s. Tras traer `main` con #61 (17:36): 135 pruebas (109 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,2 s. Tras traer `main` con #63, #64 y #65 (18:18), con las reservas de prueba creadas con `new Pago("PAYPAL")`: 150 pruebas, 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 36,9 s.
 
+## Corrección de las pruebas débiles (#57)
+
+Las nueve pruebas que quedaban pendientes en §7 comprueban ahora el mensaje, prueban una sola cosa o preparan los datos antes del `assertThrows`. Dos se han dividido y se ha añadido la del error de integridad de propietarios (CP-34). Por eso pasan de 150 a 153. No se ha cambiado código de producción.
+
+**Defecto deliberado (acuerdo 1 de la retrospectiva S10).** En `UsuarioService.registrar` se cambió el límite de la contraseña de `> 72` a `> 73`, y se ejecutó `rechazarContrasenaNoValidaAlRegistrar` antes y después de corregirla:
+
+| Prueba | Resultado con el defecto |
+|---|---|
+| Como estaba | Pasaba. No se veía el fallo. |
+| Corregida | Falla, que es lo que tiene que hacer. |
+
+- **Por qué pasaba antes:** con 73 caracteres, el límite de la aplicación ya no saltaba, pero BCrypt también rechaza más de 72 bytes con una `IllegalArgumentException`. La prueba solo miraba ese tipo de excepción y la daba por buena.
+- **Por qué falla ahora:** comprueba que el error sale en el campo de la contraseña y con nuestro mensaje.
+- **Comando:** `.\mvnw.cmd test "-Dtest=UsuarioServiceTests#rechazarContrasenaNoValidaAlRegistrar"`
+- **Restauración:** `git restore` sobre `UsuarioService.java`.
+
+Verificación del 15/12/2026 (Carlos): `.\mvnw.cmd clean verify` con 153 pruebas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS.

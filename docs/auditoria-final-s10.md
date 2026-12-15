@@ -1,5 +1,7 @@
 # Auditoría final del proyecto — S10
 
+**Última verificación (15/12/2026):** 150 pruebas correctas sobre el commit 5e25769. Véase el apartado 8. Los apartados anteriores conservan las evidencias históricas.
+
 ## 1. Identificación
 
 - Proyecto: ForjaBiteCompany.
@@ -162,8 +164,7 @@ sobre la versión definitiva de entrega.
 - Resultado de la auditoría: 59 pruebas correctas.
 - Cobertura de instrucciones: 96 %.
 - Cobertura de ramas: 100 %.
-- Estado: integrado, pendiente de cierre documental
-  mediante la PR #48.
+- Estado: integrado y cierre documental completado mediante la PR #48 el 14/12/2026.
 
 ### Hito 3 — Mantenimiento y calidad (AI-03)
 
@@ -176,8 +177,7 @@ sobre la versión definitiva de entrega.
   de complejidad cognitiva según la documentación
   de la PR #50.
 - Quality Gate: FAILED.
-- Estado: implementación integrada, pendiente de
-  completar la documentación y revisión final.
+- Estado: implementación y cierre documental integrados mediante #47, #50 y #52. Regresión documentada en #56.
 
 ### Conclusión de la revisión
 
@@ -243,14 +243,13 @@ Actualizaciones posteriores a la auditoría del 13/12:
 - [PR #48](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/48):
   cierre documental del Hito 2, revisada e integrada.
 - [PR #50](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/50):
-  cierre documental del Hito 3, pendiente de integración.
+  cierre documental del Hito 3, integrado el 15/12/2026.
 - [PR #52](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/52):
-  actualización del Plan de Calidad tras el Hito 3,
-  pendiente de integración.
+  actualización del Plan de Calidad tras el Hito 3, integrada el 15/12/2026.
 - [PR #56](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/56):
   regresión del Hito 3 documentada por Carlos e integrada.
 
-Estado comprobado el 14/12/2026.
+Estado comprobado inicialmente el 14/12/2026 y actualizado tras las integraciones del 15/12/2026.
 Se mantienen los resultados históricos del 13/12/2026.
 
 ### 7.4. Revisión de los planes de pruebas y calidad
@@ -267,8 +266,7 @@ coherencia entre el README y los planes del proyecto.
 - [QUALITY_PLAN](quality/QUALITY_PLAN.md): recoge
   la cobertura global del 94,9 %, las incidencias,
   la deuda técnica y el Quality Gate FAILED.
-  La actualización posterior al Hito 3 está pendiente
-  de integración mediante la PR #52.
+  La actualización posterior al Hito 3 se integró mediante la PR #52 el 15/12/2026.
 
 - [README](../README.md): recoge las instrucciones
   de recuperación, construcción y ejecución,
@@ -276,3 +274,91 @@ coherencia entre el README y los planes del proyecto.
 
 Los tres documentos deberán revisarse nuevamente
 cuando se establezca la versión definitiva de entrega.
+## 8. Actualizacion de la auditoria de cierre (15/12/2026)
+
+Responsable: Alejandro Jiménez García-Oliva.
+
+### 8.1. Verificacion desde un entorno limpio
+
+Se ha clonado nuevamente el repositorio desde main, en una
+carpeta independiente, sobre el commit 5e25769.
+
+Comando ejecutado: `.\mvnw.cmd clean verify`.
+
+| Indicador | Resultado |
+|---|---|
+| Pruebas ejecutadas | 150 |
+| Fallos | 0 |
+| Errores | 0 |
+| Pruebas omitidas | 0 |
+| Compilacion | BUILD SUCCESS |
+| Tiempo | 49,611 segundos |
+| Cobertura de instrucciones | 98 % |
+| Cobertura de ramas | 96 % |
+| Cobertura de lineas | 97,23 % |
+| Lineas cubiertas | 456 de 469 |
+| Clases analizadas | 17 |
+
+La ejecucion termino el 15/12/2026 a las 23:51.
+
+No se han detectado cambios locales, archivos temporales
+versionados ni coincidencias con los patrones de credenciales
+comprobados. Esta revision no garantiza la ausencia de
+secretos en todo el historial.
+
+### 8.2. Estado funcional integrado
+
+| Funcionalidad | Issue | PR integrada |
+|---|---|---|
+| Publicacion de alojamientos | #5 | #54 |
+| Consulta de alojamientos | #14 | #66 |
+| Persistencia de reservas | #59 | #67 |
+| Reservar alojamiento | #60 | #68 |
+| Consultar mis reservas | #62 | #69 |
+| Confirmar y rechazar reservas | #61 | #70 |
+| Errores junto al campo | #65 | #71 |
+| Buscador y disponibilidad | #4 | #72 |
+| Pagos y devoluciones simulados | #63 | #73 |
+| Lista de deseos | #64 | #74 |
+
+Estas funcionalidades estan integradas en main. La presente
+auditoria verifica el build y las pruebas automatizadas.
+La comprobacion funcional definitiva se coordina con Jorge.
+
+### 8.3. Revision de los tres hitos agenticos
+
+- AI-01: implementacion funcional del registro de usuarios.
+  PR #25 integrada, con revision humana y ampliacion en #36.
+- AI-02: pruebas y verificacion. PR #42 y #44 integradas.
+  Cierre documental mediante #48. Incluye la mejora humana
+  de las pruebas, el defecto deliberado y JaCoCo.
+- AI-03: mantenimiento de calidad. Refactor integrado en #47,
+  regresion documentada mediante #56 y cierre documental
+  mediante #50 y #52. Se conserva la observacion de que #47
+  fue integrada sin aprobacion formal del cambio final.
+
+Los resultados historicos de los hitos se conservan asociados
+a sus respectivas fechas y versiones, sin sustituirlos por
+las metricas del incremento actual.
+
+### 8.4. Cierre pendiente
+
+- PR #75: planificacion y dependencias.
+- PR #76: correccion de pruebas debiles. Carlos documenta
+  153 pruebas correctas en su rama, pendiente de integracion.
+- PR #77: actualizacion de la documentacion tecnica.
+- Analisis definitivo de SonarQube y Plan de Calidad.
+- Verificacion conjunta desde un entorno limpio tras integrar
+  todas las PR.
+- Identificacion de la version de entrega mediante etiqueta
+  o release.
+
+No se atribuyen las metricas de Sonar anteriores al commit
+actual. El cierre definitivo queda condicionado a la
+integracion y verificacion de la version de entrega.
+
+### 8.5. Evidencias
+
+Se han obtenido capturas del commit auditado, resultado
+de Maven, informe JaCoCo y comprobacion de limpieza del
+repositorio, que se adjuntaran a la PR de cierre.
