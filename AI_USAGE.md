@@ -651,9 +651,9 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Decisiones humanas:** Alberto aprobó el plan y estas decisiones: reutilizar las reglas de fechas y la comprobación de ocupación de la reserva (#60) en lugar de duplicarlas; no crear periodos de disponibilidad porque ninguna issue los define, y dejarlo como limitación; y entregarlo en una sola PR.
 
-**Revisión:** al revisar, se detectó que el desplegable usaba los textos «Vivienda completa» y «Habitación individual». Con ellos, una prueba existente de `PropiedadControllerTests` habría pasado siempre. Se cambiaron por «Viviendas» y «Habitaciones».
+**Revisión:** al revisar, se detectó que el desplegable usaba los textos «Vivienda completa» y «Habitación individual». Con ellos, una prueba existente de `PropiedadControllerTests` habría pasado siempre. Se cambiaron por «Viviendas» y «Habitaciones». La primera propuesta de defecto deliberado, renombrar el método del repositorio, no compilaba porque `ReservaRepositoryTests` lo usa por su nombre. Se sustituyó por desplazar las fechas en `estaLibre`.
 
-**Verificación:** _pendiente: `.\mvnw.cmd clean verify` en el equipo de Alberto y defecto deliberado del TEST_PLAN._
+**Verificación:** 15/12/2026, en el equipo de Alberto: `.\mvnw.cmd clean verify` con 126 pruebas, 0 fallos, 0 errores, BUILD SUCCESS en 25,5 s. Con el defecto deliberado del TEST_PLAN fallan las 3 pruebas de límite (2 fallos y 1 error); restaurado el código, 126 en verde.
 
 **Pendiente:** revisión de otro integrante e integración.
 

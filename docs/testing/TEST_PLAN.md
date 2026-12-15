@@ -564,9 +564,9 @@ Casos de `BusquedaPropiedadesTests` (servicio con H2 aislada) y `BusquedaControl
 | Fechas con destino y tipo | Vivienda de Talavera reservada | No aparece en las fechas ocupadas y sí en otras. |
 | Portada | Búsqueda por destino, tipo y fechas | Título «Alojamientos encontrados», número de resultados y criterios conservados en el formulario. |
 
-**Defecto deliberado (acuerdo 1 de la retrospectiva S10).** Cambiar temporalmente en `ReservaRepository` y en `ReservaService.estaLibre` `FechaEntradaBefore…FechaSalidaAfter` por `FechaEntradaLessThanEqual…FechaSalidaGreaterThanEqual`, de modo que tocarse cuente como solape. Deben fallar los dos casos de `incluirAlojamientoCuandoLasFechasSoloSeTocan`. Restaurar y volver a ejecutar.
+**Defecto deliberado (acuerdo 1 de la retrospectiva S10).** En `ReservaService.estaLibre`, cambiar `salida, entrada` por `salida.plusDays(1), entrada.minusDays(1)`, de modo que tocarse cuente como solape. Resultado (Alberto, 15/12/2026): 126 pruebas, 2 fallos y 1 error, todos en los límites: los dos casos de `incluirAlojamientoCuandoLasFechasSoloSeTocan` y `ReservaServiceTests.sePuedeReservarJustoDespuesDeOtraOEnOtroAlojamiento`, lo que confirma que búsqueda y reserva comparten la regla. Restaurado el código, 126 en verde.
 
 **Limitación.** Las propiedades no tienen periodos de disponibilidad propios; «disponible» significa sin reservas pendientes o confirmadas que coincidan con el periodo.
 
-Verificación: _pendiente de ejecutar `.\mvnw.cmd clean verify` (se esperan 126 pruebas: 100 previas y 26 nuevas)_.
+Verificación del 15/12/2026 (Alberto): `.\mvnw.cmd clean verify` con 126 pruebas (100 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,5 s.
 
