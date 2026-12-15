@@ -527,6 +527,31 @@ Verificación del 15/12/2026: 83 pruebas superadas, sin fallos, errores ni omisi
 
 Verificación del 15/12/2026: 97 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS.
 
+## Pago simulado de una reserva (#63)
+
+Se usan datos ficticios. El formulario permite seleccionar el método sin solicitar credenciales ni datos de tarjeta.
+
+| Prueba | Entrada | Resultado esperado |
+|---|---|---|
+| Selector en la ficha | Inquilino autenticado | Aparecen crédito, débito y PayPal y se indica que el pago es simulado. |
+| Alta y persistencia | Reserva con método válido | El pago queda asociado a la reserva. Se recuperan método y referencia desde H2 y el pago figura como pagado. |
+| Método inválido | Ausente, vacío o EFECTIVO | Se rechaza con «Elige cómo quieres pagar.» y no se guarda la reserva. El formulario conserva las fechas. |
+| Confirmación o rechazo | Propietario resuelve una solicitud pendiente | Confirmar mantiene el pago. Rechazar marca la devolución y el inquilino ve «Dinero devuelto». |
+
+Evidencias automatizadas en `ReservaRepositoryTests`, `ReservaServiceTests` y `ReservaControllerTests`.
+
+## Lista de deseos (#64)
+
+Pruebas de integración en `DeseoControllerTests` con MockMvc y H2.
+
+| Caso | Resultado esperado |
+|---|---|
+| Lista vacía, guardar y quitar | Se informa de la lista vacía. La ficha cambia de Guardar a Quitar y la eliminación se refleja en H2. |
+| Repetir ambas acciones | Una sola fila tras dos altas y ninguna tras dos bajas. |
+| Dos inquilinos | El primero ve su anuncio guardado y el segundo no lo ve. |
+| Visitante o propietario | Redirección al inicio de sesión o respuesta 403, respectivamente. |
+| Anuncio inexistente | Aviso de que el alojamiento ya no existe y ningún registro nuevo. |
+
 ## Consulta de mis reservas (#62)
 
 | Caso | Resultado esperado |

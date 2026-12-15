@@ -35,13 +35,14 @@ public class ReservaController {
                            @SessionAttribute(required = false) Long usuarioId,
                            @RequestParam(defaultValue = "") String entrada,
                            @RequestParam(defaultValue = "") String salida,
+                           @RequestParam(defaultValue = "") String metodoPago,
                            RedirectAttributes redirectAttributes) {
 
         if (usuarioId == null) {
             return "redirect:/iniciar-sesion";
         }
         try {
-            Reserva reserva = reservaService.reservar(usuarioId, id, entrada, salida);
+            Reserva reserva = reservaService.reservar(usuarioId, id, entrada, salida, metodoPago);
             if ("CONFIRMADA".equals(reserva.getEstado())) {
                 redirectAttributes.addFlashAttribute("exito", "Tu reserva está confirmada.");
             } else {
@@ -52,6 +53,7 @@ public class ReservaController {
             redirectAttributes.addFlashAttribute("error", exception.getMessage());
             redirectAttributes.addFlashAttribute("entrada", entrada);
             redirectAttributes.addFlashAttribute("salida", salida);
+            redirectAttributes.addFlashAttribute("metodoPago", metodoPago);
         }
         return "redirect:/propiedades/" + id;
 
@@ -92,7 +94,7 @@ public class ReservaController {
         }
         try {
             reservaService.rechazar(usuarioId, id);
-            redirectAttributes.addFlashAttribute(EXITO, "Solicitud rechazada. Las fechas vuelven a estar libres.");
+            redirectAttributes.addFlashAttribute(EXITO, "Solicitud rechazada. Se ha devuelto el dinero y las fechas vuelven a estar libres.");
         } catch (IllegalArgumentException exception) {
             redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
         }

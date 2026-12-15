@@ -1,5 +1,6 @@
 package es.uclm.rental_platform.service;
 
+import es.uclm.rental_platform.domain.Pago; //Añadido nuevo para #63
 import es.uclm.rental_platform.domain.Propiedad;
 import es.uclm.rental_platform.domain.Reserva;
 import es.uclm.rental_platform.domain.Usuario;
@@ -32,7 +33,8 @@ public class ReservaService {
     }
 
     //synchronized para que dos personas no reserven lo mismo a la vez
-    public synchronized Reserva reservar(Long usuarioId, Long propiedadId, String entrada, String salida) {
+    public synchronized Reserva reservar(Long usuarioId, Long propiedadId, String entrada, String salida,
+                                         String metodoPago) { //Añadido nuevo para #63
 
         Usuario inquilino = exigirInquilino(usuarioId);
 
@@ -49,6 +51,11 @@ public class ReservaService {
             throw new IllegalArgumentException("El alojamiento está ocupado en esas fechas. Prueba con otras.");
         }
 
+        //Añadido nuevo para #63
+        if (!"TARJETA_CREDITO".equals(metodoPago) && !"TARJETA_DEBITO".equals(metodoPago) && !"PAYPAL".equals(metodoPago)) {
+            throw new IllegalArgumentException("Elige cómo quieres pagar.");
+        }
+
         long noches = ChronoUnit.DAYS.between(fechaEntrada, fechaSalida);
         BigDecimal total = propiedad.getPrecio().multiply(BigDecimal.valueOf(noches));
 
@@ -58,7 +65,8 @@ public class ReservaService {
         }
 
         return reservaRepository.saveAndFlush(
-                new Reserva(inquilino, propiedad, fechaEntrada, fechaSalida, total, estado));
+                new Reserva(inquilino, propiedad, fechaEntrada, fechaSalida, total, estado,
+                        new Pago(metodoPago))); //Añadido nuevo para #63
 
     }
 
@@ -83,6 +91,7 @@ public class ReservaService {
 
         Reserva reserva = buscarSolicitud(usuarioId, reservaId);
         reserva.setEstado("RECHAZADA");
+        reserva.getPago().setDevuelto(true); //Añadido nuevo para #63, se le devuelve el dinero
         reservaRepository.saveAndFlush(reserva);
 
     }

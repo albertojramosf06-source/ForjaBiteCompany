@@ -1,5 +1,6 @@
 package es.uclm.rental_platform.web;
 
+import es.uclm.rental_platform.service.DeseoService; //Añadido nuevo para #64
 import es.uclm.rental_platform.service.PropiedadService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -14,13 +15,16 @@ import java.time.LocalDate; //Añadido nuevo para #60
 @RequestMapping("/propiedades")
 public class PropiedadController {
     private final PropiedadService propiedades;
+    private final DeseoService deseos; //Añadido nuevo para #64
 
-    public PropiedadController(PropiedadService propiedades) {
+    public PropiedadController(PropiedadService propiedades, DeseoService deseos) { //Añadido nuevo para #64
         this.propiedades = propiedades;
+        this.deseos = deseos;
     }
 
     @GetMapping("/{id}")
-    public ModelAndView detalle(@PathVariable Long id) {
+    public ModelAndView detalle(@PathVariable Long id,
+                                @SessionAttribute(required = false) Long usuarioId) { //Añadido nuevo para #64
         var inmueble = propiedades.buscarPorId(id);
         ModelAndView vista = new ModelAndView("detalle-propiedad");
         if (inmueble.isEmpty()) {
@@ -28,6 +32,7 @@ public class PropiedadController {
         } else {
             vista.addObject("oferta", inmueble.get());
             vista.addObject("hoy", LocalDate.now().toString()); //Añadido nuevo para #60, para no dejar elegir dias pasados
+            vista.addObject("guardado", deseos.estaGuardado(usuarioId, id)); //Añadido nuevo para #64
         }
         return vista;
     }

@@ -624,6 +624,18 @@ Codex ejecutó `.\mvnw.cmd clean verify` en una copia aislada de la rama. Las 76
 Pendiente de revisión humana e integración.
 
 
+## 15/12/2026 · Jorge Martín Sánchez · Pago simulado (#63)
+
+Claude generó la propuesta de código y pruebas compartida por el equipo en la carpeta 6. Jorge pidió preparar la #63 en una copia local separada. Codex revisó el flujo de pago y devolución, comprobó la referencia tras recuperar el pago de H2 y añadió una prueba del selector de métodos y del aviso de simulación.
+
+Codex adaptó el pago a main (cd3bd84) conservando las pruebas de reservas y solicitudes del equipo. Tras corregir los argumentos de pago en las pruebas, .\mvnw.cmd -o clean verify ejecutó 115 pruebas sin fallos, errores ni omisiones. Pendiente de revisión humana.
+
+## 15/12/2026 · Jorge Martín Sánchez · Lista de deseos (#64)
+
+Claude generó la propuesta de la carpeta 7 del ZIP del equipo. Codex adaptó la ficha, los estilos y el enlace de inicio sobre la rama de pagos. Reforzó la prueba de aislamiento para comprobar que el primer inquilino sí ve el anuncio y que ambas consultas responden con HTTP 200.
+
+Con Java 17 y .\mvnw.cmd -o clean verify pasaron 120 pruebas sin fallos, errores ni omisiones. Codex probó por HTTP el guardado repetido y la retirada del anuncio, la confirmación, el rechazo y la devolución simulada con sesiones independientes y H2 temporal. Pendiente de revisión humana.
+
 ## 15/12/2026 — Alejandro Jiménez García-Oliva — Mis reservas (#62)
 
 **Uso de IA:** código base del ZIP compartido por el equipo, generado con Claude, y asistencia de ChatGPT para adaptar la funcionalidad, preparar código y pruebas y documentar los resultados.
