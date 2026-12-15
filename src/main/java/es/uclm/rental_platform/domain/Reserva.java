@@ -15,12 +15,14 @@ import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit; //Añadido nuevo para #61
+// Añadido nuevo para #61
+import java.time.temporal.ChronoUnit;
 
 //Añadido nuevo para #59
 @Entity
 @Table(name = "reservas")
-public class Reserva {
+public class Reserva
+{
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -51,12 +53,14 @@ public class Reserva {
   @JoinColumn(name = "pago_id", nullable = false, unique = true)
   private Pago pago;
 
-  protected Reserva() {
+  protected Reserva()
+  {
     // JPA necesita un constructor sin argumentos para recuperar las entidades.
   }
 
   public Reserva(Usuario inquilino, Propiedad propiedad, LocalDate fechaEntrada, LocalDate fechaSalida,
-         BigDecimal total, String estado, Pago pago) {
+         BigDecimal total, String estado, Pago pago)
+  {
 
     this.pago = pago;
     this.inquilino = inquilino;
@@ -68,48 +72,59 @@ public class Reserva {
 
   }
 
-  public Pago getPago() {
+  public Pago getPago()
+  {
     return pago;
   }
 
-  public Long getId() {
+  public Long getId()
+  {
     return id;
   }
 
-  public Usuario getInquilino() {
+  public Usuario getInquilino()
+  {
     return inquilino;
   }
 
-  public Propiedad getPropiedad() {
+  public Propiedad getPropiedad()
+  {
     return propiedad;
   }
 
-  public LocalDate getFechaEntrada() {
+  public LocalDate getFechaEntrada()
+  {
     return fechaEntrada;
   }
 
-  public LocalDate getFechaSalida() {
+  public LocalDate getFechaSalida()
+  {
     return fechaSalida;
   }
 
   //Añadido nuevo para #61: no se guardan en la base de datos, salen de las fechas
-  public long getNoches() {
+  public long getNoches()
+  {
     return ChronoUnit.DAYS.between(fechaEntrada, fechaSalida);
   }
 
-  public long getDiasQueFaltan() {
+  public long getDiasQueFaltan()
+  {
     return ChronoUnit.DAYS.between(LocalDate.now(), fechaEntrada);
   }
 
-  public BigDecimal getTotal() {
+  public BigDecimal getTotal()
+  {
     return total;
   }
 
-  public String getEstado() {
+  public String getEstado()
+  {
     return estado;
   }
 
-  public void setEstado(String estado) {
+  public void setEstado(String estado)
+  {
     this.estado = estado;
   }
 }

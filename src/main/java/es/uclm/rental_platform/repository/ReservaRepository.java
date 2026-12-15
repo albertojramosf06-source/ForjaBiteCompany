@@ -9,7 +9,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 //Añadido nuevo para #59
-public interface ReservaRepository extends JpaRepository<Reserva, Long> {
+public interface ReservaRepository extends JpaRepository<Reserva, Long>
+{
 
   List<Reserva> findByInquilinoIdOrderByFechaEntradaDesc(Long inquilinoId);
 

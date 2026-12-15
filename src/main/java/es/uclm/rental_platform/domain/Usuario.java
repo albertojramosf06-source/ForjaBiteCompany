@@ -13,7 +13,8 @@ import jakarta.persistence.UniqueConstraint;
 @Entity
 @Table(name = "usuarios", uniqueConstraints = @UniqueConstraint(
     name = "uk_usuario_documento", columnNames = {"tipo_documento", "pais_emisor", "numero_documento"}))
-public class Usuario {
+public class Usuario
+{
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -45,12 +46,14 @@ public class Usuario {
   @Column(nullable = false, length = 100)
   private String contrasena;
 
-  protected Usuario() {
+  protected Usuario()
+  {
     // JPA necesita un constructor sin argumentos para recuperar las entidades.
   }
 
   public Usuario(String email, String nombre, String apellidos, DocumentoIdentidad documento,
-         String rol, String contrasena) {
+         String rol, String contrasena)
+  {
     this.email = email;
     this.rol = rol;
     this.nombre = nombre;
@@ -61,51 +64,65 @@ public class Usuario {
     this.contrasena = contrasena;
   }
 
-  public Long getId() {
+  public Long getId()
+  {
     return id;
   }
 
-  public String getEmail() {
+  public String getEmail()
+  {
     return email;
   }
 
-  public void setEmail(String email) {
+  public void setEmail(String email)
+  {
     this.email = email;
   }
 
-  public String getNombre() {
+  public String getNombre()
+  {
     return nombre;
   }
 
-  public void setNombre(String nombre) {
+  public void setNombre(String nombre)
+  {
     this.nombre = nombre;
   }
 
-  public String getApellidos() {
+  public String getApellidos()
+  {
     return apellidos;
   }
 
-  public void setApellidos(String apellidos) {
+  public void setApellidos(String apellidos)
+  {
     this.apellidos = apellidos;
   }
 
-  public String getTipoDocumento() {
+  public String getTipoDocumento()
+  {
     return tipoDocumento;
   }
 
-  public String getPaisEmisor() {
+  public String getPaisEmisor()
+  {
     return paisEmisor;
   }
 
-  public String getNumeroDocumento() {
+  public String getNumeroDocumento()
+  {
     return numeroDocumento;
   }
 
-  public String getRol() { //Linea añadida para #11
+  // Linea añadida para #11
+  public String getRol()
+  {
     return rol;
   }
 
-  public String getContrasena() { //Añadido nuevo para #12
+  // Añadido nuevo para #12
+  public String getContrasena()
+  {
     return contrasena;
   }
 }

@@ -14,7 +14,8 @@ import java.util.UUID;
 //Añadido nuevo para #63. El pago es simulado, no se guarda ningun dato de la tarjeta
 @Entity
 @Table(name = "pagos")
-public class Pago {
+public class Pago
+{
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,35 +31,43 @@ public class Pago {
   @Column(nullable = false)
   private boolean devuelto;
 
-  protected Pago() {
+  protected Pago()
+  {
     // JPA necesita un constructor sin argumentos para recuperar las entidades.
   }
 
-  public Pago(String metodo) {
+  public Pago(String metodo)
+  {
 
     this.metodo = metodo;
-    this.referencia = UUID.randomUUID().toString(); //una distinta para cada pago
+    // una distinta para cada pago
+    this.referencia = UUID.randomUUID().toString();
     this.devuelto = false;
 
   }
 
-  public Long getId() {
+  public Long getId()
+  {
     return id;
   }
 
-  public String getMetodo() {
+  public String getMetodo()
+  {
     return metodo;
   }
 
-  public String getReferencia() {
+  public String getReferencia()
+  {
     return referencia;
   }
 
-  public boolean isDevuelto() {
+  public boolean isDevuelto()
+  {
     return devuelto;
   }
 
-  public void setDevuelto(boolean devuelto) {
+  public void setDevuelto(boolean devuelto)
+  {
     this.devuelto = devuelto;
   }
 }

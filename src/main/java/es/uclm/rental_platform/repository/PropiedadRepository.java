@@ -7,7 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface PropiedadRepository extends JpaRepository<Propiedad, Long> {
+public interface PropiedadRepository extends JpaRepository<Propiedad, Long>
+{
 
   // Búsqueda de #4: el destino puede ser parte de la ubicación y no distingue mayúsculas.
   List<Propiedad> findByUbicacionContainingIgnoreCaseOrderByIdDesc(String destino);

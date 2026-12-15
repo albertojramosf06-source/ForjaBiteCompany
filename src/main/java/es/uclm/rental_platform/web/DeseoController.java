@@ -18,7 +18,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 //Añadido nuevo para #64
 @Controller
-public class DeseoController {
+public class DeseoController
+{
 
   private static final Logger LOG = LoggerFactory.getLogger(DeseoController.class);
 
@@ -27,13 +28,16 @@ public class DeseoController {
 
   private final DeseoService deseoService;
 
-  public DeseoController(DeseoService deseoService) {
+  public DeseoController(DeseoService deseoService)
+  {
     this.deseoService = deseoService;
   }
 
   @GetMapping("/deseos")
-  public String mostrarDeseos(@SessionAttribute(required = false) Long usuarioId, Model model) {
-    if (usuarioId == null) {
+  public String mostrarDeseos(@SessionAttribute(required = false) Long usuarioId, Model model)
+  {
+    if (usuarioId == null)
+    {
       return LOGIN;
     }
     model.addAttribute("deseos", deseoService.misDeseos(usuarioId));
@@ -42,14 +46,19 @@ public class DeseoController {
 
   @PostMapping("/propiedades/{id}/guardar-deseo")
   public String guardar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
-             RedirectAttributes redirectAttributes) {
-    if (usuarioId == null) {
+             RedirectAttributes redirectAttributes)
+  {
+    if (usuarioId == null)
+    {
       return LOGIN;
     }
-    try {
+    try
+    {
       deseoService.guardar(usuarioId, id);
       redirectAttributes.addFlashAttribute("exito", "Guardado en tu lista de deseos.");
-    } catch (IllegalArgumentException exception) {
+    }
+    catch (IllegalArgumentException exception)
+    {
       LOG.debug("Solicitud rechazada por validacion", exception);
       redirectAttributes.addFlashAttribute("error", exception.getMessage());
     }
@@ -58,8 +67,10 @@ public class DeseoController {
 
   @PostMapping("/propiedades/{id}/quitar-deseo")
   public String quitar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
-            RedirectAttributes redirectAttributes) {
-    if (usuarioId == null) {
+            RedirectAttributes redirectAttributes)
+  {
+    if (usuarioId == null)
+    {
       return LOGIN;
     }
     deseoService.quitar(usuarioId, id);
@@ -69,7 +80,8 @@ public class DeseoController {
 
   // Igual que en PropiedadController.
   @ExceptionHandler(SecurityException.class)
-  public ResponseEntity<String> accesoDenegado(SecurityException exception) {
+  public ResponseEntity<String> accesoDenegado(Throwable exception)
+  {
     return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
   }
 }

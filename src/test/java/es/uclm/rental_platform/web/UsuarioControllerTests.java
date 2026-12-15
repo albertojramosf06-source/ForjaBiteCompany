@@ -12,14 +12,16 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import static org.hamcrest.Matchers.containsString;
-import static org.hamcrest.Matchers.not; //Añadido nuevo para #12
+// Añadido nuevo para #12
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:usuarios_web_test;DB_CLOSE_ON_EXIT=FALSE")
-class UsuarioControllerTests {
+class UsuarioControllerTests
+{
 
   //Añadido nuevo para #12
   private static final String CONTRASENA = "secreta123";
@@ -30,13 +32,15 @@ class UsuarioControllerTests {
   private MockMvc mockMvc;
 
   @BeforeEach
-  void preparar() {
+  void preparar()
+  {
     usuarioRepository.deleteAll();
     mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
   }
 
   @Test
-  void testMostrarFormularioConEstilos() throws Exception {
+  void testMostrarFormularioConEstilos() throws Exception
+  {
     mockMvc.perform(get("/usuarios/registro"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("/css/registro.css")))
@@ -45,7 +49,8 @@ class UsuarioControllerTests {
   }
 
   @Test
-  void testRegistrarDesdeFormularioYMostrarConfirmacion() throws Exception {
+  void testRegistrarDesdeFormularioYMostrarConfirmacion() throws Exception
+  {
     var sesion = new MockHttpSession();
     mockMvc.perform(post("/usuarios/registro").session(sesion)
             .param("email", "ana@example.com").param("nombre", "Ana")
@@ -55,10 +60,11 @@ class UsuarioControllerTests {
         .andExpect(redirectedUrl("/"))
         .andExpect(flash().attribute("exito", "Tu usuario se ha registrado correctamente."));
     comprobarInicioTrasRegistro(sesion, "Tu usuario se ha registrado correctamente.");
-    assertEquals(1, usuarioRepository.count());
+    assertEquals(1, usuarioRepository.count(), "El alta válida debe guardar una cuenta");
   }
 
-  private void comprobarInicioTrasRegistro(MockHttpSession sesion, String mensaje) throws Exception {
+  private void comprobarInicioTrasRegistro(MockHttpSession sesion, String mensaje) throws Exception
+  {
     mockMvc.perform(get("/").session(sesion))
         .andExpect(status().isOk())
         .andExpect(request().sessionAttributeDoesNotExist("usuarioId"))
@@ -72,29 +78,32 @@ class UsuarioControllerTests {
   }
 
   @Test
-  void testRechazarCamposVaciosYConservarDatos() throws Exception {
+  void testRechazarCamposVaciosYConservarDatos() throws Exception
+  {
     mockMvc.perform(post("/usuarios/registro").param("email", "ana@example.com")
             .param("nombre", "   ").param("apellidos", "García").param("tipoDocumento", "DNI")
                 .param("paisEmisor", "ES").param("numeroDocumento", "12345678Z").param("contrasena", CONTRASENA))
         .andExpect(status().isOk())
         .andExpect(model().attribute("error", "Todos los campos son obligatorios."))
         .andExpect(content().string(containsString("value=\"ana@example.com\"")));
-    assertEquals(0, usuarioRepository.count());
+    assertEquals(0, usuarioRepository.count(), "Los campos vacíos impiden el alta");
   }
 
   @Test
-  void testRechazarEmailRepetidoDesdeFormulario() throws Exception {
+  void testRechazarEmailRepetidoDesdeFormulario() throws Exception
+  {
     usuarioService.registrarUsuario("ana@example.com", "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA);
     mockMvc.perform(post("/usuarios/registro").param("email", "ana@example.com")
             .param("nombre", "Otra").param("apellidos", "Persona").param("tipoDocumento", "DNI")
                 .param("paisEmisor", "ES").param("numeroDocumento", "87654321X").param("contrasena", CONTRASENA))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("Ya existe un usuario con ese email.")));
-    assertEquals(1, usuarioRepository.count());
+    assertEquals(1, usuarioRepository.count(), "El formulario debe guardar una sola cuenta");
   }
 
   @Test
-  void testValidarDniEnServidorYConservarDocumento() throws Exception {
+  void testValidarDniEnServidorYConservarDocumento() throws Exception
+  {
     mockMvc.perform(post("/usuarios/registro").param("email", "ana@example.com")
             .param("nombre", "Ana").param("apellidos", "García")
             .param("tipoDocumento", "DNI").param("paisEmisor", "ES").param("numeroDocumento", "12345678A")
@@ -102,57 +111,65 @@ class UsuarioControllerTests {
         .andExpect(status().isOk())
         .andExpect(model().attribute("numeroDocumento", "12345678A"))
         .andExpect(model().attribute("error", "El DNI debe tener ocho cifras y una letra de control correcta."));
-    assertEquals(0, usuarioRepository.count());
+    assertEquals(0, usuarioRepository.count(), "El DNI incorrecto impide el registro");
   }
 
   @Test
-  void testRegistrarPasaporteDesdeFormulario() throws Exception {
+  void testRegistrarPasaporteDesdeFormulario() throws Exception
+  {
     mockMvc.perform(post("/usuarios/registro").param("email", "ANA@EXAMPLE.COM")
             .param("nombre", "Ana").param("apellidos", "García")
             .param("tipoDocumento", "PASAPORTE").param("paisEmisor", "FR")
                 .param("numeroDocumento", "ab12345").param("contrasena", CONTRASENA))
         .andExpect(status().is3xxRedirection());
     var usuario = usuarioRepository.findAll().get(0);
-    assertEquals("ana@example.com", usuario.getEmail());
-    assertEquals("PASAPORTE", usuario.getTipoDocumento());
-    assertEquals("FR", usuario.getPaisEmisor());
-    assertEquals("AB12345", usuario.getNumeroDocumento());
+    assertEquals("ana@example.com", usuario.getEmail(), "Se normaliza el correo de la cuenta");
+    assertEquals("PASAPORTE", usuario.getTipoDocumento(), "Se conserva el tipo de documento elegido");
+    assertEquals("FR", usuario.getPaisEmisor(), "Se guarda el país emisor");
+    assertEquals("AB12345", usuario.getNumeroDocumento(), "Se normaliza el número del pasaporte");
   }
 
   @Test
-  void testPeticionDirectaRechazaEmailIncorrectoYLongitudExcesiva() throws Exception {
-    for (String email : new String[]{"sin-arroba", "a".repeat(256) + "@example.com"}) {
+  void testPeticionDirectaRechazaEmailIncorrectoYLongitudExcesiva() throws Exception
+  {
+    for (String email : new String[]{"sin-arroba", "a".repeat(256) + "@example.com"})
+    {
       mockMvc.perform(post("/usuarios/registro").param("email", email)
               .param("nombre", "Ana").param("apellidos", "García")
               .param("tipoDocumento", "DNI").param("numeroDocumento", "12345678Z").param("contrasena", CONTRASENA))
           .andExpect(status().isOk()).andExpect(model().attributeExists("error"));
     }
-    assertEquals(0, usuarioRepository.count());
+    assertEquals(0, usuarioRepository.count(), "El correo incorrecto impide el registro");
   }
 
 
   @Test
-  void testRechazarPeticionSinDocumento() throws Exception {
+  void testRechazarPeticionSinDocumento() throws Exception
+  {
     mockMvc.perform(post("/usuarios/registro").param("email", "ana@example.com")
             .param("nombre", "Ana").param("apellidos", "García"))
         .andExpect(status().isOk())
         .andExpect(model().attribute("error", "Todos los campos son obligatorios."));
-    assertEquals(0, usuarioRepository.count());
+    assertEquals(0, usuarioRepository.count(), "La falta de documento impide el registro");
   }
 
   @Test
-  void testDosRegistrosSimultaneosConMismoEmailCreanUnaSolaFila() throws Exception {
+  void testDosRegistrosSimultaneosConMismoEmailCreanUnaSolaFila() throws Exception
+  {
     var ejecutor = java.util.concurrent.Executors.newFixedThreadPool(2);
     var salida = new java.util.concurrent.CountDownLatch(1);
-    try {
-      var primera = ejecutor.submit(() -> {
+    try
+    {
+      var primera = ejecutor.submit(() ->
+      {
         salida.await();
         return mockMvc.perform(post("/usuarios/registro").param("email", "ANA@EXAMPLE.COM")
             .param("nombre", "Ana").param("apellidos", "García")
             .param("tipoDocumento", "DNI").param("numeroDocumento", "12345678Z").param("contrasena", CONTRASENA))
             .andReturn().getResponse().getStatus();
       });
-      var segunda = ejecutor.submit(() -> {
+      var segunda = ejecutor.submit(() ->
+      {
         salida.await();
         return mockMvc.perform(post("/usuarios/registro").param("email", "ana@example.com")
             .param("nombre", "Otra").param("apellidos", "Persona")
@@ -164,17 +181,21 @@ class UsuarioControllerTests {
           primera.get(20, java.util.concurrent.TimeUnit.SECONDS),
           segunda.get(20, java.util.concurrent.TimeUnit.SECONDS)));
       java.util.Collections.sort(estados);
-      assertEquals(java.util.List.of(200, 302), estados);
-      assertEquals(1, usuarioRepository.count());
-      assertEquals("ana@example.com", usuarioRepository.findAll().get(0).getEmail());
-    } finally {
+      assertEquals(java.util.List.of(200, 302), estados, "Solo una petición simultánea debe redirigir al inicio");
+      assertEquals(1, usuarioRepository.count(), "La concurrencia no debe duplicar cuentas");
+      assertEquals("ana@example.com", usuarioRepository.findAll().get(0).getEmail(),
+          "Se guarda el correo normalizado una sola vez");
+    }
+    finally
+    {
       ejecutor.shutdownNow();
     }
   }
 
   //Añadido para #11
   @Test
-  void testMostrarFormularioDePropietario() throws Exception {
+  void testMostrarFormularioDePropietario() throws Exception
+  {
     mockMvc.perform(get("/propietarios/registro"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("REGISTRO DE PROPIETARIOS")))
@@ -182,7 +203,8 @@ class UsuarioControllerTests {
   }
 
   @Test
-  void testFormularioDeUsuariosNoCambia() throws Exception {
+  void testFormularioDeUsuariosNoCambia() throws Exception
+  {
     mockMvc.perform(get("/usuarios/registro"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("REGISTRO DE USUARIOS")))
@@ -190,7 +212,8 @@ class UsuarioControllerTests {
   }
 
   @Test
-  void testRegistrarPropietarioDesdeFormularioYMostrarConfirmacion() throws Exception {
+  void testRegistrarPropietarioDesdeFormularioYMostrarConfirmacion() throws Exception
+  {
     var sesion = new MockHttpSession();
     mockMvc.perform(post("/propietarios/registro").session(sesion)
             .param("email", "pedro@example.com").param("nombre", "Pedro")
@@ -200,12 +223,14 @@ class UsuarioControllerTests {
         .andExpect(redirectedUrl("/"))
         .andExpect(flash().attribute("exito", "Te has registrado como propietario correctamente."));
     comprobarInicioTrasRegistro(sesion, "Te has registrado como propietario correctamente.");
-    assertEquals(1, usuarioRepository.count());
-    assertEquals("PROPIETARIO", usuarioRepository.findAll().get(0).getRol());
+    assertEquals(1, usuarioRepository.count(), "Debe crearse una cuenta de propietario");
+    assertEquals("PROPIETARIO", usuarioRepository.findAll().get(0).getRol(),
+        "El formulario de propietario debe asignar su rol");
   }
 
   @Test
-  void testRechazarCamposVaciosDePropietarioYConservarDatos() throws Exception {
+  void testRechazarCamposVaciosDePropietarioYConservarDatos() throws Exception
+  {
     mockMvc.perform(post("/propietarios/registro").param("email", "pedro@example.com")
             .param("nombre", "   ").param("apellidos", "Sánchez").param("tipoDocumento", "DNI")
                 .param("paisEmisor", "ES").param("numeroDocumento", "12345678Z").param("contrasena", CONTRASENA))
@@ -213,12 +238,13 @@ class UsuarioControllerTests {
         .andExpect(model().attribute("error", "Todos los campos son obligatorios."))
         .andExpect(content().string(containsString("value=\"pedro@example.com\"")))
         .andExpect(content().string(containsString("action=\"/propietarios/registro\"")));
-    assertEquals(0, usuarioRepository.count());
+    assertEquals(0, usuarioRepository.count(), "El alta incompleta del propietario se rechaza");
   }
 
   //Añadido nuevo para #12
   @Test
-  void testFormularioDeRegistroPideContrasena() throws Exception {
+  void testFormularioDeRegistroPideContrasena() throws Exception
+  {
     mockMvc.perform(get("/usuarios/registro"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("name=\"contrasena\"")))
@@ -227,22 +253,25 @@ class UsuarioControllerTests {
 
   //Añadido nuevo para #12
   @Test
-  void testNoDevolverLaContrasenaTrasUnError() throws Exception {
+  void testNoDevolverLaContrasenaTrasUnError() throws Exception
+  {
     mockMvc.perform(post("/usuarios/registro").param("email", "ana@example.com")
             .param("nombre", "   ").param("apellidos", "García").param("tipoDocumento", "DNI")
                 .param("paisEmisor", "ES").param("numeroDocumento", "12345678Z").param("contrasena", CONTRASENA))
         .andExpect(status().isOk())
         .andExpect(model().attribute("error", "Todos los campos son obligatorios."))
         .andExpect(content().string(not(containsString(CONTRASENA))));
-    assertEquals(0, usuarioRepository.count());
+    assertEquals(0, usuarioRepository.count(), "Un error de formulario impide el alta");
   }
 
   //Añadido nuevo para #65
   @Test
-  void testCadaErrorSaleDebajoDeSuCampo() throws Exception {
+  void testCadaErrorSaleDebajoDeSuCampo() throws Exception
+  {
     String[] rutas = {"/usuarios/registro", "/propietarios/registro"};
 
-    for (String ruta : rutas) {
+    for (String ruta : rutas)
+    {
       mockMvc.perform(post(ruta).param("email", "ana@example.com")
               .param("nombre", "   ").param("apellidos", "García").param("tipoDocumento", "DNI")
                   .param("numeroDocumento", "12345678A").param("contrasena", "corta"))
@@ -258,7 +287,7 @@ class UsuarioControllerTests {
           .andExpect(content().string(containsString(
               "value=\"ana@example.com\"")));
     }
-    assertEquals(0, usuarioRepository.count());
+    assertEquals(0, usuarioRepository.count(), "Los errores por campo impiden guardar la cuenta");
   }
 
 }

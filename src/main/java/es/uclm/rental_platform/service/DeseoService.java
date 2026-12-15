@@ -15,68 +15,82 @@ import java.util.List;
 
 //Añadido nuevo para #64
 @Service
-public class DeseoService {
+public class DeseoService
+{
 
   private final DeseoRepository deseoRepository;
   private final PropiedadRepository propiedadRepository;
   private final UsuarioRepository usuarioRepository;
 
   public DeseoService(DeseoRepository deseoRepository, PropiedadRepository propiedadRepository,
-            UsuarioRepository usuarioRepository) {
+            UsuarioRepository usuarioRepository)
+  {
     this.deseoRepository = deseoRepository;
     this.propiedadRepository = propiedadRepository;
     this.usuarioRepository = usuarioRepository;
   }
 
-  public synchronized void guardar(Long usuarioId, Long propiedadId) {
+  public synchronized void guardar(Long usuarioId, Long propiedadId)
+  {
 
     Usuario inquilino = exigirInquilino(usuarioId);
 
-    Propiedad propiedad = propiedadRepository.findById(propiedadId).orElse(null);
-    if (propiedad == null) {
+    var propiedad = propiedadRepository.findById(propiedadId).orElse(null);
+    if (propiedad == null)
+    {
       throw new IllegalArgumentException("Ese alojamiento ya no existe.");
     }
-    if (!estaGuardado(usuarioId, propiedadId)) { //si ya estaba no se guarda dos veces
+    // si ya estaba no se guarda dos veces
+    if (!estaGuardado(usuarioId, propiedadId))
+    {
       deseoRepository.saveAndFlush(new Deseo(inquilino, propiedad));
     }
 
   }
 
-  public synchronized void quitar(Long usuarioId, Long propiedadId) {
+  public synchronized void quitar(Long usuarioId, Long propiedadId)
+  {
 
     exigirInquilino(usuarioId);
 
-    Deseo deseo = deseoRepository.findByInquilinoIdAndPropiedadId(usuarioId, propiedadId).orElse(null);
-    if (deseo != null) {
+    var deseo = deseoRepository.findByInquilinoIdAndPropiedadId(usuarioId, propiedadId).orElse(null);
+    if (deseo != null)
+    {
       deseoRepository.delete(deseo);
     }
 
   }
 
-  public List<Propiedad> misDeseos(Long usuarioId) {
+  public List<Propiedad> misDeseos(Long usuarioId)
+  {
 
     exigirInquilino(usuarioId);
 
     List<Propiedad> lista = new ArrayList<>();
-    for (Deseo deseo : deseoRepository.findByInquilinoIdOrderByIdDesc(usuarioId)) {
+    for (Deseo deseo : deseoRepository.findByInquilinoIdOrderByIdDesc(usuarioId))
+    {
       lista.add(deseo.getPropiedad());
     }
     return lista;
 
   }
 
-  public boolean estaGuardado(Long usuarioId, Long propiedadId) {
+  public boolean estaGuardado(Long usuarioId, Long propiedadId)
+  {
 
-    if (usuarioId == null) {
+    if (usuarioId == null)
+    {
       return false;
     }
     return deseoRepository.findByInquilinoIdAndPropiedadId(usuarioId, propiedadId).isPresent();
 
   }
 
-  private Usuario exigirInquilino(Long usuarioId) {
-    Usuario usuario = usuarioRepository.findById(usuarioId).orElse(null);
-    if (usuario == null || !"INQUILINO".equals(usuario.getRol())) {
+  private Usuario exigirInquilino(Long usuarioId)
+  {
+    var usuario = usuarioRepository.findById(usuarioId).orElse(null);
+    if (usuario == null || !"INQUILINO".equals(usuario.getRol()))
+    {
       throw new SecurityException("Solo los inquilinos tienen lista de deseos.");
     }
     return usuario;

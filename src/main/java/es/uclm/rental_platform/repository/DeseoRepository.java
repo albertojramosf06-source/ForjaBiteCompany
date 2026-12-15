@@ -9,7 +9,8 @@ import java.util.List;
 import java.util.Optional;
 
 //Añadido nuevo para #64
-public interface DeseoRepository extends JpaRepository<Deseo, Long> {
+public interface DeseoRepository extends JpaRepository<Deseo, Long>
+{
 
   List<Deseo> findByInquilinoIdOrderByIdDesc(Long inquilinoId);
 

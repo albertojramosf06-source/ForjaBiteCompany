@@ -14,7 +14,8 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "propiedades")
-public class Propiedad {
+public class Propiedad
+{
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
@@ -41,10 +42,14 @@ public class Propiedad {
   @Column(nullable = false)
   private String modalidad;
 
-  protected Propiedad() {}
+  protected Propiedad()
+  {
+    // Constructor requerido por JPA.
+  }
 
   public Propiedad(Usuario propietario, String titulo, String ubicacion, String descripcion,
-          BigDecimal precio, String tipo, String modalidad) {
+          BigDecimal precio, String tipo, String modalidad)
+  {
     this.propietario = propietario;
     this.titulo = titulo;
     this.ubicacion = ubicacion;
@@ -54,28 +59,36 @@ public class Propiedad {
     this.modalidad = modalidad;
   }
 
-  public Long getId() {
+  public Long getId()
+  {
     return id;
   }
-  public Usuario getPropietario() {
+  public Usuario getPropietario()
+  {
     return propietario;
   }
-  public String getTitulo() {
+  public String getTitulo()
+  {
     return titulo;
   }
-  public String getUbicacion() {
+  public String getUbicacion()
+  {
     return ubicacion;
   }
-  public String getDescripcion() {
+  public String getDescripcion()
+  {
     return descripcion;
   }
-  public BigDecimal getPrecio() {
+  public BigDecimal getPrecio()
+  {
     return precio;
   }
-  public String getTipo() {
+  public String getTipo()
+  {
     return tipo;
   }
-  public String getModalidad() {
+  public String getModalidad()
+  {
     return modalidad;
   }
 }

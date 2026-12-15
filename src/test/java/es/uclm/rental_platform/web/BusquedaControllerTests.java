@@ -27,7 +27,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 // Buscador de la portada (#4), sin iniciar sesión.
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:busqueda_web_test;DB_CLOSE_ON_EXIT=FALSE")
-class BusquedaControllerTests {
+class BusquedaControllerTests
+{
   @Autowired private WebApplicationContext contexto;
   @Autowired private PropiedadRepository propiedades;
   @Autowired private ReservaRepository reservas;
@@ -37,7 +38,8 @@ class BusquedaControllerTests {
   private Propiedad casa;
 
   @BeforeEach
-  void preparar() {
+  void preparar()
+  {
     web = MockMvcBuilders.webAppContextSetup(contexto).build();
     reservas.deleteAll();
     propiedades.deleteAll();
@@ -50,12 +52,14 @@ class BusquedaControllerTests {
         "Con vistas", new BigDecimal("30.00"), "HABITACION", "CONFIRMACION"));
   }
 
-  private static String dia(int dias) {
+  private static String dia(int dias)
+  {
     return LocalDate.now().plusDays(dias).toString();
   }
 
   @Test
-  void testPortadaMuestraElBuscadorYTodasLasOfertas() throws Exception {
+  void testPortadaMuestraElBuscadorYTodasLasOfertas() throws Exception
+  {
     web.perform(get("/"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("role=\"search\"")))
@@ -65,7 +69,8 @@ class BusquedaControllerTests {
   }
 
   @Test
-  void testBuscarMuestraSoloLasCoincidenciasYConservaLosCriterios() throws Exception {
+  void testBuscarMuestraSoloLasCoincidenciasYConservaLosCriterios() throws Exception
+  {
     web.perform(get("/").param("destino", "toledo").param("tipo", "VIVIENDA")
             .param("entrada", dia(5)).param("salida", dia(7)))
         .andExpect(status().isOk())
@@ -80,11 +85,13 @@ class BusquedaControllerTests {
   }
 
   @Test
-  void testSinAlojamientosLibresLaRespuestaSigueSiendoValida() throws Exception {
+  void testSinAlojamientosLibresLaRespuestaSigueSiendoValida() throws Exception
+  {
     Usuario inquilino = servicio.registrarUsuario("ana@example.com", "Ana", "García",
         "DNI", "ES", "12345678Z", "secreta123");
     reservas.save(new Reserva(inquilino, casa, LocalDate.now().plusDays(5), LocalDate.now().plusDays(9),
-        new BigDecimal("302.00"), "CONFIRMADA", new Pago("PAYPAL"))); // #63
+        // #63
+        new BigDecimal("302.00"), "CONFIRMADA", new Pago("PAYPAL")));
     web.perform(get("/").param("destino", "Toledo").param("entrada", dia(6)).param("salida", dia(8)))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("No hay alojamientos disponibles con esos criterios.")))
@@ -92,7 +99,8 @@ class BusquedaControllerTests {
   }
 
   @Test
-  void testFechasIncorrectasMuestranElErrorYElCatalogo() throws Exception {
+  void testFechasIncorrectasMuestranElErrorYElCatalogo() throws Exception
+  {
     web.perform(get("/").param("entrada", dia(7)).param("salida", dia(5)))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("La fecha de salida debe ser posterior a la de entrada.")))

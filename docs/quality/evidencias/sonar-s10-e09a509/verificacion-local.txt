@@ -1,0 +1,7 @@
+Java 17 - mvnw.cmd -o clean verify
+[INFO] Tests run: 163, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-15T23:49:57+01:00
+{'type': 'BRANCH', 'missed': '5', 'covered': '179'}
+{'type': 'LINE', 'missed': '13', 'covered': '504'}
+Comprobacion adicional fuera de la suite: error de integridad del propietario OK.

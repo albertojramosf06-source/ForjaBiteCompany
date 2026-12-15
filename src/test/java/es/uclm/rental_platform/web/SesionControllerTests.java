@@ -17,7 +17,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 //Añadido nuevo para #12
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:sesion_web_test;DB_CLOSE_ON_EXIT=FALSE")
-class SesionControllerTests {
+class SesionControllerTests
+{
 
   private static final String CONTRASENA = "secreta123";
 
@@ -27,13 +28,15 @@ class SesionControllerTests {
   private MockMvc mockMvc;
 
   @BeforeEach
-  void preparar() {
+  void preparar()
+  {
     usuarioRepository.deleteAll();
     mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
   }
 
   @Test
-  void testMostrarFormularioDeInicioSesion() throws Exception {
+  void testMostrarFormularioDeInicioSesion() throws Exception
+  {
     mockMvc.perform(get("/iniciar-sesion"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("action=\"/iniciar-sesion\"")))
@@ -41,14 +44,16 @@ class SesionControllerTests {
   }
 
   @Test
-  void testInicioEnlazaAlInicioDeSesion() throws Exception {
+  void testInicioEnlazaAlInicioDeSesion() throws Exception
+  {
     mockMvc.perform(get("/"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("href=\"/iniciar-sesion\"")));
   }
 
   @Test
-  void testIniciarSesionCorrectaGuardaUsuarioYRolEnLaSesion() throws Exception {
+  void testIniciarSesionCorrectaGuardaUsuarioYRolEnLaSesion() throws Exception
+  {
     usuarioService.registrarPropietario("pedro@example.com", "Pedro", "Sánchez", "DNI", "ES", "12345678Z", CONTRASENA);
 
     var resultado = mockMvc.perform(post("/iniciar-sesion")
@@ -63,7 +68,8 @@ class SesionControllerTests {
   }
 
   @Test
-  void testRechazarContrasenaIncorrectaYConservarEmail() throws Exception {
+  void testRechazarContrasenaIncorrectaYConservarEmail() throws Exception
+  {
     usuarioService.registrarUsuario("ana@example.com", "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA);
 
     mockMvc.perform(post("/iniciar-sesion").param("email", "ana@example.com").param("contrasena", "otraContrasena"))
@@ -74,7 +80,8 @@ class SesionControllerTests {
   }
 
   @Test
-  void testRechazarUsuarioNoRegistrado() throws Exception {
+  void testRechazarUsuarioNoRegistrado() throws Exception
+  {
     mockMvc.perform(post("/iniciar-sesion").param("email", "nadie@example.com").param("contrasena", CONTRASENA))
         .andExpect(status().isOk())
         .andExpect(model().attribute("error", "El email o la contraseña no son correctos."))

@@ -20,7 +20,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 //Añadido nuevo para #60
 @Controller
-public class ReservaController {
+public class ReservaController
+{
 
   private static final Logger LOG = LoggerFactory.getLogger(ReservaController.class);
 
@@ -32,7 +33,8 @@ public class ReservaController {
 
   private final ReservaService reservaService;
 
-  public ReservaController(ReservaService reservaService) {
+  public ReservaController(ReservaService reservaService)
+  {
     this.reservaService = reservaService;
   }
 
@@ -42,19 +44,27 @@ public class ReservaController {
              @RequestParam(defaultValue = "") String entrada,
              @RequestParam(defaultValue = "") String salida,
              @RequestParam(defaultValue = "") String metodoPago,
-             RedirectAttributes redirectAttributes) {
+             RedirectAttributes redirectAttributes)
+  {
 
-    if (usuarioId == null) {
+    if (usuarioId == null)
+    {
       return LOGIN;
     }
-    try {
-      Reserva reserva = reservaService.reservar(usuarioId, id, entrada, salida, metodoPago);
-      if ("CONFIRMADA".equals(reserva.getEstado())) {
+    try
+    {
+      var reserva = reservaService.reservar(usuarioId, id, entrada, salida, metodoPago);
+      if ("CONFIRMADA".equals(reserva.getEstado()))
+      {
         redirectAttributes.addFlashAttribute(EXITO, "Tu reserva está confirmada.");
-      } else {
+      }
+      else
+      {
         redirectAttributes.addFlashAttribute(EXITO, "Solicitud enviada. Falta que el propietario la confirme.");
       }
-    } catch (IllegalArgumentException exception) {
+    }
+    catch (IllegalArgumentException exception)
+    {
       LOG.debug(RECHAZO_VALIDACION, exception);
       //Se guardan las fechas para que no tenga que ponerlas otra vez
       redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
@@ -68,8 +78,10 @@ public class ReservaController {
 
   //Añadido nuevo para #61
   @GetMapping("/reservas/solicitudes")
-  public String mostrarSolicitudes(@SessionAttribute(required = false) Long usuarioId, Model model) {
-    if (usuarioId == null) {
+  public String mostrarSolicitudes(@SessionAttribute(required = false) Long usuarioId, Model model)
+  {
+    if (usuarioId == null)
+    {
       return LOGIN;
     }
     model.addAttribute("solicitudes", reservaService.solicitudesPendientes(usuarioId));
@@ -79,14 +91,19 @@ public class ReservaController {
   //Añadido nuevo para #61
   @PostMapping("/reservas/{id}/confirmar")
   public String confirmar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
-              RedirectAttributes redirectAttributes) {
-    if (usuarioId == null) {
+              RedirectAttributes redirectAttributes)
+  {
+    if (usuarioId == null)
+    {
       return LOGIN;
     }
-    try {
+    try
+    {
       reservaService.confirmar(usuarioId, id);
       redirectAttributes.addFlashAttribute(EXITO, "Reserva confirmada.");
-    } catch (IllegalArgumentException exception) {
+    }
+    catch (IllegalArgumentException exception)
+    {
       LOG.debug(RECHAZO_VALIDACION, exception);
       redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
     }
@@ -96,15 +113,20 @@ public class ReservaController {
   //Añadido nuevo para #61
   @PostMapping("/reservas/{id}/rechazar")
   public String rechazar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
-             RedirectAttributes redirectAttributes) {
-    if (usuarioId == null) {
+             RedirectAttributes redirectAttributes)
+  {
+    if (usuarioId == null)
+    {
       return LOGIN;
     }
-    try {
+    try
+    {
       reservaService.rechazar(usuarioId, id);
       redirectAttributes.addFlashAttribute(EXITO,
           "Solicitud rechazada. Se ha devuelto el dinero y las fechas vuelven a estar libres.");
-    } catch (IllegalArgumentException exception) {
+    }
+    catch (IllegalArgumentException exception)
+    {
       LOG.debug(RECHAZO_VALIDACION, exception);
       redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
     }
@@ -113,8 +135,10 @@ public class ReservaController {
 
     //Añadido nuevo para #62
   @GetMapping("/reservas")
-  public String mostrarMisReservas(@SessionAttribute(required = false) Long usuarioId, Model model) {
-    if (usuarioId == null) {
+  public String mostrarMisReservas(@SessionAttribute(required = false) Long usuarioId, Model model)
+  {
+    if (usuarioId == null)
+    {
       return LOGIN;
     }
     model.addAttribute("reservas", reservaService.misReservas(usuarioId));
@@ -123,7 +147,8 @@ public class ReservaController {
 
   // Igual que en PropiedadController.
   @ExceptionHandler(SecurityException.class)
-  public ResponseEntity<String> accesoDenegado(SecurityException exception) {
+  public ResponseEntity<String> accesoDenegado(Throwable exception)
+  {
     return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
   }
 }

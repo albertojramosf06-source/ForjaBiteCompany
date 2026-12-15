@@ -13,12 +13,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.time.LocalDate;
 
 @Controller
-public class HomeController {
+public class HomeController
+{
 
   private static final Logger LOG = LoggerFactory.getLogger(HomeController.class);
   private final PropiedadService propiedades;
 
-  public HomeController(PropiedadService propiedades) {
+  public HomeController(PropiedadService propiedades)
+  {
     this.propiedades = propiedades;
   }
 
@@ -27,7 +29,8 @@ public class HomeController {
            @RequestParam(defaultValue = "") String tipo,
            @RequestParam(defaultValue = "") String entrada,
            @RequestParam(defaultValue = "") String salida,
-           Model model) {
+           Model model)
+  {
     // Búsqueda de #4: se conservan los criterios para mostrarlos en el formulario.
     boolean busqueda = !(destino.isBlank() && tipo.isEmpty() && entrada.isBlank() && salida.isBlank());
     model.addAttribute("destino", destino);
@@ -36,9 +39,12 @@ public class HomeController {
     model.addAttribute("salida", salida);
     model.addAttribute("hoy", LocalDate.now());
     model.addAttribute("busqueda", busqueda);
-    try {
+    try
+    {
       model.addAttribute("ofertas", propiedades.buscar(destino, tipo, entrada, salida));
-    } catch (IllegalArgumentException ex) {
+    }
+    catch (IllegalArgumentException ex)
+    {
       LOG.debug("Solicitud rechazada por validacion", ex);
       model.addAttribute("errorBusqueda", ex.getMessage());
       model.addAttribute("busqueda", false);

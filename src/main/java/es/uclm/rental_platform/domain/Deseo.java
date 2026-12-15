@@ -15,7 +15,8 @@ import jakarta.persistence.UniqueConstraint;
 @Entity
 @Table(name = "deseos", uniqueConstraints = @UniqueConstraint(
     name = "uk_deseo", columnNames = {"inquilino_id", "propiedad_id"}))
-public class Deseo {
+public class Deseo
+{
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,26 +30,31 @@ public class Deseo {
   @JoinColumn(name = "propiedad_id", nullable = false)
   private Propiedad propiedad;
 
-  protected Deseo() {
+  protected Deseo()
+  {
     // JPA necesita un constructor sin argumentos para recuperar las entidades.
   }
 
-  public Deseo(Usuario inquilino, Propiedad propiedad) {
+  public Deseo(Usuario inquilino, Propiedad propiedad)
+  {
 
     this.inquilino = inquilino;
     this.propiedad = propiedad;
 
   }
 
-  public Long getId() {
+  public Long getId()
+  {
     return id;
   }
 
-  public Usuario getInquilino() {
+  public Usuario getInquilino()
+  {
     return inquilino;
   }
 
-  public Propiedad getPropiedad() {
+  public Propiedad getPropiedad()
+  {
     return propiedad;
   }
 }

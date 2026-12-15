@@ -2,7 +2,8 @@ package es.uclm.rental_platform.web;
 
 import es.uclm.rental_platform.domain.Propiedad;
 import es.uclm.rental_platform.domain.Reserva;
-import es.uclm.rental_platform.domain.Pago; //Añadido nuevo para #61
+// Añadido nuevo para #61
+import es.uclm.rental_platform.domain.Pago;
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.repository.PropiedadRepository;
 import es.uclm.rental_platform.repository.ReservaRepository;
@@ -23,14 +24,16 @@ import java.time.LocalDate;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue; //Añadido nuevo para #61
+// Añadido nuevo para #61
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 //Añadido nuevo para #60
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:reservas_web_test;DB_CLOSE_ON_EXIT=FALSE")
-class ReservaControllerTests {
+class ReservaControllerTests
+{
 
   private static final String CONTRASENA = "secreta123";
 
@@ -47,7 +50,8 @@ class ReservaControllerTests {
   private Propiedad conSolicitud;
 
   @BeforeEach
-  void preparar() {
+  void preparar()
+  {
     mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
     //Primero las reservas, que si no la base de datos no deja borrar lo demas
     reservaRepository.deleteAll();
@@ -64,7 +68,8 @@ class ReservaControllerTests {
         "Con vistas", new BigDecimal("30.00"), "HABITACION", "CONFIRMACION"));
   }
 
-  private MockHttpSession sesionDe(Usuario usuario) {
+  private MockHttpSession sesionDe(Usuario usuario)
+  {
     MockHttpSession sesion = new MockHttpSession();
     sesion.setAttribute("usuarioId", usuario.getId());
     sesion.setAttribute("nombre", usuario.getNombre());
@@ -72,12 +77,14 @@ class ReservaControllerTests {
     return sesion;
   }
 
-  private String dentroDe(int dias) {
+  private String dentroDe(int dias)
+  {
     return LocalDate.now().plusDays(dias).toString();
   }
 
   @Test
-  void testElFormularioSoloSaleSiEresInquilino() throws Exception {
+  void testElFormularioSoloSaleSiEresInquilino() throws Exception
+  {
     String formulario = "action=\"/propiedades/" + inmediata.getId() + "/reservar\"";
 
     mockMvc.perform(get("/propiedades/{id}", inmediata.getId()).session(sesionDe(inquilino)))
@@ -93,7 +100,8 @@ class ReservaControllerTests {
   }
 
   @Test
-  void testReservarInmediataYVerElMensaje() throws Exception {
+  void testReservarInmediataYVerElMensaje() throws Exception
+  {
     MockHttpSession sesion = sesionDe(inquilino);
 
     mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId()).session(sesion)
@@ -103,21 +111,25 @@ class ReservaControllerTests {
     mockMvc.perform(get("/propiedades/{id}", inmediata.getId()).session(sesion))
         .andExpect(content().string(containsString("Tu reserva está confirmada.")));
 
-    assertEquals(1, reservaRepository.count());
-    assertEquals("CONFIRMADA", reservaRepository.findAll().get(0).getEstado());
+    assertEquals(1, reservaRepository.count(), "La petición debe guardar una única reserva");
+    assertEquals("CONFIRMADA", reservaRepository.findAll().get(0).getEstado(),
+        "La modalidad inmediata confirma la estancia");
   }
 
   @Test
-  void testEnviarSolicitudSiHaceFaltaConfirmacion() throws Exception {
+  void testEnviarSolicitudSiHaceFaltaConfirmacion() throws Exception
+  {
     mockMvc.perform(post("/propiedades/{id}/reservar", conSolicitud.getId()).session(sesionDe(inquilino))
             .param("entrada", dentroDe(10)).param("salida", dentroDe(12)).param("metodoPago", "PAYPAL"))
         .andExpect(flash().attribute("exito", "Solicitud enviada. Falta que el propietario la confirme."));
 
-    assertEquals("PENDIENTE", reservaRepository.findAll().get(0).getEstado());
+    assertEquals("PENDIENTE", reservaRepository.findAll().get(0).getEstado(),
+        "La modalidad con solicitud queda pendiente");
   }
 
   @Test
-  void testSiHayErrorSeVeYNoSePierdenLasFechas() throws Exception {
+  void testSiHayErrorSeVeYNoSePierdenLasFechas() throws Exception
+  {
     MockHttpSession sesion = sesionDe(inquilino);
 
     mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId()).session(sesion)
@@ -128,11 +140,12 @@ class ReservaControllerTests {
         .andExpect(content().string(containsString("value=\"" + dentroDe(12) + "\"")))
         .andExpect(content().string(containsString("value=\"" + dentroDe(10) + "\"")));
 
-    assertEquals(0, reservaRepository.count());
+    assertEquals(0, reservaRepository.count(), "Un intento inválido no crea una reserva");
   }
 
   @Test
-  void testSinSesionOSiendoPropietarioNoSePuedeReservar() throws Exception {
+  void testSinSesionOSiendoPropietarioNoSePuedeReservar() throws Exception
+  {
     mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId())
             .param("entrada", dentroDe(10)).param("salida", dentroDe(12)).param("metodoPago", "PAYPAL"))
         .andExpect(redirectedUrl("/iniciar-sesion"));
@@ -140,11 +153,12 @@ class ReservaControllerTests {
             .param("entrada", dentroDe(10)).param("salida", dentroDe(12)).param("metodoPago", "PAYPAL"))
         .andExpect(status().isForbidden());
 
-    assertEquals(0, reservaRepository.count());
+    assertEquals(0, reservaRepository.count(), "Se debe impedir la reserva sin autorización");
   }
 
   //Añadido nuevo para #61
-  private Long crearSolicitud() {
+  private Long crearSolicitud()
+  {
     Reserva reserva = reservaRepository.saveAndFlush(new Reserva(inquilino, conSolicitud,
         LocalDate.of(2030, 5, 10), LocalDate.of(2030, 5, 12), new BigDecimal("60.00"), "PENDIENTE",
             new Pago("TARJETA_DEBITO")));
@@ -152,7 +166,8 @@ class ReservaControllerTests {
   }
 
   @Test
-  void testElPropietarioVeLaSolicitudYLaConfirma() throws Exception {
+  void testElPropietarioVeLaSolicitudYLaConfirma() throws Exception
+  {
     MockHttpSession sesion = sesionDe(propietario);
     Long id = crearSolicitud();
 
@@ -171,28 +186,33 @@ class ReservaControllerTests {
         .andExpect(content().string(containsString("Reserva confirmada.")))
         .andExpect(content().string(containsString("No tienes solicitudes pendientes.")));
 
-    assertEquals("CONFIRMADA", reservaRepository.findById(id).orElseThrow().getEstado());
+    assertEquals("CONFIRMADA", reservaRepository.findById(id).orElseThrow().getEstado(),
+        "La respuesta del propietario confirma la reserva");
   }
 
   @Test
-  void testRechazarSolicitudYAvisarSiYaEstabaContestada() throws Exception {
+  void testRechazarSolicitudYAvisarSiYaEstabaContestada() throws Exception
+  {
     MockHttpSession sesion = sesionDe(propietario);
     Long id = crearSolicitud();
 
     mockMvc.perform(post("/reservas/{id}/rechazar", id).session(sesion))
         .andExpect(flash().attribute("exito",
             "Solicitud rechazada. Se ha devuelto el dinero y las fechas vuelven a estar libres."));
-    assertEquals("RECHAZADA", reservaRepository.findById(id).orElseThrow().getEstado());
+    assertEquals("RECHAZADA", reservaRepository.findById(id).orElseThrow().getEstado(),
+        "La respuesta negativa queda guardada");
 
     mockMvc.perform(post("/reservas/{id}/rechazar", id).session(sesion))
         .andExpect(flash().attribute("error", "Esa solicitud ya estaba contestada."));
     mockMvc.perform(post("/reservas/{id}/confirmar", id).session(sesion))
         .andExpect(flash().attribute("error", "Esa solicitud ya estaba contestada."));
-    assertEquals("RECHAZADA", reservaRepository.findById(id).orElseThrow().getEstado());
+    assertEquals("RECHAZADA", reservaRepository.findById(id).orElseThrow().getEstado(),
+        "Una segunda respuesta no revierte el rechazo");
   }
 
   @Test
-  void testLasSolicitudesSonSoloParaElPropietario() throws Exception {
+  void testLasSolicitudesSonSoloParaElPropietario() throws Exception
+  {
     Long id = crearSolicitud();
 
     mockMvc.perform(get("/reservas/solicitudes")).andExpect(redirectedUrl("/iniciar-sesion"));
@@ -204,30 +224,37 @@ class ReservaControllerTests {
     mockMvc.perform(get("/").session(sesionDe(inquilino)))
         .andExpect(content().string(not(containsString("/reservas/solicitudes"))));
 
-    assertEquals("PENDIENTE", reservaRepository.findById(id).orElseThrow().getEstado());
+    assertEquals("PENDIENTE", reservaRepository.findById(id).orElseThrow().getEstado(),
+        "Un tercero no puede modificar la solicitud");
   }
 
   //Se piden por la web y no con new Reserva para que siga valiendo cuando la reserva lleve el pago (#63)
-  private void pedir(int entrada, int salida) throws Exception {
+  private void pedir(int entrada, int salida) throws Exception
+  {
     mockMvc.perform(post("/propiedades/{id}/reservar", conSolicitud.getId()).session(sesionDe(inquilino))
             .param("entrada", dentroDe(entrada)).param("salida", dentroDe(salida)).param("metodoPago", "PAYPAL"))
         .andExpect(flash().attribute("exito", "Solicitud enviada. Falta que el propietario la confirme."));
   }
 
   @Test
-  void testLasSolicitudesSalenEnTablaYLaQueEntraAntesPrimero() throws Exception {
+  void testLasSolicitudesSalenEnTablaYLaQueEntraAntesPrimero() throws Exception
+  {
     MockHttpSession sesion = sesionDe(propietario);
     pedir(20, 25);
     pedir(4, 6);
 
     String html = mockMvc.perform(get("/reservas/solicitudes").session(sesion))
-        .andExpect(content().string(containsString("<td class=\"numero\">2</td>"))) //las noches
+        // las noches
+        .andExpect(content().string(containsString("<td class=\"numero\">2</td>")))
         .andExpect(content().string(containsString("<td class=\"numero\">5</td>")))
-        .andExpect(content().string(containsString("<span>4</span>"))) //los dias que faltan
+        // los dias que faltan
+        .andExpect(content().string(containsString("<span>4</span>")))
         .andExpect(content().string(containsString("<span>20</span>")))
-        .andExpect(content().string(not(containsString("Contesta pronto")))) //faltan 4 dias, todavia no corre prisa
+        // faltan 4 dias, todavia no corre prisa
+        .andExpect(content().string(not(containsString("Contesta pronto"))))
         .andReturn().getResponse().getContentAsString();
-    assertTrue(html.indexOf("<span>4</span>") < html.indexOf("<span>20</span>"));
+    assertTrue(html.indexOf("<span>4</span>") < html.indexOf("<span>20</span>"),
+        "Las fechas deben mostrarse en el orden previsto");
 
     pedir(3, 4);
     mockMvc.perform(get("/reservas/solicitudes").session(sesion))
@@ -236,7 +263,8 @@ class ReservaControllerTests {
 
     //Añadido nuevo para #62
   @Test
-  void testMisReservasMuestraCadaEstadoConSuTexto() throws Exception {
+  void testMisReservasMuestraCadaEstadoConSuTexto() throws Exception
+  {
     MockHttpSession sesion = sesionDe(inquilino);
 
     mockMvc.perform(post("/propiedades/{id}/reservar", conSolicitud.getId())
@@ -269,7 +297,8 @@ class ReservaControllerTests {
   }
 
   @Test
-  void testMisReservasVaciasYSinPermiso() throws Exception {
+  void testMisReservasVaciasYSinPermiso() throws Exception
+  {
     mockMvc.perform(get("/reservas").session(sesionDe(inquilino)))
         .andExpect(content().string(containsString("Todavía no tienes reservas.")));
 
@@ -281,7 +310,8 @@ class ReservaControllerTests {
   }
 
   @Test
-  void testElPagoSeVeEnMisReservasYSeDevuelveAlRechazar() throws Exception {
+  void testElPagoSeVeEnMisReservasYSeDevuelveAlRechazar() throws Exception
+  {
     MockHttpSession sesion = sesionDe(inquilino);
     Long id = crearSolicitud();
 
@@ -296,7 +326,8 @@ class ReservaControllerTests {
   }
 
   @Test
-  void testMostrarLosTresMetodosDePagoSimulado() throws Exception {
+  void testMostrarLosTresMetodosDePagoSimulado() throws Exception
+  {
     mockMvc.perform(get("/propiedades/{id}", inmediata.getId()).session(sesionDe(inquilino)))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("name=\"metodoPago\"")))
@@ -307,7 +338,8 @@ class ReservaControllerTests {
   }
 
   @Test
-  void testSinFormaDePagoNoSeReservaYSeConservanLasFechas() throws Exception {
+  void testSinFormaDePagoNoSeReservaYSeConservanLasFechas() throws Exception
+  {
     MockHttpSession sesion = sesionDe(inquilino);
 
     mockMvc.perform(post("/propiedades/{id}/reservar", inmediata.getId()).session(sesion)
@@ -317,7 +349,7 @@ class ReservaControllerTests {
         .andExpect(content().string(containsString("Elige cómo quieres pagar.")))
         .andExpect(content().string(containsString("value=\"" + dentroDe(10) + "\"")));
 
-    assertEquals(0, reservaRepository.count());
+    assertEquals(0, reservaRepository.count(), "Una petición fallida no debe guardar reservas");
   }
 
 }

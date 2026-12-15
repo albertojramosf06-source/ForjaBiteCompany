@@ -26,7 +26,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 //Añadido nuevo para #64
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:deseos_web_test;DB_CLOSE_ON_EXIT=FALSE")
-class DeseoControllerTests {
+class DeseoControllerTests
+{
 
   private static final String CONTRASENA = "secreta123";
 
@@ -42,7 +43,8 @@ class DeseoControllerTests {
   private Propiedad casa;
 
   @BeforeEach
-  void preparar() {
+  void preparar()
+  {
     mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
     deseoRepository.deleteAll();
     propiedadRepository.deleteAll();
@@ -56,7 +58,8 @@ class DeseoControllerTests {
         "Junto al puente", new BigDecimal("75.50"), "VIVIENDA", "INMEDIATA"));
   }
 
-  private MockHttpSession sesionDe(Usuario usuario) {
+  private MockHttpSession sesionDe(Usuario usuario)
+  {
     MockHttpSession sesion = new MockHttpSession();
     sesion.setAttribute("usuarioId", usuario.getId());
     sesion.setAttribute("nombre", usuario.getNombre());
@@ -65,7 +68,8 @@ class DeseoControllerTests {
   }
 
   @Test
-  void testGuardarVerEnLaListaYQuitar() throws Exception {
+  void testGuardarVerEnLaListaYQuitar() throws Exception
+  {
     MockHttpSession sesion = sesionDe(inquilino);
 
     mockMvc.perform(get("/deseos").session(sesion))
@@ -84,28 +88,32 @@ class DeseoControllerTests {
 
     mockMvc.perform(post("/propiedades/{id}/quitar-deseo", casa.getId()).session(sesion))
         .andExpect(redirectedUrl("/propiedades/" + casa.getId()));
-    assertEquals(0, deseoRepository.count());
+    assertEquals(0, deseoRepository.count(), "El alojamiento debe desaparecer de favoritos");
   }
 
   @Test
-  void testNoSeGuardaDosVecesNiFallaAlQuitarDosVeces() throws Exception {
+  void testNoSeGuardaDosVecesNiFallaAlQuitarDosVeces() throws Exception
+  {
     MockHttpSession sesion = sesionDe(inquilino);
 
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++)
+    {
       mockMvc.perform(post("/propiedades/{id}/guardar-deseo", casa.getId()).session(sesion))
           .andExpect(status().is3xxRedirection());
     }
-    assertEquals(1, deseoRepository.count());
+    assertEquals(1, deseoRepository.count(), "Guardar dos veces no duplica el favorito");
 
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++)
+    {
       mockMvc.perform(post("/propiedades/{id}/quitar-deseo", casa.getId()).session(sesion))
           .andExpect(status().is3xxRedirection());
     }
-    assertEquals(0, deseoRepository.count());
+    assertEquals(0, deseoRepository.count(), "Quitar dos veces deja la lista vacía");
   }
 
   @Test
-  void testCadaInquilinoTieneSuLista() throws Exception {
+  void testCadaInquilinoTieneSuLista() throws Exception
+  {
     Usuario otro = usuarioService.registrarUsuario("luis@example.com", "Luis", "Gil", "DNI", "ES", "00000000T",
         CONTRASENA);
     mockMvc.perform(post("/propiedades/{id}/guardar-deseo", casa.getId()).session(sesionDe(inquilino)))
@@ -120,7 +128,8 @@ class DeseoControllerTests {
   }
 
   @Test
-  void testHaceFaltaSerInquilino() throws Exception {
+  void testHaceFaltaSerInquilino() throws Exception
+  {
     mockMvc.perform(get("/deseos")).andExpect(redirectedUrl("/iniciar-sesion"));
     mockMvc.perform(post("/propiedades/{id}/guardar-deseo", casa.getId())).andExpect(redirectedUrl("/iniciar-sesion"));
     mockMvc.perform(post("/propiedades/{id}/quitar-deseo", casa.getId())).andExpect(redirectedUrl("/iniciar-sesion"));
@@ -130,14 +139,15 @@ class DeseoControllerTests {
     mockMvc.perform(get("/propiedades/{id}", casa.getId()))
         .andExpect(content().string(not(containsString("Guardar en mi lista"))));
 
-    assertEquals(0, deseoRepository.count());
+    assertEquals(0, deseoRepository.count(), "Solo un inquilino puede guardar favoritos");
   }
 
   @Test
-  void testNoSePuedeGuardarUnAlojamientoQueNoExiste() throws Exception {
+  void testNoSePuedeGuardarUnAlojamientoQueNoExiste() throws Exception
+  {
     mockMvc.perform(post("/propiedades/99999/guardar-deseo").session(sesionDe(inquilino)))
         .andExpect(flash().attribute("error", "Ese alojamiento ya no existe."));
-    assertEquals(0, deseoRepository.count());
+    assertEquals(0, deseoRepository.count(), "Un alojamiento inexistente no se guarda");
   }
 
 }
