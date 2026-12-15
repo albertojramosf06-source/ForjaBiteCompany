@@ -684,3 +684,20 @@ Pendiente de revisión por otro integrante e integración en main.
 - Cuatro pruebas nuevas.
 
 **Verificación humana:** he pasado `.\mvnw.cmd clean verify` con 113 pruebas correctas, 0 fallos y BUILD SUCCESS. En el navegador puse un email repetido y un DNI incorrecto: salieron los dos errores a la vez y se conservó lo escrito, menos la contraseña.
+
+**Pendiente:** ver en el navegador el arreglo y los dos botones, que de momento están comprobados con las pruebas automáticas.
+
+## 15/12/2026 — Alberto — Buscar alojamientos (#4)
+
+**Herramienta:** Claude (Claude Code), con acceso al repositorio. No pudo ejecutar Maven en su entorno porque Maven Central estaba bloqueado.
+
+**En qué ayudó la IA:** leyó la issue, el código de `main` (#5, #14, #59 y #60) y propuso el plan. Programó la búsqueda en `PropiedadService`, `PropiedadRepository`, `HomeController` y la portada, y las 26 pruebas nuevas. También redactó este registro, el apartado del TEST_PLAN y el del README.
+
+**Decisiones humanas:** Alberto aprobó el plan y estas decisiones: reutilizar las reglas de fechas y la comprobación de ocupación de la reserva (#60) en lugar de duplicarlas; no crear periodos de disponibilidad porque ninguna issue los define, y dejarlo como limitación; y entregarlo en una sola PR.
+
+**Revisión:** al revisar, se detectó que el desplegable usaba los textos «Vivienda completa» y «Habitación individual». Con ellos, una prueba existente de `PropiedadControllerTests` habría pasado siempre. Se cambiaron por «Viviendas» y «Habitaciones». La primera propuesta de defecto deliberado, renombrar el método del repositorio, no compilaba porque `ReservaRepositoryTests` lo usa por su nombre. Se sustituyó por desplazar las fechas en `estaLibre`.
+
+**Verificación:** 15/12/2026, en el equipo de Alberto: `.\mvnw.cmd clean verify` con 126 pruebas, 0 fallos, 0 errores, BUILD SUCCESS en 25,5 s. Con el defecto deliberado del TEST_PLAN fallan las 3 pruebas de límite (2 fallos y 1 error); restaurado el código, 126 en verde. Tras integrar `main` con #61: 135 pruebas, 0 fallos, BUILD SUCCESS en 25,2 s. Tras la revisión de Jorge (cambios solicitados en #72): pruebas adaptadas al pago de #63, README actualizado y `main` integrada con #63, #64 y #65; 150 pruebas, 0 fallos, BUILD SUCCESS en 36,9 s.
+
+**Pendiente:** revisión de otro integrante e integración.
+

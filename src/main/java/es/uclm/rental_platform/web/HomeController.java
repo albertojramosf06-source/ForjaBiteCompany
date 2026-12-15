@@ -4,6 +4,9 @@ import es.uclm.rental_platform.service.PropiedadService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.time.LocalDate;
 
 @Controller
 public class HomeController {
@@ -14,8 +17,26 @@ public class HomeController {
     }
 
     @GetMapping("/")
-    public String home(Model model) {
-        model.addAttribute("ofertas", propiedades.listar());
+    public String home(@RequestParam(defaultValue = "") String destino,
+                       @RequestParam(defaultValue = "") String tipo,
+                       @RequestParam(defaultValue = "") String entrada,
+                       @RequestParam(defaultValue = "") String salida,
+                       Model model) {
+        // Búsqueda de #4: se conservan los criterios para mostrarlos en el formulario.
+        boolean busqueda = !(destino.isBlank() && tipo.isEmpty() && entrada.isBlank() && salida.isBlank());
+        model.addAttribute("destino", destino);
+        model.addAttribute("tipo", tipo);
+        model.addAttribute("entrada", entrada);
+        model.addAttribute("salida", salida);
+        model.addAttribute("hoy", LocalDate.now());
+        model.addAttribute("busqueda", busqueda);
+        try {
+            model.addAttribute("ofertas", propiedades.buscar(destino, tipo, entrada, salida));
+        } catch (IllegalArgumentException ex) {
+            model.addAttribute("errorBusqueda", ex.getMessage());
+            model.addAttribute("busqueda", false);
+            model.addAttribute("ofertas", propiedades.listar());
+        }
         return "home";
     }
 }

@@ -8,6 +8,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,14 +16,48 @@ import java.util.Optional;
 public class PropiedadService {
     private final UsuarioRepository usuarios;
     private final PropiedadRepository propiedades;
+    private final ReservaService reservas;
 
-    public PropiedadService(UsuarioRepository usuarios, PropiedadRepository propiedades) {
+    public PropiedadService(UsuarioRepository usuarios, PropiedadRepository propiedades, ReservaService reservas) {
         this.usuarios = usuarios;
         this.propiedades = propiedades;
+        this.reservas = reservas;
     }
 
     public List<Propiedad> listar() {
         return propiedades.findAll(Sort.by("id").descending());
+    }
+
+    /**
+     * Búsqueda de alojamientos (#4). Todos los criterios son opcionales.
+     * Las fechas se validan con las mismas reglas que la reserva (#60) y un alojamiento
+     * solo aparece si está libre durante todo el periodo, según ReservaService.estaLibre.
+     */
+    public List<Propiedad> buscar(String destino, String tipo, String entrada, String salida) {
+        String lugar = destino.strip();
+        if (!tipo.isEmpty() && !"VIVIENDA".equals(tipo) && !"HABITACION".equals(tipo)) {
+            throw new IllegalArgumentException("Selecciona un tipo de alojamiento.");
+        }
+        boolean conFechas = !entrada.isBlank() || !salida.isBlank();
+        LocalDate fechaEntrada = null;
+        LocalDate fechaSalida = null;
+        if (conFechas) {
+            fechaEntrada = reservas.leerFecha(entrada);
+            fechaSalida = reservas.leerFecha(salida);
+            reservas.comprobarFechas(fechaEntrada, fechaSalida);
+        }
+
+        List<Propiedad> encontradas = tipo.isEmpty()
+                ? propiedades.findByUbicacionContainingIgnoreCaseOrderByIdDesc(lugar)
+                : propiedades.findByUbicacionContainingIgnoreCaseAndTipoOrderByIdDesc(lugar, tipo);
+        if (!conFechas) {
+            return encontradas;
+        }
+        LocalDate desde = fechaEntrada;
+        LocalDate hasta = fechaSalida;
+        return encontradas.stream()
+                .filter(propiedad -> reservas.estaLibre(propiedad.getId(), desde, hasta))
+                .toList();
     }
 
     public Optional<Propiedad> buscarPorId(Long id) {

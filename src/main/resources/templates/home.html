@@ -60,8 +60,31 @@
     </section>
     <section id="ofertas">
         <p class="antetitulo">Viviendas y habitaciones</p>
-        <h2>Últimos alojamientos</h2>
-        <p class="ayuda" th:if="${ofertas.isEmpty()}">Aún no hay alojamientos publicados.</p>
+        <!-- Buscador de #4 -->
+        <form class="buscador" method="get" th:action="@{/}" role="search" aria-label="Buscar alojamientos">
+            <div class="mensaje error" role="alert" th:if="${errorBusqueda}" th:text="${errorBusqueda}"></div>
+            <div class="campos-busqueda">
+                <div class="campo"><label for="destino">Destino</label>
+                    <input id="destino" name="destino" type="text" maxlength="100" placeholder="Ciudad o zona" th:value="${destino}"></div>
+                <div class="campo"><label for="tipo">Alojamiento</label>
+                    <select id="tipo" name="tipo">
+                        <option value="">Todos</option>
+                        <option value="VIVIENDA" th:selected="${tipo == 'VIVIENDA'}">Viviendas</option>
+                        <option value="HABITACION" th:selected="${tipo == 'HABITACION'}">Habitaciones</option>
+                    </select></div>
+                <div class="campo"><label for="entrada">Entrada</label>
+                    <input id="entrada" name="entrada" type="date" th:min="${hoy}" th:value="${entrada}"></div>
+                <div class="campo"><label for="salida">Salida</label>
+                    <input id="salida" name="salida" type="date" th:min="${hoy}" th:value="${salida}"></div>
+            </div>
+            <button class="boton">Buscar <span aria-hidden="true">→</span></button>
+            <a class="enlace-limpiar" th:if="${busqueda}" th:href="@{/}">Ver todos</a>
+        </form>
+        <h2 th:text="${busqueda} ? 'Alojamientos encontrados' : 'Últimos alojamientos'">Últimos alojamientos</h2>
+        <p class="ayuda" role="status" th:if="${busqueda and !ofertas.isEmpty()}"
+           th:text="${ofertas.size() == 1 ? '1 alojamiento coincide con tu búsqueda.' : ofertas.size() + ' alojamientos coinciden con tu búsqueda.'}"></p>
+        <p class="ayuda" role="status" th:if="${busqueda and ofertas.isEmpty()}">No hay alojamientos disponibles con esos criterios. Prueba con otras fechas o con otro destino.</p>
+        <p class="ayuda" th:if="${!busqueda and ofertas.isEmpty()}">Aún no hay alojamientos publicados.</p>
         <div class="ofertas">
             <article class="tarjeta" th:each="oferta : ${ofertas}">
                 <p class="antetitulo" th:text="${oferta.tipo == 'VIVIENDA' ? 'Vivienda completa' : 'Habitación individual'}"></p>

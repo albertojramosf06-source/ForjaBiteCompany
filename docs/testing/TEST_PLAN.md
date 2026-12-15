@@ -604,3 +604,31 @@ Comprobación manual: dos solicitudes, del 28 al 31 y del 17 al 19 de diciembre.
 Verificación del 15/12/2026: 113 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS.
 
 Comprobación manual: registro con un email repetido y el DNI 12345678A. Salieron los dos errores a la vez, cada uno debajo de su campo.
+
+- **Pendiente:** volver a mirarlo en el navegador.
+
+## Búsqueda de alojamientos (#4)
+
+Casos de `BusquedaPropiedadesTests` (servicio con H2 aislada) y `BusquedaControllerTests` (MockMvc sin sesión). Las fechas son relativas al día de ejecución para que las pruebas no caduquen. La ocupación reutiliza `ReservaService.estaLibre` (#59 y #60).
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| Sin criterios | Destino, tipo y fechas vacíos | Los mismos alojamientos y en el mismo orden que el catálogo. |
+| Destino | `  taLAVera ` | Solo los de «Talavera de la Reina», sin distinguir mayúsculas ni espacios. |
+| Tipo y combinación | `VIVIENDA`, y `Talavera` + `VIVIENDA` | Solo viviendas; con destino, solo las de ese destino. |
+| Sin coincidencias | `Cuenca` | Lista vacía; en la portada, aviso con HTTP 200 y ninguna ficha. |
+| Tipo desconocido | `CASTILLO` | «Selecciona un tipo de alojamiento.» |
+| Fechas incompletas o incorrectas | Solo entrada, solo salida, salida igual o anterior a la entrada, entrada ayer | Mismos mensajes que la reserva (#60); la portada los muestra con el catálogo completo. |
+| Límite inferior | Entrada hoy, una noche | Se acepta. |
+| Solape con una reserva del día 10 al 14 | Búsquedas 8–11, 13–16, 11–13, 9–15 y 10–14 | El alojamiento reservado no aparece; los demás sí. |
+| **Límite: las fechas solo se tocan** | Búsquedas 14–16 (entrar el día que sale otro) y 8–10 (salir el día que entra otro) | El alojamiento aparece. |
+| Estado de la reserva | Pendiente, confirmada y rechazada | Pendiente y confirmada ocupan; rechazada no. |
+| Fechas con destino y tipo | Vivienda de Talavera reservada | No aparece en las fechas ocupadas y sí en otras. |
+| Portada | Búsqueda por destino, tipo y fechas | Título «Alojamientos encontrados», número de resultados y criterios conservados en el formulario. |
+
+**Defecto deliberado (acuerdo 1 de la retrospectiva S10).** En `ReservaService.estaLibre`, cambiar `salida, entrada` por `salida.plusDays(1), entrada.minusDays(1)`, de modo que tocarse cuente como solape. Resultado (Alberto, 15/12/2026): 126 pruebas, 2 fallos y 1 error, todos en los límites: los dos casos de `incluirAlojamientoCuandoLasFechasSoloSeTocan` y `ReservaServiceTests.sePuedeReservarJustoDespuesDeOtraOEnOtroAlojamiento`, lo que confirma que búsqueda y reserva comparten la regla. Restaurado el código, 126 en verde.
+
+**Limitación.** Las propiedades no tienen periodos de disponibilidad propios; «disponible» significa sin reservas pendientes o confirmadas que coincidan con el periodo.
+
+Verificación del 15/12/2026 (Alberto), sobre `main` con #62: `.\mvnw.cmd clean verify` con 126 pruebas (100 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,5 s. Tras traer `main` con #61 (17:36): 135 pruebas (109 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,2 s. Tras traer `main` con #63, #64 y #65 (18:18), con las reservas de prueba creadas con `new Pago("PAYPAL")`: 150 pruebas, 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 36,9 s.
+
