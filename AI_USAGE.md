@@ -701,3 +701,13 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Pendiente:** revisión de otro integrante e integración.
 
+## 15/12/2026 — Carlos — Pruebas débiles del Plan de Pruebas (#57)
+
+**Uso de IA:** Claude preparó los cambios a partir de la lista de pruebas débiles que ya teníamos en el §7 del TEST_PLAN. Yo los monté en el proyecto y los ejecuté.
+
+**Cambios realizados:**
+- Corregidas las nueve pruebas pendientes. Dos se han dividido porque comprobaban dos cosas.
+- Una prueba nueva: el error de la base de datos al registrar un propietario.
+- No se ha tocado el código de la web.
+
+**Verificación humana:** cambié a propósito el límite de la contraseña de 72 a 73. La prueba de antes no lo detectaba y la corregida sí. Después restauré el código y pasé `.\mvnw.cmd clean verify` con 153 pruebas correctas, 0 fallos y BUILD SUCCESS.
