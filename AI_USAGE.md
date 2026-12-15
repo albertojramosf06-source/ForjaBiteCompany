@@ -744,6 +744,27 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Pendiente:** revisión de otro integrante e integración.
 
+## 15/12/2026 — Diego López Barriocanal — Documentación final (#58)
+
+Intervención humana: Diego ha incorporado los documentos, ejecutado las pruebas, realizado los commits y creado la PR #77.
+
+Uso de IA: ChatGPT como apoyo para revisar el código existente, actualizar la documentación y comprobar su coherencia con las funcionalidades implementadas.
+
+Cambios realizados:
+
+- Actualización del README.
+- Actualización del Plan de Gestión de Configuración.
+- Elaboración de los diagramas de entidades y reservas.
+- Documentación de las decisiones técnicas.
+- Actualización de los enlaces entre documentos.
+- Corrección de la documentación del cierre de sesión tras la revisión de Carlos.
+
+Verificación: ejecución de ".\mvnw.cmd clean verify" con 150 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS. JaCoCo ha analizado 17 clases.
+
+Limitaciones: no se ha modificado código Java ni se ha realizado un nuevo análisis de SonarQube.
+
+Pendiente: revisión humana e integración de la PR #77.
+
 ## 15/12/2026 — Alberto — Planificación y dependencias (#34)
 
 **Herramienta:** Claude (Claude Code), con acceso al repositorio y al GitHub Project.
@@ -765,3 +786,11 @@ Pendiente de revisión por otro integrante e integración en main.
 - No se ha tocado el código de la web.
 
 **Verificación humana:** cambié a propósito el límite de la contraseña de 72 a 73. La prueba de antes no lo detectaba y la corregida sí. Después restauré el código y pasé `.\mvnw.cmd clean verify` con 153 pruebas correctas, 0 fallos y BUILD SUCCESS.
+
+## 16/12/2026 — Alejandro — Sincronización de la PR #77
+
+ChatGPT ha asistido en la revisión y resolución del conflicto de AI_USAGE. Alejandro ha incorporado main a la rama de Diego, conservando las aportaciones de todos los integrantes y el enlace a la planificación.
+
+Verificación humana: `.\mvnw.cmd clean verify`, 153 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS en 46,099 segundos.
+
+No se ha modificado código de producción ni se ha ejecutado un nuevo análisis de SonarQube. La revisión e integración definitiva corresponde al equipo.
