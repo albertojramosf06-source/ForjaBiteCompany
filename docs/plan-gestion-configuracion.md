@@ -68,16 +68,22 @@ la propuesta, pero no aprobar ni integrar sus cambios.
 
 ## Protección de main
 
-En la comprobación del 15/10/2026, GitHub devuelve `protected: false` para main.
-Las reglas anteriores son el acuerdo de trabajo; no están impuestas por una
-protección técnica en este momento. No se declara activada ninguna regla.
+Actualización del 15/12/2026 (#58).
 
-Configuración recomendada para revisar con el propietario: exigir PR y al menos
-una aprobación de otra persona. Su disponibilidad depende del plan y permisos
-del repositorio privado; si no está disponible, documentar la limitación y aplicar
-la política mediante revisión humana. Los checks obligatorios se incorporarán
-cuando haya automatización acordada. Esta tarea no cambia permisos ni reglas
-del repositorio.
+La rama `main` está protegida según la información consultada en GitHub (`protected: true`).
+
+El equipo mantiene las siguientes normas de trabajo:
+
+- No realizar push directo a main.
+- Desarrollar cada tarea en una rama independiente.
+- Integrar los cambios mediante Pull Requests.
+- Obtener la revisión y aprobación de otro integrante.
+- Ejecutar las pruebas antes de integrar.
+- Resolver los conflictos antes del merge.
+
+La integración de los cambios requiere una decisión humana. Los agentes de IA pueden ayudar en el desarrollo y la revisión, pero no aprobar ni integrar sus propios cambios.
+
+Se ha comprobado el estado de protección de main, aunque no se han podido consultar todas las reglas específicas por limitaciones de permisos.
 
 ## Conflictos
 
