@@ -1,5 +1,7 @@
 # Plan de Calidad
 
+> **15/12/2026 · S10.** [Medición de 5e25769 y verificación local de 676f072](evidencias/sonar-s10-5e25769/README.md). El último Gate medido falló con 27 incidencias nuevas, un bug y 39 code smells. El servidor mostró un máximo de cinco code smells. Los valores de S8 y S9 se conservan como históricos. La rama de calidad aún no tiene un resultado de Sonar.
+
 > **Actualización del 14/12/2026.** El [resultado del Hito 3](#97-resultado-del-hito-3)
 > recoge la verificación posterior al mantenimiento. Los apartados iniciales
 > conservan los objetivos y las decisiones de la entrega intermedia.

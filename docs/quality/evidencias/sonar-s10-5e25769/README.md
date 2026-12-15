@@ -35,3 +35,11 @@ Líneas referidas a 5e25769. Una línea puede contener más de una incidencia.
 | UsuarioServiceTests | 5 | Lambdas en assertThrows (108, 110, 116, 118, 359), alcance de #57 |
 
 Después de la intervención se debe volver a ejecutar el análisis con el mismo perfil y comprobar las reglas abiertas. La compilación local no acredita el resultado del Gate.
+
+## Comprobación local de la intervención · 676f072
+
+El correo se valida por segmentos, conservando el límite de 64 caracteres antes de la arroba y de 63 por etiqueta del dominio. Si el total supera 255, el registro omite el patrón y la consulta de duplicados del correo, y mantiene el resto de avisos del formulario. Se agruparon los datos del documento sin cambiar las columnas de JPA. Los tres controladores siguen sirviendo vistas y devuelven un cuerpo de texto con estado 403 para accesos denegados.
+
+[Extracto de Maven](verificacion.txt) del 15/12/2026 en una copia aislada de las fuentes, con Java 17 y H2. Se conservaron las 150 pruebas previas. Los 13 casos de RegistroCorreoTests cubren límites de 254 y 255 caracteres, normalización, formatos inválidos y una entrada muy larga con DNI incorrecto. Total de 163 pruebas sin fallos, errores ni omisiones. JaCoCo registró 475/488 líneas (97,34 %) y 179/184 ramas (97,28 %).
+
+Se comprobó por HTTP el registro de ambos roles, errores simultáneos, publicación, búsqueda y disponibilidad, reservas, pagos y devoluciones simulados, deseos y conservación de los mensajes 403. No se realizó una revisión visual ni un nuevo análisis remoto de esta rama. Las seis incidencias de pruebas de la #57 quedan fuera. Aunque se resolvieran todas las demás, seis code smells superarían el máximo de cinco.

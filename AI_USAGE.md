@@ -701,3 +701,8 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Pendiente:** revisión de otro integrante e integración.
 
+## 15/12/2026 · Jorge Martín Sánchez · Codex · Calidad S10
+
+Jorge pidió conservar el análisis inicial y abordar la calidad de producción en una rama separada, dejando la #57 a su responsable. Codex registró las métricas de Sonar, separó la validación del correo, agrupó los datos del documento, extrajo constantes y concretó las importaciones. Se mantuvo @Controller para conservar Thymeleaf y se usó ResponseEntity solo para los errores de autorización. Se adaptaron los datos de dos clases de pruebas de repositorio al constructor de Usuario sin cambiar sus aserciones.
+
+Codex ejecutó las 163 pruebas en local y comprobó los flujos por HTTP. [Resultados y límites de la verificación](docs/quality/evidencias/sonar-s10-5e25769/README.md). Pendientes la revisión humana y la nueva medición en Sonar.
