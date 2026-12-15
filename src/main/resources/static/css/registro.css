@@ -126,6 +126,10 @@ textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; paddin
 .reservar { margin-top: 24px; padding-top: 24px; border-top: 1px solid #dce1d5; }
 .reservar .ayuda { margin-bottom: 18px; }
 
+/* Añadido nuevo para #61 */
+.boton-secundario { background: transparent; color: var(--verde); border: 1px solid #b7c9b0; }
+.boton-secundario:hover { background: #e6ebdf; }
+
 /* Añadido nuevo para #62 */
 .datos-reserva { color: var(--gris); line-height: 1.7; margin: 0 0 18px; }
 

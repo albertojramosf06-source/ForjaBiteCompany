@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--Añadido nuevo para #61-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitudes de reserva · ForjaBiteCompany</title>
+    <link rel="stylesheet" th:href="@{/css/registro.css}">
+    <link rel="stylesheet" th:href="@{/css/solicitudes.css}">
+</head>
+<body>
+<header th:replace="~{home :: cabecera}"></header>
+<main class="inicio">
+    <a class="enlace-ficha" th:href="@{/}"><span aria-hidden="true">←</span> Volver al inicio</a>
+    <p class="antetitulo">Espacio del propietario</p>
+    <h2>Solicitudes de reserva</h2>
+    <div class="mensaje exito" role="status" th:if="${exito}" th:text="${exito}"></div>
+    <div class="mensaje error" role="alert" th:if="${error}" th:text="${error}"></div>
+    <p class="ayuda" th:if="${solicitudes.isEmpty()}">No tienes solicitudes pendientes.</p>
+    <!--En tabla y no en tarjetas para poder compararlas, la que entra antes sale la primera-->
+    <div class="tabla" th:if="${!solicitudes.isEmpty()}">
+        <p class="ayuda">Arriba salen las que entran antes.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Alojamiento</th>
+                    <th scope="col">Inquilino</th>
+                    <th scope="col">Entrada</th>
+                    <th scope="col">Salida</th>
+                    <th scope="col" class="numero">Noches</th>
+                    <th scope="col" class="numero">Total</th>
+                    <th scope="col">Días que faltan</th>
+                    <th scope="col">Contestar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="reserva : ${solicitudes}">
+                    <td><strong th:text="${reserva.propiedad.titulo}"></strong></td>
+                    <td th:text="${reserva.inquilino.nombre + ' ' + reserva.inquilino.apellidos}"></td>
+                    <td th:text="${#temporals.format(reserva.fechaEntrada, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${#temporals.format(reserva.fechaSalida, 'dd/MM/yyyy')}"></td>
+                    <td class="numero" th:text="${reserva.noches}"></td>
+                    <td class="numero" th:text="${#numbers.formatDecimal(reserva.total, 1, 'POINT', 2, 'COMMA')} + ' €'"></td>
+                    <!--Amarillo para avisar y con texto, por si no se distingue el color-->
+                    <td><span th:text="${reserva.diasQueFaltan}"></span><span class="estado pendiente" th:if="${reserva.diasQueFaltan le 3}">Contesta pronto</span></td>
+                    <td>
+                        <form method="post" th:action="@{/reservas/{id}/confirmar(id=${reserva.id})}"><button>Confirmar</button></form>
+                        <!--Se pregunta antes de rechazar por si le da sin querer-->
+                        <form method="post" th:action="@{/reservas/{id}/rechazar(id=${reserva.id})}"
+                              onsubmit="return confirm('¿Seguro que quieres rechazar esta solicitud?')"><button class="boton-secundario">Rechazar</button></form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer><span>ForjaBiteCompany</span><span>Viviendas y habitaciones · Proyecto universitario</span></footer>
+</body>
+</html>
