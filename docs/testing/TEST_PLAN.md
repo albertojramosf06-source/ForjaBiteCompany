@@ -500,3 +500,15 @@ Casos de `PropiedadControllerTests` con MockMvc y H2 sin iniciar sesión.
 | Catálogo vacío | Portada sin propiedades | HTTP 200, aviso de catálogo vacío y ningún enlace de detalle. |
 | Catálogo con ofertas y consulta por identificador | Vivienda y habitación distintas, una con descripción larga | Enlaces independientes, resumen en portada y ficha del anuncio elegido con descripción completa y sin correo del propietario. |
 | Enlace a un inmueble inexistente | Identificador sin registro en H2 | HTTP 404, mensaje comprensible y enlace al catálogo. |
+
+## Persistencia de reservas (#59)
+
+| Caso | Resultado esperado |
+|---|---|
+| Guardar y recuperar reserva | Se recuperan todos sus datos. |
+| Fechas coincidentes | Se detecta la ocupación. |
+| Entrada el día de salida de otra reserva | Se permite la reserva. |
+| Estados de reserva | Las pendientes y confirmadas ocupan fechas; las rechazadas no. |
+| Consultar reservas | Se recuperan las del inquilino y las pendientes del propietario. |
+
+Verificación del 15/12/2026: 83 pruebas superadas, sin fallos, errores ni omisiones.

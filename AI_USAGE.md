@@ -591,3 +591,16 @@ Jorge eligió preparar una rama separada sobre la #54. Codex añadió enlaces de
 Codex ejecutó `.\mvnw.cmd clean verify` en una copia aislada de la rama. Las 76 pruebas pasaron, incluidas tres nuevas para el listado vacío, la consulta entre dos anuncios y el identificador inexistente. La revisión humana y la verificación de la versión final siguen pendientes.
 
 **15/12/2026.** Al sincronizar la #55 con la #54 (`287fd8b`), Codex repitió la verificación en una copia limpia con 78 pruebas superadas. En otra copia temporal probó el conjunto de funcionalidades del ZIP generado con Claude, manteniendo las cookies de la #54. Pasaron 127 pruebas. Esta última cifra corresponde al ensayo del ZIP y queda fuera del alcance de la #55.
+
+## 15/12/2026 — Diego — Guardar reservas (#59)
+
+**Uso de IA:** se ha utilizado el código base del ZIP compartido por el equipo, generado con Claude, y ChatGPT como apoyo para revisar su integración y los requisitos.
+
+**Cambios realizados:**
+- Creación de la entidad Reserva.
+- Creación de ReservaRepository.
+- Incorporación de cinco pruebas de persistencia y disponibilidad.
+
+**Verificación humana:** Diego ha incorporado los archivos y ejecutado `.\mvnw.cmd clean verify`. Resultado: 83 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS.
+
+**Pendiente:** revisión por otro integrante e integración en main.
