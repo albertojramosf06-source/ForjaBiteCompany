@@ -490,3 +490,13 @@ Para CP-02 y CP-20, comprobar también el JAR con Tomcat. Abrir una sesión limp
 | Permisos | Visitante o inquilino con rol de sesión incoherente | GET y POST redirigen al visitante al inicio de sesión o devuelven 403 al inquilino. Cero altas. |
 | Datos incorrectos | Precio cero, tres decimales, nueve cifras, tipo o modalidad desconocidos | Mensaje específico, título y descripción conservados y cero altas. |
 | Límites | Título vacío, título y ubicación de 101 caracteres, descripción de 1001 | Se rechazan con el mensaje del campo correspondiente. Se aceptan 100, 100 y 1000 respectivamente con precio de 0,01 €. |
+
+## Consulta pública de inmuebles (#14)
+
+Casos de `PropiedadControllerTests` con MockMvc y H2 sin iniciar sesión.
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| Catálogo vacío | Portada sin propiedades | HTTP 200, aviso de catálogo vacío y ningún enlace de detalle. |
+| Catálogo con ofertas y consulta por identificador | Vivienda y habitación distintas, una con descripción larga | Enlaces independientes, resumen en portada y ficha del anuncio elegido con descripción completa y sin correo del propietario. |
+| Enlace a un inmueble inexistente | Identificador sin registro en H2 | HTTP 404, mensaje comprensible y enlace al catálogo. |

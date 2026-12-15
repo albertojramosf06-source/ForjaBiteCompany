@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PropiedadService {
@@ -22,6 +23,10 @@ public class PropiedadService {
 
     public List<Propiedad> listar() {
         return propiedades.findAll(Sort.by("id").descending());
+    }
+
+    public Optional<Propiedad> buscarPorId(Long id) {
+        return propiedades.findById(id);
     }
 
     public Usuario exigirPropietario(Long usuarioId) {
