@@ -125,3 +125,11 @@ textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; paddin
 /* Añadido nuevo para #60 */
 .reservar { margin-top: 24px; padding-top: 24px; border-top: 1px solid #dce1d5; }
 .reservar .ayuda { margin-bottom: 18px; }
+
+/* Añadido nuevo para #62 */
+.datos-reserva { color: var(--gris); line-height: 1.7; margin: 0 0 18px; }
+
+.estado { padding: 6px 12px; border-radius: 18px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+.confirmada { background: #edf6ee; color: #205437; }
+.pendiente { background: #fdf3d3; color: #6b4e00; }
+.rechazada { background: #ececec; color: #4a4a4a; }
