@@ -18,9 +18,10 @@ Las iteraciones son de dos semanas desde el 16/09/2026, como configura el Projec
 | 6 | 25/11 – 08/12 | #11 | Registro de propietarios (PR #39, 02/12) |
 | 7 | 09/12 – 16/12 | #4, #5, #14, #41, #43, #46, #59–#65 | Hitos 2 y 3, publicar y consultar alojamientos, búsqueda, reservas, pagos, lista de deseos, errores por campo y cierre |
 
-En el Project, cada issue tiene la iteración en la que se terminó de verdad. Hay dos desfases respecto a lo planificado:
+En el Project, cada issue tiene la iteración en la que se terminó de verdad. Hay varios desfases respecto a lo planificado:
 
 - **#11 y #12:** Carlos las planificó en la 4 y se terminaron en la 6 y en la 5.
+- **#5, #14 y #4:** planificadas en las iteraciones 5 (#5 y #14) y 6 (#4); las tres se terminaron en la 7.
 - **#61 y #65:** estaban en la 5 porque no existía ninguna iteración posterior. Se han movido a la 7, que es cuando se hicieron.
 
 **Discrepancia de la Iteration 3.** El Plan de Calidad citaba «Oct 14 - Oct 26» y el Project configura 14 días desde el 14/10, es decir, hasta el 27/10. Se toma como válido el Project, que es la herramienta de seguimiento del equipo.
@@ -39,15 +40,15 @@ flowchart LR
     I60 --> I61["#61 Confirmar o rechazar"]
     I60 --> I62["#62 Mis reservas"]
     I60 --> I63["#63 Pago simulado"]
-    I63 --> I61
-    I59 --> I4["#4 Buscar por fechas"]
+    I61 --> I63
+    I60 --> I4["#4 Buscar por fechas"]
     I14 --> I64["#64 Lista de deseos"]
     I10 --> I65["#65 Errores por campo"]
 ```
 
 - El orden **#11 → #12 → #5 → #14 → #4** es el que propuso Carlos en la #34 y se ha respetado.
-- La **#4** se hizo al final porque la disponibilidad por fechas depende de las reservas (#59 y #60). Reutiliza `ReservaService.estaLibre`.
-- La **#63** cambió el constructor de `Reserva`. Las PR que crean reservas en sus pruebas (#72) tuvieron que adaptarse después de integrarla.
+- La **#4** se hizo al final porque la disponibilidad por fechas reutiliza `ReservaService.estaLibre`, que se creó en la **#60**.
+- La **#63** añadió el pago y la devolución al método de rechazo que ya existía en la **#61** (integrada antes), por eso el pago depende de la confirmación. También cambió el constructor de `Reserva`, así que las PR que crean reservas en sus pruebas (#72) tuvieron que adaptarse después de integrarla.
 - Las PR de la iteración 7 que añadían texto al final de `AI_USAGE.md` y `TEST_PLAN.md` chocaron entre sí. Se resolvieron conservando las entradas de todos.
 
 ## Responsables

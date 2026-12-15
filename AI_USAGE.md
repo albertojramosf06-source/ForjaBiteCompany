@@ -701,3 +701,14 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Pendiente:** revisión de otro integrante e integración.
 
+## 15/12/2026 — Alberto — Planificación y dependencias (#34)
+
+**Herramienta:** Claude (Claude Code), con acceso al repositorio y al GitHub Project.
+
+**En qué ayudó la IA:** revisó el Project, las issues y las PR integradas; redactó `docs/planificacion.md` con las iteraciones, el grafo de dependencias, la separación de las dudas de la #15 y el siguiente incremento; y puso al día el Project (iteraciones 6 y 7, estados y responsables).
+
+**Decisiones humanas:** Alberto aprobó el enfoque y estas decisiones: tomar el Project como fuente válida para la discrepancia de la Iteration 3, no cerrar la #15 por falta de respuestas del cliente y no tocar el QUALITY_PLAN para no chocar con la actualización de calidad.
+
+**Revisión:** Carlos revisó la PR #75 y pidió tres correcciones del grafo y los desfases (sentido de la flecha #61→#63, dependencia de la #4 respecto a la #60 y desfases de #5, #14 y #4), verificadas en el código y aplicadas.
+
+**Verificación:** cambios solo de documentación; las cifras y dependencias se contrastaron con las PR y el historial de `git`.
