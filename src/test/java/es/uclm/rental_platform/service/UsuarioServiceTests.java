@@ -102,33 +102,50 @@ class UsuarioServiceTests {
 
     @Test
     void respetarLimitesDeNombreYApellidos() {
+        //Cambiado para #57: los textos se preparan antes y se mira que no se guarda nada más
+        String nombreLargo = "a".repeat(256);
+        String apellidosLargos = "b".repeat(256);
         Usuario usuario = usuarioService.registrarUsuario("ana@example.com", "a".repeat(255),
                 "b".repeat(255), "DNI", "ES", "12345678Z", CONTRASENA);
         assertEquals(255, usuario.getNombre().length());
         assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                "otra@example.com", "a".repeat(256), "García", "DNI", "ES", "87654321X", CONTRASENA));
+                "otra@example.com", nombreLargo, "García", "DNI", "ES", "87654321X", CONTRASENA));
         assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                "otra@example.com", "Ana", "b".repeat(256), "DNI", "ES", "87654321X", CONTRASENA));
+                "otra@example.com", "Ana", apellidosLargos, "DNI", "ES", "87654321X", CONTRASENA));
+        assertEquals(1, usuarioRepository.count());
     }
 
     @Test
     void rechazarEmailDemasiadoLargo() {
+        //Cambiado para #57: los emails se preparan antes del assertThrows
+        String emailLargo = "a".repeat(256) + "@example.com";
+        String localLargo = "a".repeat(65) + "@example.com";
+
         assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                "a".repeat(256) + "@example.com", "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA));
+                emailLargo, "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA));
         assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                "a".repeat(65) + "@example.com", "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA));
+                localLargo, "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA));
         assertEquals(0, usuarioRepository.count());
     }
 
     @Test
-    void rechazarDniIncorrectoYDuplicado() {
+    void rechazarDniIncorrecto() { //Cambiado para #57: antes iba junto con el DNI duplicado
+        String mensaje = "El DNI debe tener ocho cifras y una letra de control correcta.";
+
         for (String dni : new String[]{"12345678A", "1234567Z", "123456789Z", "X1234567L", "1234 678Z"}) {
-            assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                    "ana@example.com", "Ana", "García", "DNI", "ES", dni, CONTRASENA));
+            assertEquals(Map.of("numeroDocumento", mensaje),
+                    erroresDe("ana@example.com", "Ana", "DNI", "ES", dni, CONTRASENA));
         }
+        assertEquals(0, usuarioRepository.count());
+    }
+
+    @Test
+    void rechazarDniDuplicado() { //Añadido nuevo para #57
         usuarioService.registrarUsuario("ana@example.com", "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA);
-        assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                "otra@example.com", "Otra", "Persona", "DNI", "FR", "12345678z", CONTRASENA));
+
+        // Aunque mande otro país, el DNI siempre es de España y tiene que salir repetido.
+        assertEquals(Map.of("numeroDocumento", "Ya existe un usuario con ese documento y país emisor."),
+                erroresDe("otra@example.com", "Otra", "DNI", "FR", "12345678z", CONTRASENA));
         assertEquals(1, usuarioRepository.count());
     }
 
@@ -146,26 +163,37 @@ class UsuarioServiceTests {
 
     @Test
     void rechazarPasaporteSinPaisOConCaracteresInvalidos() {
-        for (String pais : new String[]{null, "", "   ", "XX", "Francia"}) {
-            assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                    "ana@example.com", "Ana", "García", "PASAPORTE", pais, "AB12345", CONTRASENA));
+        //Cambiado para #57: cada fallo tiene que salir en su campo y con su mensaje
+        for (String pais : new String[]{null, "", "   "}) {
+            assertEquals(Map.of("paisEmisor", "Selecciona el país emisor del pasaporte."),
+                    erroresDe("ana@example.com", "Ana", "PASAPORTE", pais, "AB12345", CONTRASENA));
         }
-        for (String numero : new String[]{"AB 123", "AB-123", "Á123", "A".repeat(33)}) {
-            assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                    "ana@example.com", "Ana", "García", "PASAPORTE", "FR", numero, CONTRASENA));
+        for (String pais : new String[]{"XX", "Francia"}) {
+            assertEquals(Map.of("paisEmisor", "Selecciona un país emisor válido."),
+                    erroresDe("ana@example.com", "Ana", "PASAPORTE", pais, "AB12345", CONTRASENA));
         }
+        for (String numero : new String[]{"AB 123", "AB-123", "Á123"}) {
+            assertEquals(Map.of("numeroDocumento", "El pasaporte debe contener entre 1 y 32 letras o cifras, sin espacios ni signos."),
+                    erroresDe("ana@example.com", "Ana", "PASAPORTE", "FR", numero, CONTRASENA));
+        }
+        assertEquals(Map.of("numeroDocumento", "El documento no puede superar 32 caracteres."),
+                erroresDe("ana@example.com", "Ana", "PASAPORTE", "FR", "A".repeat(33), CONTRASENA));
         assertEquals(0, usuarioRepository.count());
     }
 
     @Test
-    void aceptarLimitesDePasaporteYRechazarTipoDesconocido() {
+    void aceptarLimitesDePasaporte() { //Cambiado para #57: antes iba junto con el tipo desconocido
         usuarioService.registrarUsuario("a@example.com", "Ana", "García", "PASAPORTE", "FR", "A", CONTRASENA);
         usuarioService.registrarUsuario("b@example.com", "Ana", "García", "PASAPORTE", "FR", "B".repeat(32), CONTRASENA);
-        assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                "c@example.com", "Ana", "García", "NIE", "ES", "X1234567L", CONTRASENA));
         assertEquals(2, usuarioRepository.count());
     }
 
+    @Test
+    void rechazarTipoDeDocumentoDesconocido() { //Añadido nuevo para #57
+        assertEquals(Map.of("tipoDocumento", "Selecciona DNI español o pasaporte."),
+                erroresDe("ana@example.com", "Ana", "NIE", "ES", "X1234567L", CONTRASENA));
+        assertEquals(0, usuarioRepository.count());
+    }
 
     @Test
     void aceptarEmailEnLimiteYRechazarElSiguienteCaracter() {
@@ -220,16 +248,22 @@ class UsuarioServiceTests {
     @Test
     void rechazarPropietarioConCampoObligatorioVacio() {
         String[] valoresVacios = {null, "", "   "};
+        //Cambiado para #57: igual que la de usuarios, se mira también el mensaje
+        String mensaje = "Todos los campos son obligatorios.";
 
         for (String valorVacio : valoresVacios) {
-            assertThrows(IllegalArgumentException.class, () ->
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarPropietario(valorVacio, "Pedro", "Sánchez", "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarPropietario("pedro@example.com", valorVacio, "Sánchez", "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarPropietario("pedro@example.com", "Pedro", valorVacio, "DNI", "ES", "12345678Z", CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
                     usuarioService.registrarPropietario("pedro@example.com", "Pedro", "Sánchez", "DNI", "ES", valorVacio, CONTRASENA));
+            assertEquals(mensaje, error.getMessage());
         }
 
         assertEquals(0, usuarioRepository.count());
@@ -269,10 +303,15 @@ class UsuarioServiceTests {
     //Añadido nuevo para #12
     @Test
     void rechazarContrasenaNoValidaAlRegistrar() {
+        //Cambiado para #57: vacía y longitud son dos errores distintos, cada uno con su mensaje
+        for (String contrasena : new String[]{null, "", "   "}) {
+            assertEquals(Map.of("contrasena", "Todos los campos son obligatorios."),
+                    erroresDe("ana@example.com", "Ana", "DNI", "ES", "12345678Z", contrasena));
+        }
         // "ñ" ocupa 2 bytes: 37 eñes son 74 bytes y superan el límite de BCrypt.
-        for (String contrasena : new String[]{null, "", "   ", "corta", "a".repeat(73), "ñ".repeat(37)}) {
-            assertThrows(IllegalArgumentException.class, () -> usuarioService.registrarUsuario(
-                    "ana@example.com", "Ana", "García", "DNI", "ES", "12345678Z", contrasena));
+        for (String contrasena : new String[]{"corta", "a".repeat(73), "ñ".repeat(37)}) {
+            assertEquals(Map.of("contrasena", "La contraseña debe tener entre 8 y 72 caracteres."),
+                    erroresDe("ana@example.com", "Ana", "DNI", "ES", "12345678Z", contrasena));
         }
         assertEquals(0, usuarioRepository.count());
     }
@@ -355,9 +394,10 @@ class UsuarioServiceTests {
     void rechazarContrasenaDemasiadoLargaAlIniciarSesion() {
         usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
                 "DNI", "ES", "12345678Z", "a".repeat(72));
+        String contrasenaLarga = "a".repeat(73); //Cambiado para #57: se prepara antes del assertThrows
 
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> usuarioService.iniciarSesion("ana@example.com", "a".repeat(73)));
+                () -> usuarioService.iniciarSesion("ana@example.com", contrasenaLarga));
 
         assertEquals("El email o la contraseña no son correctos.", error.getMessage());
     }
@@ -374,9 +414,16 @@ class UsuarioServiceTests {
     //Añadido nuevo para #12
     @Test
     void rechazarCredencialesVacias() {
+        //Cambiado para #57: se mira el mensaje para no confundirlo con el de credenciales incorrectas
+        String mensaje = "Introduce tu email y tu contraseña.";
+
         for (String vacio : new String[]{null, "", "   "}) {
-            assertThrows(IllegalArgumentException.class, () -> usuarioService.iniciarSesion(vacio, CONTRASENA));
-            assertThrows(IllegalArgumentException.class, () -> usuarioService.iniciarSesion("ana@example.com", vacio));
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                    usuarioService.iniciarSesion(vacio, CONTRASENA));
+            assertEquals(mensaje, error.getMessage());
+            error = assertThrows(IllegalArgumentException.class, () ->
+                    usuarioService.iniciarSesion("ana@example.com", vacio));
+            assertEquals(mensaje, error.getMessage());
         }
     }
 

@@ -131,9 +131,10 @@ Actualización del 15/12/2026.
 - Registro, inicio y cierre de sesión, publicación, consulta y búsqueda de alojamientos implementados.
 - Persistencia, realización y gestión de reservas implementadas.
 - Consulta de reservas propias, pagos simulados, lista de deseos y mensajes de error en el registro implementados.
-- Las PR #50, #51, #52, #53, #54 y #55 están integradas.
+- Las PR #50, #51, #52, #53, #54, #66, #75, #76 y #78 están integradas en main. La #55 se integró en una rama intermedia y su contenido llegó a main mediante la #66.
 - GitHub identifica la rama `main` como protegida. Se mantiene la política de revisión humana antes del merge.
 - Verificación de Diego del 15/12/2026 en la rama documental #58: 150 pruebas ejecutadas, sin fallos, errores ni omisiones; `BUILD SUCCESS`. JaCoCo analizó 17 clases. Esta verificación no sustituye la de la versión definitiva de entrega.
+- Verificación de Alejandro del 16/12/2026 tras incorporar main a la PR #77: 153 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS en 46,099 segundos.
 - Pendiente identificar la versión definitiva de entrega y repetir su verificación final.
 
 Como referencia histórica, la auditoría del 13/12/2026 sobre el commit `ffe1a8a` registró 59 pruebas superadas, cobertura JaCoCo del 96 % de instrucciones y 100 % de ramas, cobertura global SonarQube del 94,9 % y Quality Gate FAILED. La actualización del 14/12/2026 registró la integración de las PR #48 y #56. Estos resultados no corresponden a la versión definitiva.
@@ -155,6 +156,7 @@ La documentación viva del proyecto se mantiene en:
 - [Ficha AI-02](docs/ai/AI-02-hito-pruebas-verificacion.md): Hito 2, pruebas y verificación.
 - [Ficha AI-03](docs/ai/AI-03-hito-mantenimiento-calidad.md): Hito 3, mantenimiento y calidad.
 - [Registro de uso de IA](AI_USAGE.md).
+- [Planificación y dependencias](docs/planificacion.md): iteraciones, grafo de dependencias, dudas de la #15 y siguiente incremento.
 - [Modelo del registro](docs/diagrams/registro-usuarios.md), [decisiones de #10](docs/decisions/registro-usuarios.md), [decisión de #11](docs/decisions/registro-propietarios.md) y [decisión de #12](docs/decisions/inicio-sesion.md).
 - [Modelo actualizado de entidades](docs/diagrams/modelo-entidades.md).
 - [Decisiones sobre propiedades y reservas](docs/decisions/propiedades-y-reservas.md).
