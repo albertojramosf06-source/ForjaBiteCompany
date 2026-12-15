@@ -642,3 +642,18 @@ Pendiente de revisión humana e integración.
 **Limitaciones:** los estados pendiente y rechazada se han comprobado mediante pruebas automatizadas. No se ha ejecutado un nuevo análisis de SonarQube.
 
 Pendiente de revisión por otro integrante e integración en main.
+
+## 15/12/2026 — Alberto — Buscar alojamientos (#4)
+
+**Herramienta:** Claude (Claude Code), con acceso al repositorio. No pudo ejecutar Maven en su entorno porque Maven Central estaba bloqueado.
+
+**En qué ayudó la IA:** leyó la issue, el código de `main` (#5, #14, #59 y #60) y propuso el plan. Programó la búsqueda en `PropiedadService`, `PropiedadRepository`, `HomeController` y la portada, y las 26 pruebas nuevas. También redactó este registro, el apartado del TEST_PLAN y el del README.
+
+**Decisiones humanas:** Alberto aprobó el plan y estas decisiones: reutilizar las reglas de fechas y la comprobación de ocupación de la reserva (#60) en lugar de duplicarlas; no crear periodos de disponibilidad porque ninguna issue los define, y dejarlo como limitación; y entregarlo en una sola PR.
+
+**Revisión:** al revisar, se detectó que el desplegable usaba los textos «Vivienda completa» y «Habitación individual». Con ellos, una prueba existente de `PropiedadControllerTests` habría pasado siempre. Se cambiaron por «Viviendas» y «Habitaciones».
+
+**Verificación:** _pendiente: `.\mvnw.cmd clean verify` en el equipo de Alberto y defecto deliberado del TEST_PLAN._
+
+**Pendiente:** revisión de otro integrante e integración.
+

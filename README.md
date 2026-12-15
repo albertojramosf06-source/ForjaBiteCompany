@@ -31,7 +31,18 @@ Desarrollar una plataforma para la gestión de alquiler de viviendas siguiendo u
 
 En [Últimos alojamientos](http://localhost:8080/#ofertas), pulsa **Ver detalle**. La ficha pública en `/propiedades/{id}` muestra la descripción completa, el tipo, la ubicación, el precio por noche y la modalidad de reserva. **Todos los alojamientos** vuelve al listado. Si el anuncio no existe se muestra un aviso y se devuelve HTTP 404. El catálogo vacío sigue disponible con HTTP 200.
 
-El propietario se obtiene de la sesión y se verifica en la base de datos. Cada anuncio pertenece a un usuario con rol de propietario. Los anuncios duran hasta que se detiene la aplicación. La modalidad expresa la preferencia del propietario. La tramitación de reservas, las fotos y la búsqueda por fechas quedan pendientes.
+El propietario se obtiene de la sesión y se verifica en la base de datos. Cada anuncio pertenece a un usuario con rol de propietario. Los anuncios duran hasta que se detiene la aplicación. La modalidad expresa la preferencia del propietario. La tramitación de reservas y las fotos quedan pendientes; la búsqueda se explica a continuación.
+
+### Buscar alojamientos (#4)
+
+Encima de [Últimos alojamientos](http://localhost:8080/#ofertas) hay un buscador con **Destino**, **Alojamiento** (todos, viviendas o habitaciones), **Entrada** y **Salida**. Todos los criterios son opcionales y se pueden combinar.
+
+- El destino busca dentro de la ubicación sin distinguir mayúsculas: «talavera» encuentra «Talavera de la Reina».
+- Con fechas, solo aparecen los alojamientos libres durante todo el periodo. Ocupan las reservas pendientes y confirmadas, no las rechazadas. Se puede entrar el mismo día que sale otra reserva.
+- Las fechas siguen las reglas de la reserva (#60): hay que indicar las dos, la salida debe ser posterior a la entrada y no se admiten días pasados.
+- Si no hay resultados se muestra un aviso con HTTP 200. **Ver todos** quita los filtros.
+
+Limitación: los alojamientos no tienen periodos de disponibilidad propios, así que «disponible» significa «sin reservas que coincidan con esas fechas».
 
 ## Encargo y planificación inicial (sesión 1)
 
