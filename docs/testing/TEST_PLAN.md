@@ -544,3 +544,25 @@ Verificación del 15/12/2026: 100 pruebas ejecutadas correctamente, sin fallos, 
 Comprobación manual: pantalla sin reservas y consulta de una reserva confirmada de tres noches, con un importe total de 150 euros.
 
 Los estados pendiente y rechazada se han verificado mediante pruebas automatizadas. No se ha realizado un nuevo análisis de SonarQube.
+
+## Confirmar o rechazar solicitudes (#61)
+
+| Caso | Resultado esperado |
+|---|---|
+| Propietario con solicitudes | Ve solo las pendientes de sus alojamientos, la que entra antes primero. |
+| Confirmar | La reserva pasa a CONFIRMADA. |
+| Rechazar | Pasa a RECHAZADA y las fechas quedan libres. |
+| Solicitud ya contestada o que no existe | No se cambia nada y sale un aviso. |
+| Otro propietario o un inquilino | No puede contestarla. |
+| Faltan 3 días o menos para la entrada | Sale el aviso «Contesta pronto». Con 4 días no sale. |
+
+Verificación del 15/12/2026: 109 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS.
+
+Comprobación manual: dos solicitudes, del 28 al 31 y del 17 al 19 de diciembre. Salió primero la del 17, con 2 noches, 60 euros y el aviso.
+
+**Error encontrado:** con la ventana estrecha, los botones Confirmar y Rechazar quedaban fuera de la pantalla, a la derecha.
+
+- **Causa:** la tabla tiene ocho columnas y no cabía.
+- **Por qué no lo vieron las pruebas:** comprueban el contenido de la página, no cómo se ve.
+- **Solución:** en ventanas de menos de 1150 px se juntan las columnas y los botones van uno encima del otro.
+- **Pendiente:** volver a mirarlo en el navegador.

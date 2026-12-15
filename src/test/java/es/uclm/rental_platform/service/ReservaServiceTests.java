@@ -150,6 +150,75 @@ class ReservaServiceTests {
 
         assertEquals("Ese alojamiento ya no existe.", error.getMessage());
     }
+
+    //Añadido nuevo para #61
+    private Reserva crearSolicitud() {
+        return reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(13));
+    }
+
+    @Test
+    void elPropietarioVeSusPendientesYLasConfirma() {
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13)); //esta no sale, ya esta confirmada
+        Reserva solicitud = crearSolicitud();
+
+        assertEquals(1, reservaService.solicitudesPendientes(propietario.getId()).size());
+        assertEquals(solicitud.getId(), reservaService.solicitudesPendientes(propietario.getId()).get(0).getId());
+
+        reservaService.confirmar(propietario.getId(), solicitud.getId());
+
+        assertEquals("CONFIRMADA", reservaRepository.findById(solicitud.getId()).orElseThrow().getEstado());
+        assertEquals(0, reservaService.solicitudesPendientes(propietario.getId()).size());
+    }
+
+    @Test
+    void alRechazarSeLiberanLasFechas() {
+        Reserva solicitud = crearSolicitud();
+
+        reservaService.rechazar(propietario.getId(), solicitud.getId());
+
+        assertEquals("RECHAZADA", reservaRepository.findById(solicitud.getId()).orElseThrow().getEstado());
+        crearSolicitud(); //las mismas fechas otra vez
+        assertEquals(2, reservaRepository.count());
+    }
+
+    @Test
+    void unaSolicitudContestadaNoSePuedeCambiar() {
+        Long propietarioId = propietario.getId();
+        Long solicitudId = crearSolicitud().getId();
+        reservaService.confirmar(propietarioId, solicitudId);
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                reservaService.rechazar(propietarioId, solicitudId));
+
+        assertEquals("Esa solicitud ya estaba contestada.", error.getMessage());
+        assertEquals("CONFIRMADA", reservaRepository.findById(solicitudId).orElseThrow().getEstado());
+    }
+
+    @Test
+    void otroPropietarioNiElInquilinoPuedenContestar() {
+        Long solicitudId = crearSolicitud().getId();
+        Long inquilinoId = inquilino.getId();
+        Long otroId = usuarioService.registrarPropietario("luis@example.com", "Luis", "Gil", "DNI", "ES", "00000000T", CONTRASENA).getId();
+
+        SecurityException error = assertThrows(SecurityException.class, () ->
+                reservaService.confirmar(otroId, solicitudId));
+        assertEquals("Esa solicitud no es de tus alojamientos.", error.getMessage());
+        assertThrows(SecurityException.class, () -> reservaService.rechazar(inquilinoId, solicitudId));
+
+        assertEquals(0, reservaService.solicitudesPendientes(otroId).size());
+        assertEquals("PENDIENTE", reservaRepository.findById(solicitudId).orElseThrow().getEstado());
+    }
+
+    @Test
+    void noSePuedeContestarUnaSolicitudQueNoExiste() {
+        Long propietarioId = propietario.getId();
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                reservaService.confirmar(propietarioId, 99999L));
+
+        assertEquals("Esa solicitud no existe.", error.getMessage());
+    }
+
     //Añadido nuevo para #62
     @Test
     void cadaInquilinoVeSoloSusReservas() {

@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit; //Añadido nuevo para #61
 
 //Añadido nuevo para #59
 @Entity
@@ -67,6 +68,11 @@ public class Reserva {
     public LocalDate getFechaEntrada() { return fechaEntrada; }
 
     public LocalDate getFechaSalida() { return fechaSalida; }
+
+    //Añadido nuevo para #61: no se guardan en la base de datos, salen de las fechas
+    public long getNoches() { return ChronoUnit.DAYS.between(fechaEntrada, fechaSalida); }
+
+    public long getDiasQueFaltan() { return ChronoUnit.DAYS.between(LocalDate.now(), fechaEntrada); }
 
     public BigDecimal getTotal() { return total; }
 
