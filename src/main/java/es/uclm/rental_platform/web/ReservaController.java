@@ -4,6 +4,8 @@ import es.uclm.rental_platform.domain.Reserva;
 import es.uclm.rental_platform.service.ReservaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,6 +50,15 @@ public class ReservaController {
         }
         return "redirect:/propiedades/" + id;
 
+    }
+        //Añadido nuevo para #62
+    @GetMapping("/reservas")
+    public String mostrarMisReservas(@SessionAttribute(required = false) Long usuarioId, Model model) {
+        if (usuarioId == null) {
+            return "redirect:/iniciar-sesion";
+        }
+        model.addAttribute("reservas", reservaService.misReservas(usuarioId));
+        return "reservas";
     }
 
     // Igual que en PropiedadController.

@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 //Añadido nuevo para #60
 @Service
@@ -57,6 +58,11 @@ public class ReservaService {
         return reservaRepository.saveAndFlush(
                 new Reserva(inquilino, propiedad, fechaEntrada, fechaSalida, total, estado));
 
+    }
+        //Añadido nuevo para #62
+    public List<Reserva> misReservas(Long usuarioId) {
+        Usuario inquilino = exigirInquilino(usuarioId);
+        return reservaRepository.findByInquilinoIdOrderByFechaEntradaDesc(inquilino.getId());
     }
 
     public boolean estaLibre(Long propiedadId, LocalDate entrada, LocalDate salida) {
