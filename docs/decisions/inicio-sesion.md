@@ -6,10 +6,7 @@ Fecha: 01/11/2026. Decisión provisional, pendiente de revisión del equipo en l
 
 Se sigue #12: un usuario o propietario registrado inicia sesión con sus
 credenciales; si son correctas se le deja entrar y si son incorrectas, o el
-usuario no existe, se rechaza con un mensaje claro. No se implementa cerrar
-sesión ni se protegen rutas: eso llegará cuando haya funciones que lo necesiten,
-como registrar una propiedad (#5).
-
+usuario no existe, se rechaza con un mensaje claro. Inicialmente, la issue #12 no incluía el cierre de sesión. Posteriormente, con la implementación de la issue #5, se incorporó el botón «Cerrar sesión», que invalida la sesión actual del usuario.
 ## Credenciales
 
 El cliente todavía no ha dicho qué credenciales se usan (#15). De forma
@@ -47,7 +44,7 @@ usar el `rol` de la sesión para saber si el usuario es propietario (#5).
 
 ## Límites conocidos
 
-- No hay botón de cerrar sesión: la sesión dura hasta cerrar el navegador.
+- - El cierre de sesión está implementado desde la issue #5 e invalida la sesión actual..
 - Sin protección CSRF ni renovación del identificador de sesión, que daría
   Spring Security completo.
 - Se modifica código de #10 y #11: los registros piden ahora contraseña y las
