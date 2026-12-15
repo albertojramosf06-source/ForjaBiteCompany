@@ -1,5 +1,7 @@
 # Auditoría final del proyecto — S10
 
+**Última verificación (15/12/2026):** 150 pruebas correctas sobre el commit 5e25769. Véase el apartado 8. Los apartados anteriores conservan las evidencias históricas.
+
 ## 1. Identificación
 
 - Proyecto: ForjaBiteCompany.
@@ -162,8 +164,7 @@ sobre la versión definitiva de entrega.
 - Resultado de la auditoría: 59 pruebas correctas.
 - Cobertura de instrucciones: 96 %.
 - Cobertura de ramas: 100 %.
-- Estado: integrado, pendiente de cierre documental
-  mediante la PR #48.
+- Estado: integrado y cierre documental completado mediante la PR #48 el 14/12/2026.
 
 ### Hito 3 — Mantenimiento y calidad (AI-03)
 
@@ -176,8 +177,7 @@ sobre la versión definitiva de entrega.
   de complejidad cognitiva según la documentación
   de la PR #50.
 - Quality Gate: FAILED.
-- Estado: implementación integrada, pendiente de
-  completar la documentación y revisión final.
+- Estado: implementación y cierre documental integrados mediante #47, #50 y #52. Regresión documentada en #56.
 
 ### Conclusión de la revisión
 
@@ -243,14 +243,13 @@ Actualizaciones posteriores a la auditoría del 13/12:
 - [PR #48](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/48):
   cierre documental del Hito 2, revisada e integrada.
 - [PR #50](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/50):
-  cierre documental del Hito 3, pendiente de integración.
+  cierre documental del Hito 3, integrado el 15/12/2026.
 - [PR #52](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/52):
-  actualización del Plan de Calidad tras el Hito 3,
-  pendiente de integración.
+  actualización del Plan de Calidad tras el Hito 3, integrada el 15/12/2026.
 - [PR #56](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/56):
   regresión del Hito 3 documentada por Carlos e integrada.
 
-Estado comprobado el 14/12/2026.
+Estado comprobado inicialmente el 14/12/2026 y actualizado tras las integraciones del 15/12/2026.
 Se mantienen los resultados históricos del 13/12/2026.
 
 ### 7.4. Revisión de los planes de pruebas y calidad
@@ -267,8 +266,7 @@ coherencia entre el README y los planes del proyecto.
 - [QUALITY_PLAN](quality/QUALITY_PLAN.md): recoge
   la cobertura global del 94,9 %, las incidencias,
   la deuda técnica y el Quality Gate FAILED.
-  La actualización posterior al Hito 3 está pendiente
-  de integración mediante la PR #52.
+  La actualización posterior al Hito 3 se integró mediante la PR #52 el 15/12/2026.
 
 - [README](../README.md): recoge las instrucciones
   de recuperación, construcción y ejecución,

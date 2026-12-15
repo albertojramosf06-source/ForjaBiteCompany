@@ -728,7 +728,7 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Verificación humana:** he pasado `.\mvnw.cmd clean verify` con 113 pruebas correctas, 0 fallos y BUILD SUCCESS. En el navegador puse un email repetido y un DNI incorrecto: salieron los dos errores a la vez y se conservó lo escrito, menos la contraseña.
 
-**Pendiente:** ver en el navegador el arreglo y los dos botones, que de momento están comprobados con las pruebas automáticas.
+**Nota de cierre:** la referencia a los dos botones corresponde a la #61, cuya comprobación posterior ya está documentada. La comprobación manual de la #65 figura en esta misma entrada.
 
 ## 15/12/2026 — Alberto — Buscar alojamientos (#4)
 
