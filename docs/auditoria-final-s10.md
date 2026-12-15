@@ -276,3 +276,91 @@ coherencia entre el README y los planes del proyecto.
 
 Los tres documentos deberán revisarse nuevamente
 cuando se establezca la versión definitiva de entrega.
+## 8. Actualizacion de la auditoria de cierre (15/12/2026)
+
+Responsable: Alejandro Jiménez García-Oliva.
+
+### 8.1. Verificacion desde un entorno limpio
+
+Se ha clonado nuevamente el repositorio desde main, en una
+carpeta independiente, sobre el commit 5e25769.
+
+Comando ejecutado: `.\mvnw.cmd clean verify`.
+
+| Indicador | Resultado |
+|---|---|
+| Pruebas ejecutadas | 150 |
+| Fallos | 0 |
+| Errores | 0 |
+| Pruebas omitidas | 0 |
+| Compilacion | BUILD SUCCESS |
+| Tiempo | 49,611 segundos |
+| Cobertura de instrucciones | 98 % |
+| Cobertura de ramas | 96 % |
+| Cobertura de lineas | 97,23 % |
+| Lineas cubiertas | 456 de 469 |
+| Clases analizadas | 17 |
+
+La ejecucion termino el 15/12/2026 a las 23:51.
+
+No se han detectado cambios locales, archivos temporales
+versionados ni coincidencias con los patrones de credenciales
+comprobados. Esta revision no garantiza la ausencia de
+secretos en todo el historial.
+
+### 8.2. Estado funcional integrado
+
+| Funcionalidad | Issue | PR integrada |
+|---|---|---|
+| Publicacion de alojamientos | #5 | #54 |
+| Consulta de alojamientos | #14 | #66 |
+| Persistencia de reservas | #59 | #67 |
+| Reservar alojamiento | #60 | #68 |
+| Consultar mis reservas | #62 | #69 |
+| Confirmar y rechazar reservas | #61 | #70 |
+| Errores junto al campo | #65 | #71 |
+| Buscador y disponibilidad | #4 | #72 |
+| Pagos y devoluciones simulados | #63 | #73 |
+| Lista de deseos | #64 | #74 |
+
+Estas funcionalidades estan integradas en main. La presente
+auditoria verifica el build y las pruebas automatizadas.
+La comprobacion funcional definitiva se coordina con Jorge.
+
+### 8.3. Revision de los tres hitos agenticos
+
+- AI-01: implementacion funcional del registro de usuarios.
+  PR #25 integrada, con revision humana y ampliacion en #36.
+- AI-02: pruebas y verificacion. PR #42 y #44 integradas.
+  Cierre documental mediante #48. Incluye la mejora humana
+  de las pruebas, el defecto deliberado y JaCoCo.
+- AI-03: mantenimiento de calidad. Refactor integrado en #47,
+  regresion documentada mediante #56 y cierre documental
+  mediante #50 y #52. Se conserva la observacion de que #47
+  fue integrada sin aprobacion formal del cambio final.
+
+Los resultados historicos de los hitos se conservan asociados
+a sus respectivas fechas y versiones, sin sustituirlos por
+las metricas del incremento actual.
+
+### 8.4. Cierre pendiente
+
+- PR #75: planificacion y dependencias.
+- PR #76: correccion de pruebas debiles. Carlos documenta
+  153 pruebas correctas en su rama, pendiente de integracion.
+- PR #77: actualizacion de la documentacion tecnica.
+- Analisis definitivo de SonarQube y Plan de Calidad.
+- Verificacion conjunta desde un entorno limpio tras integrar
+  todas las PR.
+- Identificacion de la version de entrega mediante etiqueta
+  o release.
+
+No se atribuyen las metricas de Sonar anteriores al commit
+actual. El cierre definitivo queda condicionado a la
+integracion y verificacion de la version de entrega.
+
+### 8.5. Evidencias
+
+Se han obtenido capturas del commit auditado, resultado
+de Maven, informe JaCoCo y comprobacion de limpieza del
+repositorio, que se adjuntaran a la PR de cierre.
