@@ -13,7 +13,21 @@ introdujo el token en su equipo. Codex comprobó el registro de importación y
 el panel del servidor, guardó las capturas y preparó la PR a petición de Jorge.
 La [evidencia de S8](docs/quality/evidencias/sonar-s8/README.md) distingue la
 cobertura local de la global y recoge las condiciones que siguen fallando.
-Queda pendiente la revisión humana de los cambios.
+Carlos aprobó la #49 y se integró el 12/12/2026.
+
+## S9 · Seguimiento del Hito 3 — 14/12/2026
+
+Jorge publicó su revisión de AI-03 en la [PR #50](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/50#pullrequestreview-6327129110)
+y encargó a Codex actualizar el [Plan de Calidad](docs/quality/QUALITY_PLAN.md).
+Codex comparó el cambio de Diego (#47), la línea base de Jorge (#49) y las
+capturas de Alberto (#50). Verificó la regresión con Maven y documentó
+el cierre de S3776, el estado del Quality Gate y la deuda pendiente.
+Las mediciones de Sonar proceden de las ejecuciones ya registradas.
+
+**15/12/2026.** A petición de Jorge, Codex contrastó las observaciones de Carlos
+con las aclaraciones de Diego en #50 y #52 y con AI-03 integrada. Actualizó
+el §9.7 para distinguir esfuerzo total y mantenibilidad, fechar la detección
+de S5778 en CP-33 y explicar la ejecución intermedia. Queda la revisión humana.
 
 ## Publicación de la revisión conjunta — 20 de octubre de 2026
 
