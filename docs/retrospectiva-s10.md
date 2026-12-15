@@ -1,9 +1,12 @@
 # Retrospectiva de ForjaBiteCompany · S10
 
-**Borrador del 14/12/2026 para discutir en equipo.** Referencia de partida
-[`ffe1a8a`](https://github.com/albertojramosf06-source/ForjaBiteCompany/commit/ffe1a8a).
-Las propuestas de mejora están pendientes de acuerdo. La fecha corresponde
-a la preparación del documento.
+**Reunión del 14 de diciembre de 2026, hacia las 20:00.**
+
+Asistieron los cinco integrantes del equipo: Jorge Martín Sánchez, Alberto José Ramos Fernández, Alejandro Jiménez García-Oliva, Diego López Barriocanal y Carlos Ramos Cabañas.
+
+El equipo acordó mantener las pruebas con defectos deliberados, revisar la última corrección antes de integrar una PR y aplazar la revisión de la expresión regular del correo hasta la próxima iteración.
+
+El documento inicial tomó como referencia el commit [`ffe1a8a`](https://github.com/albertojramosf06-source/ForjaBiteCompany/commit/ffe1a8a). La actualización del 15/12/2026 recoge los acuerdos y las aportaciones escritas en GitHub hasta esa fecha.
 
 ## Mantener
 
@@ -42,7 +45,7 @@ marcó como resuelta la incidencia de complejidad de `registrar()`.
 
 - **Integrar con la revisión a medias.** En la [PR #47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47)
   se había aprobado el plan técnico. La PR se integró con observaciones de Carlos
-  y sin aprobación formal del cambio en GitHub. Propuesta para el equipo:
+  y sin aprobación formal del cambio en GitHub. Para evitar que se repita, acordamos
   pedir una nueva revisión del último commit y registrar la decisión antes del merge.
 - **Aceptar la primera propuesta de IA sin probar sus límites.** Para CP-32,
   Codex propuso inicialmente el rechazo de 7 caracteres. Jorge aceptó ampliar
@@ -51,35 +54,34 @@ marcó como resuelta la incidencia de complejidad de `registrar()`.
 - **Confundir el cierre de una incidencia con el resultado global.** Tras el
   mantenimiento, la cobertura siguió en el 94,9 % y el Quality Gate siguió
   fallando por 6 incidencias nuevas, 1 bug y 13 problemas de mantenibilidad.
-  Queda por decidir cuándo revisar la expresión regular del correo. El servicio
+  La revisión del patrón del correo se aplaza a la próxima iteración. El servicio
   limita la entrada a 255 caracteres y Sonar mantiene abierto el aviso.
   [Panel posterior](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/01-overview.jpg) · [Plan de Calidad](quality/QUALITY_PLAN.md)
 
-## Reparto y conversación del equipo
+## Aportaciones del equipo
 
-Estas contribuciones sirven para iniciar la conversación. Cada integrante puede
-corregir el reparto y añadir qué aprendió o qué haría de otra forma.
+Los cinco integrantes han participado en la [conversación de la PR #53](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/53). La tabla resume los comentarios publicados antes y después de la reunión.
 
-| Integrante | Ejemplo documentado | Pregunta para la reunión |
+| Integrante | Aportación | Evidencia |
 |---|---|---|
-| Jorge | [Conexión de JaCoCo y Sonar](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/49) | ¿Qué señal habría permitido detectar antes que faltaba importar la cobertura? |
-| Carlos | [Plan y revisión de las pruebas](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) | ¿Qué comprobación del plan habría ahorrado más trabajo de revisión? |
-| Alejandro | [Auditoría desde un clon limpio](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/51) | ¿Qué paso de la recuperación dependió de conocer previamente el proyecto? |
-| Diego | [Refactorización del registro](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) | ¿Qué riesgo hizo preferible extraer la validación del documento? |
-| Alberto | [Revisión de CP-33 y del Hito 2](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) | ¿Qué dato permitió descubrir que CP-33 pasaba por una razón equivocada? |
+| Jorge | Comparar JaCoCo con Sonar y comprobar que el XML importado corresponde al mismo commit. | [Comentario de Jorge](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/53#issuecomment-7731805151) · [PR #49](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/49) |
+| Carlos | Antes de pedir revisión, contrastar las cifras y el commit de los documentos y comprobar que la rama está actualizada. Repetir las pruebas con defectos deliberados. | [Documentación](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/53#issuecomment-7694922325) · [Pruebas](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/53#issuecomment-7730937043) · [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) |
+| Alejandro | Repetir la auditoría desde un clon limpio y documentar cómo acceder a Sonar, consultar las métricas y guardar evidencias. | [Comentario de Alejandro](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/53#issuecomment-7710027028) · [PR #51](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/51) |
+| Diego | Mantener los cambios pequeños, probar antes y después y comprobar las evidencias antes de integrar. | [Comentario de Diego](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/53#issuecomment-7710252773) · [PR #47](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/47) |
+| Alberto | Introducir un defecto permitió descubrir que CP-33 pasaba por una contraseña incorrecta aunque se hubiese roto el límite de longitud. | [Comentario de Alberto](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/53#issuecomment-7711305421) · [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) |
 
-## Propuestas para la reunión
+## Acuerdos y responsables
 
-Cada integrante puede contestar en la PR con un ejemplo de algo que repetiría
-y un cambio que probaría en la siguiente iteración. Al cerrar la reunión,
-registrar la fecha, los participantes y la decisión sobre cada propuesta.
+| Acción | Decisión | Responsables |
+|---|---|---|
+| 1. Comprobar las pruebas de límites con un defecto deliberado. | Aceptada | Carlos y Alberto |
+| 2. Revisar el último commit de las PR que hayan recibido observaciones. | Aceptada | Todo el equipo |
+| 3. Revisar la expresión regular del correo. | Aplazada hasta la próxima iteración | Diego y Jorge |
 
-| Propuesta | Motivo | Cómo comprobar el acuerdo | Decisión y responsable |
-|---|---|---|---|
-| Mantener la prueba con un defecto deliberado en las validaciones de límites. | CP-33 pasaba por dos motivos posibles. | Adjuntar el fallo esperado con el defecto y el resultado tras restaurar el código. | Por acordar |
-| Revisar el último commit antes de integrar una PR con observaciones. | En #47 quedaron dudas sobre la revisión del cambio final. | Enlazar la revisión que confirma cómo se resolvió cada observación. | Por acordar |
-| Priorizar la revisión de la expresión regular del correo. | El límite de 255 caracteres acota el riesgo y Sonar sigue señalando la repetición. | Si se aborda, probar direcciones válidas, inválidas y largas y repetir Sonar. Si se aplaza, registrar el motivo y la fecha de revisión. | Por acordar |
+### Seguimiento de los acuerdos
 
-**Uso de IA.** A petición de Jorge, Codex preparó este borrador a partir de
-las evidencias del repositorio y las diapositivas 14 y 15 de S10. Las
-preguntas y propuestas quedan abiertas a la revisión del equipo.
+1. **Pruebas de límites.** Carlos y Alberto repetirán la comprobación de CP-33 en los casos de límite relevantes. Cambiarán temporalmente la condición, comprobarán que la prueba detecta el defecto y restaurarán el código. Adjuntarán a la PR el fallo esperado y el resultado tras restaurar la condición.
+2. **Revisión del último commit.** Quien haya corregido una PR indicará qué commit responde a las observaciones. Otro integrante comprobará esa versión antes de integrarla y dejará constancia de la revisión en GitHub.
+3. **Validación del correo.** Cambiar el patrón justo antes de la entrega podría alterar qué direcciones acepta la aplicación. El límite de 255 caracteres acota el riesgo y el aviso de Sonar sigue abierto. En la próxima iteración, Diego y Jorge revisarán la expresión, probarán direcciones válidas, inválidas y largas y repetirán el análisis de Sonar tras el cambio.
+
+**Uso de IA.** A petición de Jorge, Codex preparó el documento a partir de las evidencias del repositorio y las diapositivas 14 y 15 de S10. El 15/12 resumió las aportaciones de la PR #53 e incorporó la fecha, los asistentes, las decisiones y el reparto confirmados por Jorge.
