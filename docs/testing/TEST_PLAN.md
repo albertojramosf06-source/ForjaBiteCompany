@@ -590,5 +590,5 @@ Casos de `BusquedaPropiedadesTests` (servicio con H2 aislada) y `BusquedaControl
 
 **Limitación.** Las propiedades no tienen periodos de disponibilidad propios; «disponible» significa sin reservas pendientes o confirmadas que coincidan con el periodo.
 
-Verificación del 15/12/2026 (Alberto), sobre `main` con #62: `.\mvnw.cmd clean verify` con 126 pruebas (100 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,5 s. Tras traer `main` con #61: _pendiente de repetir (se esperan 135 pruebas: 109 previas y 26 nuevas)_.
+Verificación del 15/12/2026 (Alberto), sobre `main` con #62: `.\mvnw.cmd clean verify` con 126 pruebas (100 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,5 s. Tras traer `main` con #61 (17:36): 135 pruebas (109 previas y 26 nuevas), 0 fallos, 0 errores, 0 omitidas. BUILD SUCCESS en 25,2 s.
 

@@ -670,7 +670,7 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Revisión:** al revisar, se detectó que el desplegable usaba los textos «Vivienda completa» y «Habitación individual». Con ellos, una prueba existente de `PropiedadControllerTests` habría pasado siempre. Se cambiaron por «Viviendas» y «Habitaciones». La primera propuesta de defecto deliberado, renombrar el método del repositorio, no compilaba porque `ReservaRepositoryTests` lo usa por su nombre. Se sustituyó por desplazar las fechas en `estaLibre`.
 
-**Verificación:** 15/12/2026, en el equipo de Alberto: `.\mvnw.cmd clean verify` con 126 pruebas, 0 fallos, 0 errores, BUILD SUCCESS en 25,5 s. Con el defecto deliberado del TEST_PLAN fallan las 3 pruebas de límite (2 fallos y 1 error); restaurado el código, 126 en verde.
+**Verificación:** 15/12/2026, en el equipo de Alberto: `.\mvnw.cmd clean verify` con 126 pruebas, 0 fallos, 0 errores, BUILD SUCCESS en 25,5 s. Con el defecto deliberado del TEST_PLAN fallan las 3 pruebas de límite (2 fallos y 1 error); restaurado el código, 126 en verde. Tras integrar `main` con #61: 135 pruebas, 0 fallos, BUILD SUCCESS en 25,2 s.
 
 **Pendiente:** revisión de otro integrante e integración.
 
