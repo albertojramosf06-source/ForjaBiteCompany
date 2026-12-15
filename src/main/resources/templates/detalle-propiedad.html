@@ -18,6 +18,12 @@
             <h1 th:text="${oferta.titulo}"></h1>
             <strong th:text="${oferta.ubicacion}"></strong>
             <p class="resumen" th:text="${oferta.descripcion}"></p>
+            <!--Añadido nuevo para #64. El boton dice si ya esta guardado o no-->
+            <div class="deseo" th:if="${session.rol == 'INQUILINO'}">
+                <form method="post" th:if="${!guardado}" th:action="@{/propiedades/{id}/guardar-deseo(id=${oferta.id})}"><button class="boton-secundario">♡ Guardar en mi lista</button></form>
+                <form method="post" th:if="${guardado}" th:action="@{/propiedades/{id}/quitar-deseo(id=${oferta.id})}"><button class="boton-secundario">♥ Guardado. Quitar de mi lista</button></form>
+                <a th:href="@{/deseos}">Ver mi lista de deseos</a>
+            </div>
         </div>
         <section class="tarjeta">
             <h2 class="antetitulo">Precio por noche</h2>
