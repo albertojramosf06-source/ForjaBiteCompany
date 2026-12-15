@@ -22,8 +22,12 @@ y encargó a Codex actualizar el [Plan de Calidad](docs/quality/QUALITY_PLAN.md)
 Codex comparó el cambio de Diego (#47), la línea base de Jorge (#49) y las
 capturas de Alberto (#50). Verificó la regresión con Maven y documentó
 el cierre de S3776, el estado del Quality Gate y la deuda pendiente.
-El equipo debe contrastar las dos cifras de esfuerzo del 09/12 y revisar
-la actualización. Las mediciones de Sonar proceden de las ejecuciones ya registradas.
+Las mediciones de Sonar proceden de las ejecuciones ya registradas.
+
+**15/12/2026.** A petición de Jorge, Codex contrastó las observaciones de Carlos
+con las aclaraciones de Diego en #50 y #52 y con AI-03 integrada. Actualizó
+el §9.7 para distinguir esfuerzo total y mantenibilidad, fechar la detección
+de S5778 en CP-33 y explicar la ejecución intermedia. Queda la revisión humana.
 
 ## Publicación de la revisión conjunta — 20 de octubre de 2026
 

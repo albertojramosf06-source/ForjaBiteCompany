@@ -302,7 +302,7 @@ La tabla conserva las mediciones de S8. El §9.7 compara la línea base del 12/1
 | Incidencias aceptadas | 0 | 0 | 0 |
 | Condiciones incumplidas | 1 | 3 | 3 |
 | Líneas de código | No registrado | 409 | 524 |
-| Esfuerzo estimado | No registrado | 2 h 30 min (dato por contrastar, ver §9.7) | No registrado |
+| Esfuerzo estimado | No registrado | 150 min en total, 130 de mantenibilidad (ver §9.7) | No registrado |
 
 En la línea base del 12/12 se detectaron 14 incidencias, de las cuales una corresponde a un problema de fiabilidad y las otras 13 están relacionadas con la mantenibilidad del código.
 
@@ -426,19 +426,39 @@ nuevo método. En [UsuarioServiceTests](../../src/test/java/es/uclm/rental_platf
 `ffe1a8a` el resultado del 13/12 con `.\mvnw.cmd clean verify`: 59 pruebas,
 0 fallos, 0 errores y 0 omitidas. JaCoCo cubrió 131/141 líneas y 56/56 ramas.
 
-**Deuda restante.** AI-03 registra otro aviso `java:S5778` en CP-33
-(`UsuarioServiceTests`, línea 357), lo que explica que sigan apareciendo
-13 Code Smells. CP-33 ya existía antes del refactor. El
-[aviso de la expresión regular](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/03-issues-usuarioservice.jpg)
+**Deuda restante.** CP-33 ya existía en la línea base de la #49. Al filtrar
+por fecha de creación del 12 al 14/12, Diego encontró [un único aviso reciente
+en Sonar](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/52#issuecomment-7709199440),
+`java:S5778` en `UsuarioServiceTests` (CP-33, línea 357). La lambda de
+`assertThrows` prepara el texto con `repeat(73)` y llama a `iniciarSesion`.
+Para aislar la operación comprobada conviene preparar la contraseña antes
+de la lambda y mantener la aserción del mensaje. La fecha del aviso no
+demuestra que el refactor lo causara. Al cerrarse S3776 y registrarse este
+aviso, el recuento se mantiene en 13 Code Smells.
+
+El [aviso de la expresión regular](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/03-issues-usuarioservice.jpg)
 (`java:S5998`) continúa abierto. El límite de 255 caracteres acota el riesgo
 y queda pendiente revisar la expresión junto con `java:S5843`. El Gate sigue
 fallando por las tres condiciones del §9.4.
 
-El esfuerzo del 09/12 figura como 150 minutos en §9.3 y 130 en AI-03.
-Hasta contrastar la fuente, se deja fuera de la comparación. La referencia
+**Esfuerzo estimado.** Según la [comprobación de Diego del 14/12](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/52#issuecomment-7709287534),
+el total incluye 20 minutos del bug de fiabilidad en ambas mediciones.
+
+| Medición | Esfuerzo total | Mantenibilidad | Bug |
+|---|---:|---:|---:|
+| 09/12 | 150 min | 130 min | 20 min |
+| Tras el mantenimiento | 145 min | 125 min | 20 min |
+
+La reducción neta de cinco minutos concuerda con el cierre de S3776
+(−10 min) y la nueva detección de S5778 (+5 min).
+
+**Ejecución intermedia.** La referencia
 anterior al cambio es la captura de las 10:13 del 12/12. El
 [historial](https://github.com/albertojramosf06-source/ForjaBiteCompany/blob/b8faecd02843c54ce12875640d301ae8b31486ac/docs/quality/evidencias/hito3/04-actividad.jpg) muestra otra ejecución a las 18:22
-cuya correspondencia con el código local está pendiente de confirmar.
+registrada con `c3336a3`. [Diego confirmó en la #50](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/50#issuecomment-7708846270)
+que se analizó la copia local con el cambio antes de crear `68d17da` a las
+18:32. Por ello se conserva la comparación entre las mediciones de las
+10:13 del 12/12 y las 17:41 del 13/12.
 
 ---
 
@@ -456,7 +476,7 @@ cuya correspondencia con el código local está pendiente de confirmar.
 | Repetir el análisis con cobertura | Jorge | Hecho (#49, 12/12/2026): 94,9 % |
 | Revisar y aprobar las prioridades propuestas | Equipo | Decisiones de §9.6 registradas en #45, revisada por Alberto |
 | Seleccionar la intervención del Hito 3 | Equipo | Hecho: #46 (complejidad cognitiva de `registrar()`) |
-| Comparar resultados antes y después del mantenimiento | Alberto y Jorge | Comparación documentada en §9.7. Revisión de AI-03 pendiente en #50 |
+| Comparar resultados antes y después del mantenimiento | Alberto y Jorge | Comparación documentada en §9.7. AI-03 integrada en #50 y #46 cerrada |
 | Relacionar Sonar con las pruebas (TEST_PLAN §10.4) | Carlos | Hecho (#45) |
 
 ---
@@ -521,7 +541,7 @@ Revisión hecha en S6 (06/12/2026, Carlos): se incorporan las pruebas (#41).
 
 A petición de Jorge, Codex contrastó las evidencias del análisis de
 Alberto con la línea base de #49. Se actualizan el registro de incidencias
-y la comparación del §9.7. El cierre documental de AI-03 sigue en la
+y la comparación del §9.7. El cierre documental de AI-03 se integró mediante la
 [PR #50](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/50).
 
 ### Próxima revisión prevista
