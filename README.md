@@ -127,6 +127,7 @@ La documentación viva del proyecto se mantiene en:
 - [Ficha AI-02](docs/ai/AI-02-hito-pruebas-verificacion.md): Hito 2, pruebas y verificación.
 - [Ficha AI-03](docs/ai/AI-03-hito-mantenimiento-calidad.md): Hito 3, mantenimiento y calidad.
 - [Registro de uso de IA](AI_USAGE.md).
+- [Planificación y dependencias](docs/planificacion.md): iteraciones, grafo de dependencias, dudas de la #15 y siguiente incremento.
 - [Modelo del registro](docs/diagrams/registro-usuarios.md), [decisiones de #10](docs/decisions/registro-usuarios.md), [decisión de #11](docs/decisions/registro-propietarios.md) y [decisión de #12](docs/decisions/inicio-sesion.md).
 
 - `docs/technical/`: base técnica y dependencias.
