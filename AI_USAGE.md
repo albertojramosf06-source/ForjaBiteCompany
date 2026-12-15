@@ -622,3 +622,23 @@ Codex ejecutó `.\mvnw.cmd clean verify` en una copia aislada de la rama. Las 76
 **Dependencia:** issue #59, correspondiente a la persistencia de reservas.
 
 Pendiente de revisión humana e integración.
+
+
+## 15/12/2026 — Alejandro Jiménez García-Oliva — Mis reservas (#62)
+
+**Uso de IA:** código base del ZIP compartido por el equipo, generado con Claude, y asistencia de ChatGPT para adaptar la funcionalidad, preparar código y pruebas y documentar los resultados.
+
+**Cambios realizados:**
+- Consulta de las reservas del inquilino identificado.
+- Pantalla de Mis reservas con fechas, alojamiento, precio total y estado.
+- Enlaces desde la portada y la ficha del alojamiento.
+- Diferenciación visual de los estados.
+- Incorporación de tres pruebas automatizadas.
+
+**Verificación humana:** ejecución de `.\mvnw.cmd clean verify`, con 100 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS. Comprobación manual desde el navegador con un inquilino sin reservas y posteriormente con una reserva confirmada de 150 euros.
+
+**Dependencias:** issues #59 y #60. Se ha adaptado la implementación para no depender de la issue #61.
+
+**Limitaciones:** los estados pendiente y rechazada se han comprobado mediante pruebas automatizadas. No se ha ejecutado un nuevo análisis de SonarQube.
+
+Pendiente de revisión por otro integrante e integración en main.
