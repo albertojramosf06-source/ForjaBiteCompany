@@ -14,6 +14,10 @@ import java.util.Optional;
 
 @Service
 public class PropiedadService {
+    private static final int MAX_TITULO = 100;
+    private static final int MAX_UBICACION = 100;
+    private static final int MAX_DESCRIPCION = 1000;
+
     private final UsuarioRepository usuarios;
     private final PropiedadRepository propiedades;
     private final ReservaService reservas;
@@ -29,7 +33,7 @@ public class PropiedadService {
     }
 
     /**
-     * Búsqueda de alojamientos (#4). Todos los criterios son opcionales.
+     * Búsqueda de alojamientos (#4). Cada filtro es opcional.
      * Las fechas se validan con las mismas reglas que la reserva (#60) y un alojamiento
      * solo aparece si está libre durante todo el periodo, según ReservaService.estaLibre.
      */
@@ -73,16 +77,16 @@ public class PropiedadService {
     public void publicar(Long usuarioId, String titulo, String ubicacion, String descripcion,
                          String precio, String tipo, String modalidad) {
         Usuario propietario = exigirPropietario(usuarioId);
-        validarTexto(titulo, 100, "El título");
-        validarTexto(ubicacion, 100, "La ubicación");
-        validarTexto(descripcion, 1000, "La descripción");
+        validarTexto(titulo, MAX_TITULO, "El título");
+        validarTexto(ubicacion, MAX_UBICACION, "La ubicación");
+        validarTexto(descripcion, MAX_DESCRIPCION, "La descripción");
         if (!"VIVIENDA".equals(tipo) && !"HABITACION".equals(tipo)) {
             throw new IllegalArgumentException("Selecciona un tipo de alojamiento.");
         }
         if (!"INMEDIATA".equals(modalidad) && !"CONFIRMACION".equals(modalidad)) {
             throw new IllegalArgumentException("Selecciona una modalidad de reserva.");
         }
-        if (!precio.matches("[0-9]{1,8}([.,][0-9]{1,2})?")) {
+        if (!precio.matches("\\d{1,8}([.,]\\d{1,2})?")) {
             throw new IllegalArgumentException("Introduce un precio de hasta ocho cifras y dos decimales.");
         }
         BigDecimal importe = new BigDecimal(precio.replace(',', '.'));

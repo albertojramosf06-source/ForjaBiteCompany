@@ -47,15 +47,16 @@ public class Usuario {
         // JPA necesita un constructor sin argumentos para recuperar las entidades.
     }
 
-        public Usuario(String email, String nombre, String apellidos, String tipoDocumento, String paisEmisor, String numeroDocumento, String rol, String contrasena) { //Añadido nuevo para #12
+    public Usuario(String email, String nombre, String apellidos, DocumentoIdentidad documento,
+                   String rol, String contrasena) {
         this.email = email;
-        this.rol = rol; //Linea añadida para #11
+        this.rol = rol;
         this.nombre = nombre;
         this.apellidos = apellidos;
-        this.tipoDocumento = tipoDocumento;
-        this.paisEmisor = paisEmisor;
-        this.numeroDocumento = numeroDocumento;
-        this.contrasena = contrasena; //Añadido nuevo para #12
+        this.tipoDocumento = documento.tipo();
+        this.paisEmisor = documento.paisEmisor();
+        this.numeroDocumento = documento.numero();
+        this.contrasena = contrasena;
     }
 
     public Long getId() {

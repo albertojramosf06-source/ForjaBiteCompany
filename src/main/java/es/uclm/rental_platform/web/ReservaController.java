@@ -3,6 +3,7 @@ package es.uclm.rental_platform.web;
 import es.uclm.rental_platform.domain.Reserva;
 import es.uclm.rental_platform.service.ReservaService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,8 +11,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -39,18 +38,18 @@ public class ReservaController {
                            RedirectAttributes redirectAttributes) {
 
         if (usuarioId == null) {
-            return "redirect:/iniciar-sesion";
+            return LOGIN;
         }
         try {
             Reserva reserva = reservaService.reservar(usuarioId, id, entrada, salida, metodoPago);
             if ("CONFIRMADA".equals(reserva.getEstado())) {
-                redirectAttributes.addFlashAttribute("exito", "Tu reserva está confirmada.");
+                redirectAttributes.addFlashAttribute(EXITO, "Tu reserva está confirmada.");
             } else {
-                redirectAttributes.addFlashAttribute("exito", "Solicitud enviada. Falta que el propietario la confirme.");
+                redirectAttributes.addFlashAttribute(EXITO, "Solicitud enviada. Falta que el propietario la confirme.");
             }
         } catch (IllegalArgumentException exception) {
             //Se guardan las fechas para que no tenga que ponerlas otra vez
-            redirectAttributes.addFlashAttribute("error", exception.getMessage());
+            redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
             redirectAttributes.addFlashAttribute("entrada", entrada);
             redirectAttributes.addFlashAttribute("salida", salida);
             redirectAttributes.addFlashAttribute("metodoPago", metodoPago);
@@ -105,7 +104,7 @@ public class ReservaController {
     @GetMapping("/reservas")
     public String mostrarMisReservas(@SessionAttribute(required = false) Long usuarioId, Model model) {
         if (usuarioId == null) {
-            return "redirect:/iniciar-sesion";
+            return LOGIN;
         }
         model.addAttribute("reservas", reservaService.misReservas(usuarioId));
         return "reservas";
@@ -113,9 +112,7 @@ public class ReservaController {
 
     // Igual que en PropiedadController.
     @ExceptionHandler(SecurityException.class)
-    @ResponseStatus(HttpStatus.FORBIDDEN)
-    @ResponseBody
-    public String accesoDenegado(SecurityException exception) {
-        return exception.getMessage();
+    public ResponseEntity<String> accesoDenegado(SecurityException exception) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
     }
 }

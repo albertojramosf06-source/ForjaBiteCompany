@@ -3,6 +3,7 @@ package es.uclm.rental_platform.repository;
 import es.uclm.rental_platform.domain.Pago; //Añadido nuevo para #63
 import es.uclm.rental_platform.domain.Propiedad;
 import es.uclm.rental_platform.domain.Reserva;
+import es.uclm.rental_platform.domain.DocumentoIdentidad;
 import es.uclm.rental_platform.domain.Usuario;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,9 +40,9 @@ class ReservaRepositoryTests {
     @BeforeEach
     void preparar() {
         inquilino = usuarioRepository.saveAndFlush(new Usuario("ana@example.com", "Ana", "García",
-                "DNI", "ES", "12345678Z", "INQUILINO", "contrasenaCifrada"));
+                new DocumentoIdentidad("DNI", "ES", "12345678Z"), "INQUILINO", "contrasenaCifrada"));
         propietario = usuarioRepository.saveAndFlush(new Usuario("eva@example.com", "Eva", "Díaz",
-                "DNI", "ES", "87654321X", "PROPIETARIO", "contrasenaCifrada"));
+                new DocumentoIdentidad("DNI", "ES", "87654321X"), "PROPIETARIO", "contrasenaCifrada"));
         casa = propiedadRepository.saveAndFlush(new Propiedad(propietario, "Casa del río", "Toledo",
                 "Junto al puente", new BigDecimal("50.00"), "VIVIENDA", "CONFIRMACION"));
     }

@@ -16,6 +16,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class UsuarioController {
+    private static final String VISTA_REGISTRO = "registro";
+    private static final String ERROR = "error";
+
 
     private final UsuarioService usuarioService;
 
@@ -41,7 +44,7 @@ public class UsuarioController {
 
     @GetMapping("/usuarios/registro")
     public String mostrarRegistro() {
-        return "registro";
+        return VISTA_REGISTRO;
     }
 
     @PostMapping("/usuarios/registro")
@@ -58,21 +61,21 @@ public class UsuarioController {
             redirectAttributes.addFlashAttribute("exito", "Tu usuario se ha registrado correctamente.");
             return volverAlInicio(redirectAttributes);
         } catch (FormularioException exception) { //Añadido nuevo para #65
-            model.addAttribute("error", exception.getMessage());
+            model.addAttribute(ERROR, exception.getMessage());
             model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
         } catch (DataIntegrityViolationException exception) {
-            model.addAttribute("error", "No se ha podido guardar el usuario. Revisa los datos y comprueba que el email o el documento no estén registrados.");
+            model.addAttribute(ERROR, "No se ha podido guardar el usuario. Revisa los datos y comprueba que el email o el documento no estén registrados.");
         }
             //Apartir de esta linea he modificado y añadido para #11
                 conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
-        return "registro";
+        return VISTA_REGISTRO;
     }
 
     // Mismo formulario que el de usuarios, con los textos de propietario.
     @GetMapping("/propietarios/registro")
     public String mostrarRegistroPropietario(Model model) {
         model.addAttribute("esPropietario", true);
-        return "registro";
+        return VISTA_REGISTRO;
     }
 
     @PostMapping("/propietarios/registro")
@@ -89,15 +92,15 @@ public class UsuarioController {
             redirectAttributes.addFlashAttribute("exito", "Te has registrado como propietario correctamente.");
             return volverAlInicio(redirectAttributes);
         } catch (FormularioException exception) { //Añadido nuevo para #65
-            model.addAttribute("error", exception.getMessage());
+            model.addAttribute(ERROR, exception.getMessage());
             model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
         } catch (DataIntegrityViolationException exception) {
-            model.addAttribute("error", "No se ha podido guardar el propietario. Revisa los datos y comprueba que el email o el documento no estén registrados.");
+            model.addAttribute(ERROR, "No se ha podido guardar el propietario. Revisa los datos y comprueba que el email o el documento no estén registrados.");
         }
 
         conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
         model.addAttribute("esPropietario", true);
-        return "registro";
+        return VISTA_REGISTRO;
     }
 
     private String volverAlInicio(RedirectAttributes redirectAttributes) {

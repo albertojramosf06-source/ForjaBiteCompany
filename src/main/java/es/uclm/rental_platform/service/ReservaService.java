@@ -18,6 +18,7 @@ import java.util.List;
 //Añadido nuevo para #60
 @Service
 public class ReservaService {
+    private static final int LONGITUD_FECHA_ISO = 10;
 
     private static final String PENDIENTE = "PENDIENTE"; //Añadido nuevo para #61
 
@@ -59,7 +60,7 @@ public class ReservaService {
         long noches = ChronoUnit.DAYS.between(fechaEntrada, fechaSalida);
         BigDecimal total = propiedad.getPrecio().multiply(BigDecimal.valueOf(noches));
 
-        String estado = "PENDIENTE";
+        String estado = PENDIENTE;
         if ("INMEDIATA".equals(propiedad.getModalidad())) {
             estado = "CONFIRMADA"; //si es inmediata no hace falta esperar al propietario
         }
@@ -130,7 +131,7 @@ public class ReservaService {
     public LocalDate leerFecha(String fecha) {
 
         //Las fechas llegan asi: 2026-12-20, o sea 10 caracteres
-        if (fecha == null || fecha.length() != 10) {
+        if (fecha == null || fecha.length() != LONGITUD_FECHA_ISO) {
             throw new IllegalArgumentException("Elige la fecha de entrada y la de salida.");
         }
         try {
