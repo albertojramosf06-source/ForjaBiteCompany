@@ -658,4 +658,17 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Verificación humana:** he pasado `.\mvnw.cmd clean verify` con 109 pruebas correctas, 0 fallos y BUILD SUCCESS. En el navegador envié dos solicitudes y comprobé el orden, las noches, el total y el aviso.
 
-**Pendiente:** ver en el navegador el arreglo y los dos botones, que de momento están comprobados con las pruebas automáticas.
+**Comprobado después:** en el navegador, los dos botones se ven sin mover la barra, y confirmar y rechazar funcionan.
+
+## 15/12/2026 — Carlos — Errores junto al campo (#65)
+
+**Uso de IA:** Claude como apoyo. Me propuso varias formas de hacerlo y hicimos juntos el código, luego lo ejecute para revisar que todo habia quedado bien.
+
+**Qué decidí yo:** que salieran todos los errores a la vez y no solo el primero, cada uno debajo de su campo, como pusimos en el trabajo de IPO.
+
+**Cambios realizados:**
+- El registro apunta todos los errores y los devuelve juntos, en vez de pararse en el primero.
+- El campo que está mal sale con borde rojo y su mensaje debajo.
+- Cuatro pruebas nuevas.
+
+**Verificación humana:** he pasado `.\mvnw.cmd clean verify` con 113 pruebas correctas, 0 fallos y BUILD SUCCESS. En el navegador puse un email repetido y un DNI incorrecto: salieron los dos errores a la vez y se conservó lo escrito, menos la contraseña.

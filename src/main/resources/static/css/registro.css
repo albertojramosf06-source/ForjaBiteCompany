@@ -130,6 +130,10 @@ textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; paddin
 .boton-secundario { background: transparent; color: var(--verde); border: 1px solid #b7c9b0; }
 .boton-secundario:hover { background: #e6ebdf; }
 
+/* Añadido nuevo para #65 */
+.campo-mal { border: 2px solid #b3372a; }
+.texto-error { color: #923b22; font-size: 13px; line-height: 1.5; margin: 8px 0 0; }
+
 /* Añadido nuevo para #62 */
 .datos-reserva { color: var(--gris); line-height: 1.7; margin: 0 0 18px; }
 

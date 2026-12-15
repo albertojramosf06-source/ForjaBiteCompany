@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals; //Añadido nuevo para #12
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.util.Map; //Añadido nuevo para #65
+import java.util.Set; //Añadido nuevo para #65
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:usuarios_service_test;DB_CLOSE_ON_EXIT=FALSE")
 @Transactional
@@ -376,6 +378,45 @@ class UsuarioServiceTests {
             assertThrows(IllegalArgumentException.class, () -> usuarioService.iniciarSesion(vacio, CONTRASENA));
             assertThrows(IllegalArgumentException.class, () -> usuarioService.iniciarSesion("ana@example.com", vacio));
         }
+    }
+
+    //Añadido nuevo para #65
+    private Map<String, String> erroresDe(String email, String nombre, String tipoDocumento,
+                                          String paisEmisor, String numeroDocumento, String contrasena) {
+        FormularioException error = assertThrows(FormularioException.class, () ->
+                usuarioService.registrarUsuario(email, nombre, "García", tipoDocumento, paisEmisor, numeroDocumento, contrasena));
+
+        return error.getErrores();
+    }
+
+    @Test
+    void salenTodosLosErroresALaVez() {
+        Map<String, String> errores = erroresDe("ana", " ", "PASAPORTE", "XX", "AB-1", "corta");
+
+        assertEquals(Set.of("email", "nombre", "paisEmisor", "numeroDocumento", "contrasena"), errores.keySet());
+        assertEquals("Introduce un email válido, por ejemplo nombre@dominio.com.", errores.get("email"));
+        assertEquals("Todos los campos son obligatorios.", errores.get("nombre"));
+        assertEquals("Selecciona un país emisor válido.", errores.get("paisEmisor"));
+        assertEquals(0, usuarioRepository.count());
+    }
+
+    @Test
+    void soloSeMarcaElCampoQueEstaMal() {
+        assertEquals(Set.of("numeroDocumento"), erroresDe("ana@example.com", "Ana", "DNI", "", "12345678A", CONTRASENA).keySet());
+        assertEquals(Set.of("paisEmisor"), erroresDe("ana@example.com", "Ana", "PASAPORTE", "", "AB12345", CONTRASENA).keySet());
+        assertEquals(Set.of("tipoDocumento"), erroresDe("ana@example.com", "Ana", "OTRO", "", "12345678Z", CONTRASENA).keySet());
+        assertEquals(Set.of("contrasena"), erroresDe("ana@example.com", "Ana", "DNI", "", "12345678Z", null).keySet());
+    }
+
+    @Test
+    void emailYDocumentoRepetidosSalenJuntos() {
+        usuarioService.registrarUsuario("ana@example.com", "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA);
+
+        Map<String, String> errores = erroresDe("ANA@example.com", "Otra", "DNI", "ES", "12345678z", CONTRASENA);
+
+        assertEquals("Ya existe un usuario con ese email.", errores.get("email"));
+        assertEquals("Ya existe un usuario con ese documento y país emisor.", errores.get("numeroDocumento"));
+        assertEquals(1, usuarioRepository.count());
     }
 
 }

@@ -229,4 +229,22 @@ class UsuarioControllerTests {
         assertEquals(0, usuarioRepository.count());
     }
 
+    //Añadido nuevo para #65
+    @Test
+    void cadaErrorSaleDebajoDeSuCampo() throws Exception {
+        String[] rutas = {"/usuarios/registro", "/propietarios/registro"};
+
+        for (String ruta : rutas) {
+            mockMvc.perform(post(ruta).param("email", "ana@example.com")
+                            .param("nombre", "   ").param("apellidos", "García").param("tipoDocumento", "DNI").param("numeroDocumento", "12345678A").param("contrasena", "corta"))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(containsString("Revisa los campos marcados.")))
+                    .andExpect(content().string(containsString("<p class=\"texto-error\" role=\"alert\">La contraseña debe tener entre 8 y 72 caracteres.</p>")))
+                    .andExpect(content().string(containsString("<p class=\"texto-error\" role=\"alert\">Todos los campos son obligatorios.</p>")))
+                    .andExpect(content().string(containsString("<p class=\"texto-error\" role=\"alert\">El DNI debe tener ocho cifras y una letra de control correcta.</p>")))
+                    .andExpect(content().string(containsString("value=\"ana@example.com\""))); //lo que estaba bien se queda escrito
+        }
+        assertEquals(0, usuarioRepository.count());
+    }
+
 }
