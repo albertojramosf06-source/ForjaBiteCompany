@@ -590,4 +590,17 @@ Comprobación manual: dos solicitudes, del 28 al 31 y del 17 al 19 de diciembre.
 - **Causa:** la tabla tiene ocho columnas y no cabía.
 - **Por qué no lo vieron las pruebas:** comprueban el contenido de la página, no cómo se ve.
 - **Solución:** en ventanas de menos de 1150 px se juntan las columnas y los botones van uno encima del otro.
-- **Pendiente:** volver a mirarlo en el navegador.
+- **Comprobado** en el navegador el 15/12/2026: los botones se ven sin mover la barra, y confirmar y rechazar funcionan.
+
+## Errores junto al campo (#65)
+
+| Caso | Resultado esperado |
+|---|---|
+| Varios campos mal | Salen todos los errores a la vez, cada uno en su campo. |
+| Un solo campo mal | Solo se marca ese. |
+| Email y documento repetidos | Salen los dos avisos juntos. |
+| Registro de usuarios y de propietarios | Funciona igual en los dos y conserva lo escrito, menos la contraseña. |
+
+Verificación del 15/12/2026: 113 pruebas ejecutadas correctamente, sin fallos, errores ni omisiones. BUILD SUCCESS.
+
+Comprobación manual: registro con un email repetido y el DNI 12345678A. Salieron los dos errores a la vez, cada uno debajo de su campo.

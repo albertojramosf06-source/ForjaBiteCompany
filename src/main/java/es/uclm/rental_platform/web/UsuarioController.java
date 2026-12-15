@@ -1,5 +1,6 @@
 package es.uclm.rental_platform.web;
 
+import es.uclm.rental_platform.service.FormularioException; //Añadido nuevo para #65
 import es.uclm.rental_platform.service.UsuarioService;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
@@ -32,6 +33,12 @@ public class UsuarioController {
         return paises;
     }
 
+    //Añadido nuevo para #65: al abrir el formulario todavia no hay errores
+    @ModelAttribute("errores")
+    public Map<String, String> errores() {
+        return Map.of();
+    }
+
     @GetMapping("/usuarios/registro")
     public String mostrarRegistro() {
         return "registro";
@@ -50,8 +57,9 @@ public class UsuarioController {
             usuarioService.registrarUsuario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento, contrasena); //Añadido nuevo para #12
             redirectAttributes.addFlashAttribute("exito", "Tu usuario se ha registrado correctamente.");
             return volverAlInicio(redirectAttributes);
-        } catch (IllegalArgumentException exception) {
+        } catch (FormularioException exception) { //Añadido nuevo para #65
             model.addAttribute("error", exception.getMessage());
+            model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
         } catch (DataIntegrityViolationException exception) {
             model.addAttribute("error", "No se ha podido guardar el usuario. Revisa los datos y comprueba que el email o el documento no estén registrados.");
         }
@@ -80,8 +88,9 @@ public class UsuarioController {
             usuarioService.registrarPropietario(email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento, contrasena); //Añadido nuevo para #12
             redirectAttributes.addFlashAttribute("exito", "Te has registrado como propietario correctamente.");
             return volverAlInicio(redirectAttributes);
-        } catch (IllegalArgumentException exception) {
+        } catch (FormularioException exception) { //Añadido nuevo para #65
             model.addAttribute("error", exception.getMessage());
+            model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
         } catch (DataIntegrityViolationException exception) {
             model.addAttribute("error", "No se ha podido guardar el propietario. Revisa los datos y comprueba que el email o el documento no estén registrados.");
         }
