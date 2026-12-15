@@ -583,3 +583,11 @@ Con `.\mvnw.cmd clean verify` pasaron 75 pruebas, sin fallos, errores ni omision
 ### Seguimiento de la PR #54 · Registro de usuarios y propietarios
 
 Jorge pidió volver al inicio tras crear una cuenta y aceptó ofrecer el acceso a la sesión en esa primera visita. Codex ajustó las redirecciones de ambos registros y las vistas, manteniendo el formulario ante errores. Se ampliaron las comprobaciones de CP-02 y CP-20 con la misma sesión de MockMvc para verificar la confirmación, su desaparición al recargar y la existencia de una única cuenta. La nueva ejecución de `.\mvnw.cmd clean verify` superó las 73 pruebas sin fallos, errores ni omisiones.
+
+## 14/12/2026 · Jorge Martín Sánchez · Codex · Consulta de inmuebles (#14)
+
+Jorge eligió preparar una rama separada sobre la #54. Codex añadió enlaces desde el catálogo, consulta por identificador y una ficha pública sin datos personales del propietario. El cambio aprovecha el repositorio JPA existente. Quedan fuera las fotos, la búsqueda por fechas y las reservas.
+
+Codex ejecutó `.\mvnw.cmd clean verify` en una copia aislada de la rama. Las 76 pruebas pasaron, incluidas tres nuevas para el listado vacío, la consulta entre dos anuncios y el identificador inexistente. La revisión humana y la verificación de la versión final siguen pendientes.
+
+**15/12/2026.** Al sincronizar la #55 con la #54 (`287fd8b`), Codex repitió la verificación en una copia limpia con 78 pruebas superadas. En otra copia temporal probó el conjunto de funcionalidades del ZIP generado con Claude, manteniendo las cookies de la #54. Pasaron 127 pruebas. Esta última cifra corresponde al ensayo del ZIP y queda fuera del alcance de la #55.

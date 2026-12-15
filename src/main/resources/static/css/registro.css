@@ -110,4 +110,14 @@ textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; paddin
     .publicar { grid-template-columns: 2fr 3fr; gap: 36px; }
 }
 @media (max-width: 900px) { .publicar .fila { grid-template-columns: 1fr; gap: 0; } }
+.enlace-ficha { display: inline-flex; gap: 12px; align-items: center; padding: 14px 0; font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+.ficha { overflow-wrap: anywhere; }
+.ficha > .enlace-ficha { margin-bottom: 36px; }
+.detalle-alojamiento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 30%); align-items: start; gap: 56px; }
+.detalle-alojamiento .resumen { margin-top: 28px; padding-top: 24px; border-top: 1px solid #dce1d5; font-size: 17px; line-height: 1.7; }
+.importe { margin: 12px 0 24px; font: 36px Georgia, serif; }
+@media (max-width: 760px) {
+    .detalle-alojamiento { grid-template-columns: 1fr; gap: 16px; }
+    .ficha > .enlace-ficha { margin-bottom: 20px; }
+}
 [hidden] { display: none !important; }

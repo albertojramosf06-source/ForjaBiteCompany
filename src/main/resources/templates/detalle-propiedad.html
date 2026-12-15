@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${oferta != null ? oferta.titulo : 'Alojamiento no encontrado'} + ' · ForjaBiteCompany'"></title>
+    <link rel="stylesheet" th:href="@{/css/registro.css}">
+</head>
+<body>
+<header th:replace="~{home :: cabecera}"></header>
+<main class="inicio ficha">
+    <a class="enlace-ficha" th:href="@{/#ofertas}"><span aria-hidden="true">←</span> Todos los alojamientos</a>
+    <article th:if="${oferta != null}" class="detalle-alojamiento">
+        <div>
+            <p class="antetitulo" th:text="${oferta.tipo == 'VIVIENDA' ? 'Vivienda completa' : 'Habitación individual'}"></p>
+            <h1 th:text="${oferta.titulo}"></h1>
+            <strong th:text="${oferta.ubicacion}"></strong>
+            <p class="resumen" th:text="${oferta.descripcion}"></p>
+        </div>
+        <section class="tarjeta">
+            <h2 class="antetitulo">Precio por noche</h2>
+            <p class="importe" th:text="${#numbers.formatDecimal(oferta.precio, 1, 'POINT', 2, 'COMMA')} + ' €'"></p>
+            <span class="modalidad" th:text="${oferta.modalidad == 'INMEDIATA' ? 'Reserva inmediata' : 'Con confirmación'}"></span>
+        </section>
+    </article>
+    <h1 th:unless="${oferta != null}">Alojamiento no encontrado</h1>
+</main>
+</body>
+</html>
