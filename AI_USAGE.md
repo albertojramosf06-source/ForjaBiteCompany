@@ -701,3 +701,24 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Pendiente:** revisión de otro integrante e integración.
 
+15/12/2026 — Diego López Barriocanal — Documentación final (#58)
+
+Intervención humana: Diego ha incorporado los documentos, ejecutado las pruebas, realizado los commits y creado la PR #77.
+
+Uso de IA: ChatGPT como apoyo para revisar el código existente, actualizar la documentación y comprobar su coherencia con las funcionalidades implementadas.
+
+Cambios realizados:
+
+- Actualización del README.
+- Actualización del Plan de Gestión de Configuración.
+- Elaboración de los diagramas de entidades y reservas.
+- Documentación de las decisiones técnicas.
+- Actualización de los enlaces entre documentos.
+- Corrección de la documentación del cierre de sesión tras la revisión de Carlos.
+
+Verificación: ejecución de ".\mvnw.cmd clean verify" con 150 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS. JaCoCo ha analizado 17 clases.
+
+Limitaciones: no se ha modificado código Java ni se ha realizado un nuevo análisis de SonarQube.
+
+Pendiente: revisión humana e integración de la PR #77.
+
