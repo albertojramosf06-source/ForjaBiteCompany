@@ -1,0 +1,154 @@
+package es.uclm.rental_platform.service;
+
+import es.uclm.rental_platform.domain.Propiedad;
+import es.uclm.rental_platform.domain.Reserva;
+import es.uclm.rental_platform.domain.Usuario;
+import es.uclm.rental_platform.repository.PropiedadRepository;
+import es.uclm.rental_platform.repository.ReservaRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+//Añadido nuevo para #60
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:reservas_test;DB_CLOSE_ON_EXIT=FALSE")
+@Transactional
+class ReservaServiceTests {
+
+    private static final String CONTRASENA = "secreta123";
+
+    @Autowired private ReservaService reservaService;
+    @Autowired private UsuarioService usuarioService;
+    @Autowired private ReservaRepository reservaRepository;
+    @Autowired private PropiedadRepository propiedadRepository;
+
+    private Usuario inquilino;
+    private Usuario propietario;
+    private Propiedad inmediata;
+    private Propiedad conSolicitud;
+
+    @BeforeEach
+    void preparar() {
+        inquilino = usuarioService.registrarUsuario("ana@example.com", "Ana", "García", "DNI", "ES", "12345678Z", CONTRASENA);
+        propietario = usuarioService.registrarPropietario("eva@example.com", "Eva", "Díaz", "DNI", "ES", "87654321X", CONTRASENA);
+        inmediata = propiedadRepository.saveAndFlush(new Propiedad(propietario, "Casa del río", "Toledo",
+                "Junto al puente", new BigDecimal("75.50"), "VIVIENDA", "INMEDIATA"));
+        conSolicitud = propiedadRepository.saveAndFlush(new Propiedad(propietario, "Habitación norte", "Talavera",
+                "Con vistas", new BigDecimal("30.00"), "HABITACION", "CONFIRMACION"));
+    }
+
+    //Fecha dentro de x dias, para que las pruebas no caduquen
+    private String dentroDe(int dias) {
+        return LocalDate.now().plusDays(dias).toString();
+    }
+
+    private void comprobarError(String mensaje, Propiedad propiedad, String entrada, String salida) {
+        Long usuarioId = inquilino.getId();
+        Long propiedadId = propiedad.getId();
+        long antes = reservaRepository.count();
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                reservaService.reservar(usuarioId, propiedadId, entrada, salida));
+
+        assertEquals(mensaje, error.getMessage());
+        assertEquals(antes, reservaRepository.count());
+    }
+
+    @Test
+    void reservaInmediataQuedaConfirmadaConSuTotal() {
+        Reserva reserva = reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13));
+
+        assertNotNull(reserva.getId());
+        assertEquals("CONFIRMADA", reserva.getEstado());
+        assertEquals(new BigDecimal("226.50"), reserva.getTotal()); //3 noches x 75,50
+        assertEquals(inquilino.getId(), reserva.getInquilino().getId());
+        assertEquals(LocalDate.now().plusDays(10), reserva.getFechaEntrada());
+    }
+
+    @Test
+    void conConfirmacionQuedaPendiente() {
+        Reserva reserva = reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(11));
+
+        assertEquals("PENDIENTE", reserva.getEstado());
+        assertEquals(new BigDecimal("30.00"), reserva.getTotal());
+    }
+
+    @Test
+    void sePuedeEntrarHoyPeroNoAyer() {
+        comprobarError("La fecha de entrada no puede ser un día pasado.", inmediata, dentroDe(-1), dentroDe(2));
+
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(0), dentroDe(1));
+        assertEquals(1, reservaRepository.count());
+    }
+
+    @Test
+    void laSalidaTieneQueSerDespuesDeLaEntrada() {
+        String mensaje = "La fecha de salida debe ser posterior a la de entrada.";
+
+        comprobarError(mensaje, inmediata, dentroDe(5), dentroDe(5));
+        comprobarError(mensaje, inmediata, dentroDe(5), dentroDe(4));
+    }
+
+    @Test
+    void rechazarFechasVaciasOMalEscritas() {
+        String[] fechasMalas = {null, "", "hola", "2030-02-31", "10/05/2030"};
+
+        for (String fechaMala : fechasMalas) {
+            comprobarError("Elige la fecha de entrada y la de salida.", inmediata, fechaMala, dentroDe(5));
+            comprobarError("Elige la fecha de entrada y la de salida.", inmediata, dentroDe(5), fechaMala);
+        }
+    }
+
+    @Test
+    void noSePuedeReservarSiEstaOcupado() {
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13));
+
+        comprobarError("El alojamiento está ocupado en esas fechas. Prueba con otras.",
+                inmediata, dentroDe(12), dentroDe(15));
+    }
+
+    @Test
+    void sePuedeReservarJustoDespuesDeOtraOEnOtroAlojamiento() {
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(10), dentroDe(13));
+
+        reservaService.reservar(inquilino.getId(), inmediata.getId(), dentroDe(13), dentroDe(14));
+        reservaService.reservar(inquilino.getId(), conSolicitud.getId(), dentroDe(10), dentroDe(13));
+
+        assertEquals(3, reservaRepository.count());
+    }
+
+    @Test
+    void soloReservanLosInquilinos() {
+        Long propietarioId = propietario.getId();
+        Long propiedadId = inmediata.getId();
+        String entrada = dentroDe(10);
+        String salida = dentroDe(11);
+
+        SecurityException error = assertThrows(SecurityException.class, () ->
+                reservaService.reservar(propietarioId, propiedadId, entrada, salida));
+
+        assertEquals("Solo los inquilinos pueden reservar.", error.getMessage());
+        assertEquals(0, reservaRepository.count());
+    }
+
+    @Test
+    void noSePuedeReservarUnAlojamientoQueNoExiste() {
+        Long usuarioId = inquilino.getId();
+        String entrada = dentroDe(10);
+        String salida = dentroDe(11);
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                reservaService.reservar(usuarioId, 99999L, entrada, salida));
+
+        assertEquals("Ese alojamiento ya no existe.", error.getMessage());
+    }
+
+}

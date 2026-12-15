@@ -604,3 +604,21 @@ Codex ejecutó `.\mvnw.cmd clean verify` en una copia aislada de la rama. Las 76
 **Verificación humana:** Diego ha incorporado los archivos y ejecutado `.\mvnw.cmd clean verify`. Resultado: 83 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS.
 
 **Pendiente:** revisión por otro integrante e integración en main.
+
+## 15/12/2026 — Diego — Reservar alojamiento (#60)
+
+**Uso de IA:** código base del ZIP compartido por el equipo, generado con Claude, y asistencia de ChatGPT durante la integración.
+
+**Cambios realizados:**
+- Servicio y controlador de reservas.
+- Selección y validación de fechas.
+- Comprobación de disponibilidad.
+- Cálculo de noches y precio total.
+- Gestión del estado inicial de la reserva.
+- Incorporación de 14 pruebas automatizadas.
+
+**Verificación humana:** ejecución de `.\mvnw.cmd clean verify`, con 97 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS. Comprobación funcional desde el navegador.
+
+**Dependencia:** issue #59, correspondiente a la persistencia de reservas.
+
+Pendiente de revisión humana e integración.

@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDate; //Añadido nuevo para #60
+
 @Controller
 @RequestMapping("/propiedades")
 public class PropiedadController {
@@ -25,6 +27,7 @@ public class PropiedadController {
             vista.setStatus(HttpStatus.NOT_FOUND);
         } else {
             vista.addObject("oferta", inmueble.get());
+            vista.addObject("hoy", LocalDate.now().toString()); //Añadido nuevo para #60, para no dejar elegir dias pasados
         }
         return vista;
     }
