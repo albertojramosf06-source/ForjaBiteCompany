@@ -1,3 +1,4 @@
+
 // ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.web;
 
@@ -25,6 +26,7 @@ public class ReservaController {
 
   //Añadido nuevo para #61, se repetian mucho
   private static final String LOGIN = "redirect:/iniciar-sesion";
+  private static final String RECHAZO_VALIDACION = "Solicitud rechazada por validacion";
   private static final String EXITO = "exito";
   private static final String ERROR = "error";
 
@@ -53,7 +55,7 @@ public class ReservaController {
         redirectAttributes.addFlashAttribute(EXITO, "Solicitud enviada. Falta que el propietario la confirme.");
       }
     } catch (IllegalArgumentException exception) {
-      LOG.debug("Solicitud rechazada por validacion", exception);
+      LOG.debug(RECHAZO_VALIDACION, exception);
       //Se guardan las fechas para que no tenga que ponerlas otra vez
       redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
       redirectAttributes.addFlashAttribute("entrada", entrada);
@@ -85,7 +87,7 @@ public class ReservaController {
       reservaService.confirmar(usuarioId, id);
       redirectAttributes.addFlashAttribute(EXITO, "Reserva confirmada.");
     } catch (IllegalArgumentException exception) {
-      LOG.debug("Solicitud rechazada por validacion", exception);
+      LOG.debug(RECHAZO_VALIDACION, exception);
       redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
     }
     return "redirect:/reservas/solicitudes";
@@ -103,7 +105,7 @@ public class ReservaController {
       redirectAttributes.addFlashAttribute(EXITO,
           "Solicitud rechazada. Se ha devuelto el dinero y las fechas vuelven a estar libres.");
     } catch (IllegalArgumentException exception) {
-      LOG.debug("Solicitud rechazada por validacion", exception);
+      LOG.debug(RECHAZO_VALIDACION, exception);
       redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
     }
     return "redirect:/reservas/solicitudes";

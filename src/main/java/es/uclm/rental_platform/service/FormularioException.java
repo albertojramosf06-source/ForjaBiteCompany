@@ -1,3 +1,4 @@
+
 // ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.service;
 
@@ -13,5 +14,7 @@ public class FormularioException extends IllegalArgumentException {
     this.errores = errores;
   }
 
-  public Map<String, String> getErrores() { return errores; }
+  public Map<String, String> getErrores() {
+    return errores;
+  }
 }

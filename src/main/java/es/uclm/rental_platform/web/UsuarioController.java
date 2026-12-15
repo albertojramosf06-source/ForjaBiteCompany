@@ -1,3 +1,4 @@
+
 // ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.web;
 
@@ -66,17 +67,12 @@ public class UsuarioController {
           contrasena); //Añadido nuevo para #12
       redirectAttributes.addFlashAttribute("exito", "Tu usuario se ha registrado correctamente.");
       return volverAlInicio(redirectAttributes);
-    } catch (FormularioException exception) { //Añadido nuevo para #65
-      LOG.debug("Solicitud rechazada por validacion", exception);
-      model.addAttribute(ERROR, exception.getMessage());
-      model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
+    } catch (FormularioException exception) {
+      mostrarErrores(model, exception);
     } catch (DataIntegrityViolationException exception) {
-      LOG.warn("Registro rechazado por integridad de datos ({})", exception.getClass().getSimpleName());
-      model.addAttribute(ERROR, "No se ha podido guardar el usuario."
-          + " Revisa los datos y comprueba que el email o el documento no estén registrados.");
+      mostrarErrorIntegridad(model, exception, "usuario");
     }
-      //Apartir de esta linea he modificado y añadido para #11
-        conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
+    conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
     return VISTA_REGISTRO;
   }
 
@@ -101,19 +97,29 @@ public class UsuarioController {
           contrasena); //Añadido nuevo para #12
       redirectAttributes.addFlashAttribute("exito", "Te has registrado como propietario correctamente.");
       return volverAlInicio(redirectAttributes);
-    } catch (FormularioException exception) { //Añadido nuevo para #65
-      LOG.debug("Solicitud rechazada por validacion", exception);
-      model.addAttribute(ERROR, exception.getMessage());
-      model.addAttribute("errores", exception.getErrores()); //asi el html sabe que poner en cada campo
+    } catch (FormularioException exception) {
+      mostrarErrores(model, exception);
     } catch (DataIntegrityViolationException exception) {
-      LOG.warn("Registro rechazado por integridad de datos ({})", exception.getClass().getSimpleName());
-      model.addAttribute(ERROR, "No se ha podido guardar el propietario."
-          + " Revisa los datos y comprueba que el email o el documento no estén registrados.");
+      mostrarErrorIntegridad(model, exception, "propietario");
     }
 
     conservarDatos(model, email, nombre, apellidos, tipoDocumento, paisEmisor, numeroDocumento);
     model.addAttribute("esPropietario", true);
     return VISTA_REGISTRO;
+  }
+
+  private void mostrarErrores(Model model, FormularioException exception) {
+    LOG.debug("Solicitud rechazada por validacion", exception);
+    model.addAttribute(ERROR, exception.getMessage());
+    model.addAttribute("errores", exception.getErrores());
+  }
+
+  private void mostrarErrorIntegridad(Model model, DataIntegrityViolationException exception, String rol) {
+    // El mensaje de la base de datos puede incluir el correo o el documento.
+    LOG.warn("Registro de {} rechazado por integridad de datos ({})",
+        rol, exception.getMostSpecificCause().getClass().getSimpleName());
+    model.addAttribute(ERROR, "No se ha podido guardar el " + rol
+        + ". Revisa los datos y comprueba que el email o el documento no estén registrados.");
   }
 
   private String volverAlInicio(RedirectAttributes redirectAttributes) {

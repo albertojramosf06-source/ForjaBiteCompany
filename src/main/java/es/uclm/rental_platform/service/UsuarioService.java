@@ -1,3 +1,4 @@
+
 // ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.service;
 
@@ -29,8 +30,9 @@ public class UsuarioService {
   private static final String LETRAS_DNI = "TRWAGMYFPDXBNJZSQVHLCKE";
   private static final String CAMPO_EMAIL = "email"; //Añadido nuevo para #65, se repetian mucho
   private static final String CAMPO_DOCUMENTO = "numeroDocumento";
-  private final UsuarioRepository usuarioRepository;
   private static final BCryptPasswordEncoder PASSWORD_ENCODER = new BCryptPasswordEncoder();
+
+  private final UsuarioRepository usuarioRepository;
 
   public UsuarioService(UsuarioRepository usuarioRepository) {
     this.usuarioRepository = usuarioRepository;

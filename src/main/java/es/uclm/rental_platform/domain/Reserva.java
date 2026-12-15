@@ -1,3 +1,4 @@
+
 // ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.domain;
 
@@ -67,26 +68,48 @@ public class Reserva {
 
   }
 
-  public Pago getPago() { return pago; }
+  public Pago getPago() {
+    return pago;
+  }
 
-  public Long getId() { return id; }
+  public Long getId() {
+    return id;
+  }
 
-  public Usuario getInquilino() { return inquilino; }
+  public Usuario getInquilino() {
+    return inquilino;
+  }
 
-  public Propiedad getPropiedad() { return propiedad; }
+  public Propiedad getPropiedad() {
+    return propiedad;
+  }
 
-  public LocalDate getFechaEntrada() { return fechaEntrada; }
+  public LocalDate getFechaEntrada() {
+    return fechaEntrada;
+  }
 
-  public LocalDate getFechaSalida() { return fechaSalida; }
+  public LocalDate getFechaSalida() {
+    return fechaSalida;
+  }
 
   //Añadido nuevo para #61: no se guardan en la base de datos, salen de las fechas
-  public long getNoches() { return ChronoUnit.DAYS.between(fechaEntrada, fechaSalida); }
+  public long getNoches() {
+    return ChronoUnit.DAYS.between(fechaEntrada, fechaSalida);
+  }
 
-  public long getDiasQueFaltan() { return ChronoUnit.DAYS.between(LocalDate.now(), fechaEntrada); }
+  public long getDiasQueFaltan() {
+    return ChronoUnit.DAYS.between(LocalDate.now(), fechaEntrada);
+  }
 
-  public BigDecimal getTotal() { return total; }
+  public BigDecimal getTotal() {
+    return total;
+  }
 
-  public String getEstado() { return estado; }
+  public String getEstado() {
+    return estado;
+  }
 
-  public void setEstado(String estado) { this.estado = estado; }
+  public void setEstado(String estado) {
+    this.estado = estado;
+  }
 }

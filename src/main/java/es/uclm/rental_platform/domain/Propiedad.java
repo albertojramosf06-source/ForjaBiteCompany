@@ -1,3 +1,4 @@
+
 // ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.domain;
 
@@ -53,12 +54,28 @@ public class Propiedad {
     this.modalidad = modalidad;
   }
 
-  public Long getId() { return id; }
-  public Usuario getPropietario() { return propietario; }
-  public String getTitulo() { return titulo; }
-  public String getUbicacion() { return ubicacion; }
-  public String getDescripcion() { return descripcion; }
-  public BigDecimal getPrecio() { return precio; }
-  public String getTipo() { return tipo; }
-  public String getModalidad() { return modalidad; }
+  public Long getId() {
+    return id;
+  }
+  public Usuario getPropietario() {
+    return propietario;
+  }
+  public String getTitulo() {
+    return titulo;
+  }
+  public String getUbicacion() {
+    return ubicacion;
+  }
+  public String getDescripcion() {
+    return descripcion;
+  }
+  public BigDecimal getPrecio() {
+    return precio;
+  }
+  public String getTipo() {
+    return tipo;
+  }
+  public String getModalidad() {
+    return modalidad;
+  }
 }
