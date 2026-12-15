@@ -643,6 +643,23 @@ Pendiente de revisión humana e integración.
 
 Pendiente de revisión por otro integrante e integración en main.
 
+## 15/12/2026 — Carlos — Confirmar o rechazar solicitudes (#61)
+
+**Uso de IA:** Claude como apoyo. Me propuso varias formas de hacerlo y hicimos juntos el código, luego lo ejecute para revisar que todo habia quedado bien.
+
+**Qué decidí yo:** que las solicitudes salieran en una tabla para compararlas, en vez de en tarjetas, por lo que vimos en IPO de no cargar la memoria.
+
+**Cambios realizados:**
+- Pantalla de solicitudes pendientes, con la que entra antes primero y un aviso si faltan 3 días o menos.
+- Confirmar y rechazar, solo para el dueño del alojamiento.
+- Nueve pruebas nuevas.
+
+**Error encontrado al probarlo:** en una ventana estrecha la tabla no cabía y los botones Confirmar y Rechazar se quedaban fuera, a la derecha. Las pruebas no lo detectaban porque miran el contenido de la página, no cómo se ve. Se arregló en `solicitudes.css`, juntando las columnas cuando la ventana es pequeña.
+
+**Verificación humana:** he pasado `.\mvnw.cmd clean verify` con 109 pruebas correctas, 0 fallos y BUILD SUCCESS. En el navegador envié dos solicitudes y comprobé el orden, las noches, el total y el aviso.
+
+**Pendiente:** ver en el navegador el arreglo y los dos botones, que de momento están comprobados con las pruebas automáticas.
+
 ## 15/12/2026 — Alberto — Buscar alojamientos (#4)
 
 **Herramienta:** Claude (Claude Code), con acceso al repositorio. No pudo ejecutar Maven en su entorno porque Maven Central estaba bloqueado.

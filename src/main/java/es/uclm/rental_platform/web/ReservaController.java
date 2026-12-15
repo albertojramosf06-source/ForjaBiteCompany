@@ -19,6 +19,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class ReservaController {
 
+    //Añadido nuevo para #61, se repetian mucho
+    private static final String LOGIN = "redirect:/iniciar-sesion";
+    private static final String EXITO = "exito";
+    private static final String ERROR = "error";
+
     private final ReservaService reservaService;
 
     public ReservaController(ReservaService reservaService) {
@@ -51,6 +56,49 @@ public class ReservaController {
         return "redirect:/propiedades/" + id;
 
     }
+
+    //Añadido nuevo para #61
+    @GetMapping("/reservas/solicitudes")
+    public String mostrarSolicitudes(@SessionAttribute(required = false) Long usuarioId, Model model) {
+        if (usuarioId == null) {
+            return LOGIN;
+        }
+        model.addAttribute("solicitudes", reservaService.solicitudesPendientes(usuarioId));
+        return "solicitudes";
+    }
+
+    //Añadido nuevo para #61
+    @PostMapping("/reservas/{id}/confirmar")
+    public String confirmar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
+                            RedirectAttributes redirectAttributes) {
+        if (usuarioId == null) {
+            return LOGIN;
+        }
+        try {
+            reservaService.confirmar(usuarioId, id);
+            redirectAttributes.addFlashAttribute(EXITO, "Reserva confirmada.");
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
+        }
+        return "redirect:/reservas/solicitudes";
+    }
+
+    //Añadido nuevo para #61
+    @PostMapping("/reservas/{id}/rechazar")
+    public String rechazar(@PathVariable Long id, @SessionAttribute(required = false) Long usuarioId,
+                           RedirectAttributes redirectAttributes) {
+        if (usuarioId == null) {
+            return LOGIN;
+        }
+        try {
+            reservaService.rechazar(usuarioId, id);
+            redirectAttributes.addFlashAttribute(EXITO, "Solicitud rechazada. Las fechas vuelven a estar libres.");
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute(ERROR, exception.getMessage());
+        }
+        return "redirect:/reservas/solicitudes";
+    }
+
         //Añadido nuevo para #62
     @GetMapping("/reservas")
     public String mostrarMisReservas(@SessionAttribute(required = false) Long usuarioId, Model model) {

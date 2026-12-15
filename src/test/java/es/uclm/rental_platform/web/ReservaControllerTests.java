@@ -1,6 +1,7 @@
 package es.uclm.rental_platform.web;
 
 import es.uclm.rental_platform.domain.Propiedad;
+import es.uclm.rental_platform.domain.Reserva; //Añadido nuevo para #61
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.repository.PropiedadRepository;
 import es.uclm.rental_platform.repository.ReservaRepository;
@@ -21,6 +22,7 @@ import java.time.LocalDate;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue; //Añadido nuevo para #61
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -137,6 +139,95 @@ class ReservaControllerTests {
 
         assertEquals(0, reservaRepository.count());
     }
+
+    //Añadido nuevo para #61
+    private Long crearSolicitud() {
+        Reserva reserva = reservaRepository.saveAndFlush(new Reserva(inquilino, conSolicitud,
+                LocalDate.of(2030, 5, 10), LocalDate.of(2030, 5, 12), new BigDecimal("60.00"), "PENDIENTE"));
+        return reserva.getId();
+    }
+
+    @Test
+    void elPropietarioVeLaSolicitudYLaConfirma() throws Exception {
+        MockHttpSession sesion = sesionDe(propietario);
+        Long id = crearSolicitud();
+
+        mockMvc.perform(get("/").session(sesion))
+                .andExpect(content().string(containsString("href=\"/reservas/solicitudes\"")));
+        mockMvc.perform(get("/reservas/solicitudes").session(sesion))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Habitación norte")))
+                .andExpect(content().string(containsString("Ana García")))
+                .andExpect(content().string(containsString("10/05/2030")))
+                .andExpect(content().string(containsString("12/05/2030")))
+                .andExpect(content().string(containsString("60,00 €")));
+        mockMvc.perform(post("/reservas/{id}/confirmar", id).session(sesion))
+                .andExpect(redirectedUrl("/reservas/solicitudes"));
+        mockMvc.perform(get("/reservas/solicitudes").session(sesion))
+                .andExpect(content().string(containsString("Reserva confirmada.")))
+                .andExpect(content().string(containsString("No tienes solicitudes pendientes.")));
+
+        assertEquals("CONFIRMADA", reservaRepository.findById(id).orElseThrow().getEstado());
+    }
+
+    @Test
+    void rechazarSolicitudYAvisarSiYaEstabaContestada() throws Exception {
+        MockHttpSession sesion = sesionDe(propietario);
+        Long id = crearSolicitud();
+
+        mockMvc.perform(post("/reservas/{id}/rechazar", id).session(sesion))
+                .andExpect(flash().attribute("exito", "Solicitud rechazada. Las fechas vuelven a estar libres."));
+        assertEquals("RECHAZADA", reservaRepository.findById(id).orElseThrow().getEstado());
+
+        mockMvc.perform(post("/reservas/{id}/rechazar", id).session(sesion))
+                .andExpect(flash().attribute("error", "Esa solicitud ya estaba contestada."));
+        mockMvc.perform(post("/reservas/{id}/confirmar", id).session(sesion))
+                .andExpect(flash().attribute("error", "Esa solicitud ya estaba contestada."));
+        assertEquals("RECHAZADA", reservaRepository.findById(id).orElseThrow().getEstado());
+    }
+
+    @Test
+    void lasSolicitudesSonSoloParaElPropietario() throws Exception {
+        Long id = crearSolicitud();
+
+        mockMvc.perform(get("/reservas/solicitudes")).andExpect(redirectedUrl("/iniciar-sesion"));
+        mockMvc.perform(post("/reservas/{id}/confirmar", id)).andExpect(redirectedUrl("/iniciar-sesion"));
+        mockMvc.perform(post("/reservas/{id}/rechazar", id)).andExpect(redirectedUrl("/iniciar-sesion"));
+        mockMvc.perform(get("/reservas/solicitudes").session(sesionDe(inquilino))).andExpect(status().isForbidden());
+        mockMvc.perform(post("/reservas/{id}/confirmar", id).session(sesionDe(inquilino))).andExpect(status().isForbidden());
+        mockMvc.perform(get("/").session(sesionDe(inquilino)))
+                .andExpect(content().string(not(containsString("/reservas/solicitudes"))));
+
+        assertEquals("PENDIENTE", reservaRepository.findById(id).orElseThrow().getEstado());
+    }
+
+    //Se piden por la web y no con new Reserva para que siga valiendo cuando la reserva lleve el pago (#63)
+    private void pedir(int entrada, int salida) throws Exception {
+        mockMvc.perform(post("/propiedades/{id}/reservar", conSolicitud.getId()).session(sesionDe(inquilino))
+                        .param("entrada", dentroDe(entrada)).param("salida", dentroDe(salida)).param("metodoPago", "PAYPAL"))
+                .andExpect(flash().attribute("exito", "Solicitud enviada. Falta que el propietario la confirme."));
+    }
+
+    @Test
+    void lasSolicitudesSalenEnTablaYLaQueEntraAntesPrimero() throws Exception {
+        MockHttpSession sesion = sesionDe(propietario);
+        pedir(20, 25);
+        pedir(4, 6);
+
+        String html = mockMvc.perform(get("/reservas/solicitudes").session(sesion))
+                .andExpect(content().string(containsString("<td class=\"numero\">2</td>"))) //las noches
+                .andExpect(content().string(containsString("<td class=\"numero\">5</td>")))
+                .andExpect(content().string(containsString("<span>4</span>"))) //los dias que faltan
+                .andExpect(content().string(containsString("<span>20</span>")))
+                .andExpect(content().string(not(containsString("Contesta pronto")))) //faltan 4 dias, todavia no corre prisa
+                .andReturn().getResponse().getContentAsString();
+        assertTrue(html.indexOf("<span>4</span>") < html.indexOf("<span>20</span>"));
+
+        pedir(3, 4);
+        mockMvc.perform(get("/reservas/solicitudes").session(sesion))
+                .andExpect(content().string(containsString("Contesta pronto")));
+    }
+
         //Añadido nuevo para #62
     @Test
     void misReservasMuestraCadaEstadoConSuTexto() throws Exception {

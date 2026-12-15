@@ -1,0 +1,17 @@
+/* Añadido nuevo para #61: la tabla para comparar las solicitudes */
+.tabla { overflow-x: auto; }
+.tabla table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; font-size: 14px; }
+.tabla th, .tabla td { text-align: left; padding: 16px 14px; border-bottom: 1px solid #dce1d5; white-space: nowrap; }
+.tabla th { color: var(--gris); font-size: 12px; }
+.tabla .numero { text-align: right; }
+.tabla .estado { display: inline-block; margin: 0 0 0 8px; }
+.tabla form { display: inline-block; margin-right: 6px; }
+.tabla button { width: auto; padding: 10px 14px; }
+
+/* En ventanas mas pequeñas se junta un poco para que los botones no se queden fuera */
+@media (max-width: 1150px) {
+    .tabla th, .tabla td { padding: 12px 8px; white-space: normal; }
+    .tabla .estado { display: block; margin: 6px 0 0; }
+    .tabla form { display: block; margin: 0 0 6px; }
+    .tabla button { width: 100%; }
+}

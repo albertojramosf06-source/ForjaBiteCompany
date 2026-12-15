@@ -18,6 +18,8 @@ import java.util.List;
 @Service
 public class ReservaService {
 
+    private static final String PENDIENTE = "PENDIENTE"; //Añadido nuevo para #61
+
     private final ReservaRepository reservaRepository;
     private final PropiedadRepository propiedadRepository;
     private final UsuarioRepository usuarioRepository;
@@ -59,6 +61,51 @@ public class ReservaService {
                 new Reserva(inquilino, propiedad, fechaEntrada, fechaSalida, total, estado));
 
     }
+
+    //Añadido nuevo para #61
+    public List<Reserva> solicitudesPendientes(Long usuarioId) {
+        Usuario propietario = exigirPropietario(usuarioId);
+        return reservaRepository.findByPropiedadPropietarioIdAndEstadoOrderByFechaEntradaAsc(
+                propietario.getId(), PENDIENTE);
+    }
+
+    //Añadido nuevo para #61
+    public synchronized void confirmar(Long usuarioId, Long reservaId) {
+
+        Reserva reserva = buscarSolicitud(usuarioId, reservaId);
+        reserva.setEstado("CONFIRMADA");
+        reservaRepository.saveAndFlush(reserva);
+
+    }
+
+    //Añadido nuevo para #61
+    public synchronized void rechazar(Long usuarioId, Long reservaId) {
+
+        Reserva reserva = buscarSolicitud(usuarioId, reservaId);
+        reserva.setEstado("RECHAZADA");
+        reservaRepository.saveAndFlush(reserva);
+
+    }
+
+    //Añadido nuevo para #61: comprueba que la solicitud existe, que es suya y que sigue pendiente
+    private Reserva buscarSolicitud(Long usuarioId, Long reservaId) {
+
+        Usuario propietario = exigirPropietario(usuarioId);
+
+        Reserva reserva = reservaRepository.findById(reservaId).orElse(null);
+        if (reserva == null) {
+            throw new IllegalArgumentException("Esa solicitud no existe.");
+        }
+        if (!reserva.getPropiedad().getPropietario().getId().equals(propietario.getId())) {
+            throw new SecurityException("Esa solicitud no es de tus alojamientos.");
+        }
+        if (!PENDIENTE.equals(reserva.getEstado())) {
+            throw new IllegalArgumentException("Esa solicitud ya estaba contestada.");
+        }
+        return reserva;
+
+    }
+
         //Añadido nuevo para #62
     public List<Reserva> misReservas(Long usuarioId) {
         Usuario inquilino = exigirInquilino(usuarioId);
@@ -101,6 +148,15 @@ public class ReservaService {
         Usuario usuario = usuarioRepository.findById(usuarioId).orElse(null);
         if (usuario == null || !"INQUILINO".equals(usuario.getRol())) {
             throw new SecurityException("Solo los inquilinos pueden reservar.");
+        }
+        return usuario;
+    }
+
+    //Añadido nuevo para #61
+    private Usuario exigirPropietario(Long usuarioId) {
+        Usuario usuario = usuarioRepository.findById(usuarioId).orElse(null);
+        if (usuario == null || !"PROPIETARIO".equals(usuario.getRol())) {
+            throw new SecurityException("Solo los propietarios pueden ver las solicitudes.");
         }
         return usuario;
     }
