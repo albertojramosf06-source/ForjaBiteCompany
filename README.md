@@ -131,11 +131,11 @@ El 16/12/2026 se verificó main en f4e07bb tras integrar las PR #79 y #81. Las 1
 - Registro, inicio y cierre de sesión, publicación, consulta y búsqueda de alojamientos implementados.
 - Persistencia, realización y gestión de reservas implementadas.
 - Consulta de reservas propias, pagos simulados, lista de deseos y mensajes de error en el registro implementados.
-- Las PR #50, #51, #52, #53, #54, #66, #75, #76, #77, #78, #79 y #81 están integradas en main. La #55 se integró en una rama intermedia y su contenido llegó a main mediante la #66.
+- Las PR #50, #51, #52, #53, #54, #66, #67, #68, #69, #70, #71, #72, #73, #75, #76, #77, #78, #79 y #81 están integradas en main. La #55 se integró en una rama intermedia y su contenido llegó a main mediante la #66. La [#74](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/74) incorporó la lista de deseos a la rama de pagos y llegó a main con la #73.
 - GitHub identifica la rama `main` como protegida. Se mantiene la política de revisión humana antes del merge.
 - Verificación de Diego del 15/12/2026 en la rama documental #58: 150 pruebas ejecutadas, sin fallos, errores ni omisiones; `BUILD SUCCESS`. JaCoCo analizó 17 clases. Esta verificación no sustituye la de la versión definitiva de entrega.
 - Verificación de Alejandro del 16/12/2026 tras incorporar main a la PR #77: 153 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS en 46,099 segundos.
-- SonarQube registró una cobertura global del 97,8 % y un Quality Gate **Failed** por 352 incidencias nuevas, incluidas 7 bloqueantes. La etiqueta de entrega queda pendiente.
+- SonarQube registró una cobertura global del 97,8 % y un Quality Gate **Failed** por 352 incidencias nuevas, incluidas 7 bloqueantes. La versión de entrega se identifica con el nombre `v1.0.0`.
 
 Como referencia histórica, la auditoría del 13/12/2026 sobre el commit `ffe1a8a` registró 59 pruebas superadas, cobertura JaCoCo del 96 % de instrucciones y 100 % de ramas, cobertura global SonarQube del 94,9 % y Quality Gate FAILED. La actualización del 14/12/2026 registró la integración de las PR #48 y #56. Estos resultados no corresponden a la versión definitiva.
 

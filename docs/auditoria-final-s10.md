@@ -343,7 +343,9 @@ Los resultados historicos de los hitos se conservan asociados
 a sus respectivas fechas y versiones, sin sustituirlos por
 las metricas del incremento actual.
 
-### 8.4. Cierre pendiente
+### 8.4. Cierre pendiente a 15/12/2026
+
+> Actualización del 16/12. Las PR #75, #76 y #77 se integraron en main. El apartado 9 recoge la verificación conjunta, el análisis de Sonar y el nombre de la versión. La lista siguiente conserva el estado del día 15.
 
 - PR #75: planificacion y dependencias.
 - PR #76: correccion de pruebas debiles. Carlos documenta
@@ -375,6 +377,8 @@ JaCoCo analizó 18 clases y cubrió 515 de 526 líneas (97,91 %) y 185 de 190 ra
 
 ### Resultado de SonarQube
 
+Capturas disponibles sin VPN del [código nuevo](quality/evidencias/sonar-s10-f4e07bb/nuevo.jpg) y del [código global](quality/evidencias/sonar-s10-f4e07bb/global.jpg).
+
 El 16/12/2026 a las 10:06 CET, el servidor procesó la [tarea de main](http://172.20.48.132:9000/api/ce/task?id=15b50603-c242-4fd4-bdc7-a68b733b75a8) con estado SUCCESS y cero avisos. El análisis `17e48004-9e28-4c89-88cc-3cb936ea5f0d` obtuvo **Quality Gate Failed**.
 
 | Métrica | Resultado | Umbral | Evaluación |
@@ -386,4 +390,4 @@ El 16/12/2026 a las 10:06 CET, el servidor procesó la [tarea de main](http://17
 
 En el conjunto del código, Sonar registró 97,8 % de cobertura, 0,0 % de duplicación, 451 incidencias de mantenibilidad, ninguna de seguridad o fiabilidad y cero puntos sensibles de seguridad. Sonar combina líneas y condiciones en su cobertura global. JaCoCo las presenta por separado.
 
-Respecto a f81384e, la cobertura global aumentó 0,1 puntos y el recuento de incidencias nuevas pasó de 341 a 352. Las siete bloqueantes corresponden a cabeceras. El [Plan de Calidad](quality/QUALITY_PLAN.md) recoge los archivos y el tratamiento propuesto. La etiqueta de entrega queda pendiente.
+Respecto a f81384e, la cobertura global aumentó 0,1 puntos y el recuento de incidencias nuevas pasó de 341 a 352. Las siete bloqueantes corresponden a cabeceras. El [Plan de Calidad](quality/QUALITY_PLAN.md) recoge los archivos y el tratamiento propuesto. La versión de entrega se identifica con el nombre `v1.0.0`.
