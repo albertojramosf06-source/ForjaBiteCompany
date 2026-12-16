@@ -1,5 +1,6 @@
 package es.uclm.rental_platform.web;
 
+import es.uclm.rental_platform.service.UsuarioService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:menu_web_test;DB_CLOSE_ON_EXIT=FALSE")
 class MenuControllerTests {
 
+    private static final String ALOJAMIENTOS = ">Alojamientos</a>";
     private static final String INICIAR = ">Iniciar sesión</a>";
     private static final String RESERVAS = ">Mis reservas</a>";
     private static final String DESEOS = ">Lista de deseos</a>";
@@ -26,6 +28,9 @@ class MenuControllerTests {
 
     @Autowired
     private WebApplicationContext context;
+
+    @Autowired
+    private UsuarioService usuarioService;
 
     private MockMvc mockMvc;
 
@@ -76,6 +81,38 @@ class MenuControllerTests {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("action=\"/alojamientos#ofertas\"")))
                 .andExpect(content().string(containsString("id=\"ofertas\"")));
+
+    }
+
+    //El menu esta en la cabecera de home.html y las demas paginas la usan, asi que tiene que salir en todas
+    @Test
+    void testElMenuSaleEnTodasLasPaginasALasQueLleva() throws Exception {
+
+        Long inquilino = usuarioService.registrarUsuario("ana@example.com", "Ana", "García",
+                "DNI", "ES", "12345678Z", "secreta123").getId();
+        Long propietario = usuarioService.registrarPropietario("eva@example.com", "Eva", "Díaz",
+                "DNI", "ES", "87654321X", "secreta123").getId();
+
+        String[] delInquilino = {"/", "/alojamientos", "/reservas", "/deseos"};
+        String[] delPropietario = {"/", "/alojamientos", "/reservas/solicitudes", "/propiedades/nueva"};
+
+        for (String pagina : delInquilino) {
+            comprobarMenu(pagina, inquilino, "INQUILINO", RESERVAS);
+        }
+
+        for (String pagina : delPropietario) {
+            comprobarMenu(pagina, propietario, "PROPIETARIO", SOLICITUDES);
+        }
+
+    }
+
+    private void comprobarMenu(String pagina, Long usuario, String rol, String enlace) throws Exception {
+
+        mockMvc.perform(get(pagina).sessionAttr("usuarioId", usuario).sessionAttr("rol", rol))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(ALOJAMIENTOS)))
+                .andExpect(content().string(containsString(enlace)))
+                .andExpect(content().string(containsString("/js/menu.js")));
 
     }
 

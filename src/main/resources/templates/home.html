@@ -12,6 +12,7 @@
     <a class="marca" th:href="@{/alojamientos}" aria-label="ForjaBiteCompany, ver alojamientos"><span class="icono-marca" aria-hidden="true">F</span> ForjaBiteCompany</a>
     <!--Añadido nuevo para #80: el menu sale arriba en todas las paginas que usan esta cabecera-->
     <nav class="menu" aria-label="Menú principal">
+        <a th:href="@{/alojamientos}">Alojamientos</a>
         <a class="entrar-ya" th:if="${session.usuarioId == null}" th:href="@{/iniciar-sesion}">Iniciar sesión</a>
         <a th:if="${session.rol == 'INQUILINO'}" th:href="@{/reservas}">Mis reservas</a>
         <a th:if="${session.rol == 'INQUILINO'}" th:href="@{/deseos}">Lista de deseos</a>

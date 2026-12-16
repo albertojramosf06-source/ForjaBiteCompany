@@ -823,5 +823,6 @@ Verificación automatizada en copia aislada de las fuentes de `8c69ea9`: 166 pru
 - `/` muestra iniciar sesión si no has entrado. Los alojamientos están en `/alojamientos` y se ven sin cuenta.
 - Al entrar se elige el rol y se avisa si no es el de la cuenta.
 - Menú según el rol, búsqueda que baja a los resultados y diseño nuevo.
+- Tras la revisión de la PR: enlace «Alojamientos» en el menú, para que también se marque en la página principal y en la ficha.
 
-**Verificación humana:** `.\mvnw.cmd clean verify` con 175 pruebas correctas, 0 fallos y BUILD SUCCESS, y revisión en el navegador como visitante, inquilino y propietario.
+**Verificación humana:** `.\mvnw.cmd clean verify` con 176 pruebas correctas, 0 fallos y BUILD SUCCESS, y revisión en el navegador como visitante, inquilino y propietario.
