@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!--Añadido nuevo para #12-->
+<!--Cambiado para #80: ahora es lo primero que sale y eliges si entras como inquilino o como propietario-->
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -9,30 +10,43 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-    <a class="marca" th:href="@{/}"><span class="icono-marca" aria-hidden="true">F</span> ForjaBiteCompany</a>
-</header>
-<main id="contenido" class="contenedor">
-    <section class="presentacion" aria-labelledby="titulo-bienvenida">
-        <p class="antetitulo">BIENVENIDO DE NUEVO</p>
-        <h1 id="titulo-bienvenida">Tu próxima estancia<br>te <em>espera.</em></h1>
-        <p class="descripcion">Inicia sesión para acceder a lo que te corresponde como inquilino o propietario.</p>
-        <div class="ilustracion" aria-hidden="true"><div class="techo"></div><div class="casa"><span class="ventana"></span><span class="puerta"></span></div><div class="suelo"></div></div>
-        <p class="nota">Plataforma de alquiler de viviendas y habitaciones.</p>
-    </section>
-    <section class="tarjeta" aria-labelledby="titulo-sesion">
-        <p class="antetitulo">INICIO DE SESIÓN</p>
-        <h2 id="titulo-sesion">Inicia sesión</h2>
-        <p class="ayuda">Introduce el email y la contraseña con los que te registraste.</p>
+<div class="acceder">
+    <header class="panel">
+        <a class="marca" th:href="@{/}"><span class="icono-marca" aria-hidden="true">F</span> ForjaBiteCompany</a>
+        <p class="lema">Alquiler de viviendas y habitaciones entre particulares</p>
+        <!--Lo que lleva solo-inquilino o solo-propietario se ve segun lo que elijas, lo hace registro.css-->
+        <img class="solo-inquilino" th:src="@{/img/casa.svg}" alt="">
+        <img class="solo-propietario" th:src="@{/img/casa-alquiler.svg}" alt="">
+    </header>
+    <main id="contenido" class="formulario">
+        <h1>Inicia sesión</h1>
+        <div class="mensaje exito" role="status" th:if="${exito}" th:text="${exito}"></div>
         <div class="mensaje error" role="alert" th:if="${error}" th:text="${error}"></div>
         <form th:action="@{/iniciar-sesion}" method="post">
+            <fieldset class="roles">
+                <legend>¿Cómo quieres entrar?</legend>
+                <label class="rol">
+                    <input type="radio" name="rol" value="INQUILINO" th:checked="${rol != 'PROPIETARIO'}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+                    <strong>Inquilino</strong> Busco alojamiento
+                </label>
+                <label class="rol">
+                    <input type="radio" name="rol" value="PROPIETARIO" th:checked="${rol == 'PROPIETARIO'}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M11 13 L20 4 M16 8 L19 11"/></svg>
+                    <strong>Propietario</strong> Alquilo el mío
+                </label>
+            </fieldset>
             <div class="campo"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required maxlength="255" th:value="${email}"></div>
             <div class="campo"><label for="contrasena">Contraseña</label><input id="contrasena" name="contrasena" type="password" autocomplete="current-password" placeholder="Tu contraseña" required maxlength="72"></div>
-            <button type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+            <button type="submit"><span class="solo-inquilino">Entrar como inquilino</span><span class="solo-propietario">Entrar como propietario</span></button>
         </form>
-        <p class="ayuda">¿Aún no tienes cuenta? <a th:href="@{/usuarios/registro}">Crea tu usuario</a></p>
-    </section>
-</main>
-<footer><span>ForjaBiteCompany</span><span>Viviendas y habitaciones · Proyecto universitario</span></footer>
+        <!--Si te acabas de registrar no hace falta que te lo vuelva a ofrecer-->
+        <th:block th:if="${registroCompletado != true}">
+            <p class="ayuda solo-inquilino">¿Aún no tienes cuenta? <a th:href="@{/usuarios/registro}">Crea tu usuario</a></p>
+            <p class="ayuda solo-propietario">¿Aún no tienes cuenta? <a th:href="@{/propietarios/registro}">Regístrate como propietario</a></p>
+        </th:block>
+        <a class="boton boton-secundario" th:href="@{/alojamientos}">Ver alojamientos sin iniciar sesión</a>
+    </main>
+</div>
 </body>
 </html>

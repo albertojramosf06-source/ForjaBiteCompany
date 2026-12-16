@@ -1,4 +1,3 @@
-
 // ForjaByte Company - Plataforma de alquiler de viviendas
 package es.uclm.rental_platform.web;
 
@@ -9,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttribute;
 
 import java.time.LocalDate;
 
@@ -24,7 +24,22 @@ public class HomeController
     this.propiedades = propiedades;
   }
 
+  //Añadido nuevo para #80: si no has entrado sale iniciar sesion, y si has entrado salen las viviendas
   @GetMapping("/")
+  public String entrada(@SessionAttribute(required = false) Long usuarioId, Model model)
+  {
+
+    if (usuarioId == null)
+    {
+      return "iniciar-sesion";
+    }
+
+    return home("", "", "", "", model); //sin filtros, salen todas
+
+  }
+
+  //Cambiado para #80: antes era "/", ahora las viviendas tienen su direccion y se ven sin cuenta
+  @GetMapping("/alojamientos")
   public String home(@RequestParam(defaultValue = "") String destino,
            @RequestParam(defaultValue = "") String tipo,
            @RequestParam(defaultValue = "") String entrada,

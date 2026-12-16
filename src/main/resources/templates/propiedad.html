@@ -11,11 +11,11 @@
 <main class="contenedor publicar">
     <section class="presentacion">
         <p class="antetitulo">Espacio del propietario</p>
-        <h1>Abre las puertas<br>de <em>tu hogar.</em></h1>
-        <p class="descripcion">Presenta tu alojamiento y elige cómo quieres recibir las reservas.</p>
+        <h1>Publicar alojamiento</h1> <!--Cambiado para #80-->
+        <p class="descripcion">Rellena los datos y elige si la reserva es inmediata o si prefieres confirmarla tú.</p>
     </section>
     <form class="tarjeta" method="post" th:action="@{/propiedades/nueva}">
-        <h2>Publicar alojamiento</h2>
+        <h2>Datos del anuncio</h2>
         <div class="mensaje error" role="alert" th:if="${error}" th:text="${error}"></div>
         <div class="campo">
             <label for="titulo">Título del anuncio</label>

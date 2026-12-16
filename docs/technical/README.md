@@ -29,7 +29,7 @@ Cualquier dependencia nueva debe añadirse aquí con su justificación.
 Formulario: http://localhost:8080/usuarios/registro. Consola:
 http://localhost:8080/h2-console/; JDBC `jdbc:h2:mem:rentaldb`, usuario `sa`,
 contraseña vacía. Los datos se pierden al detener la aplicación.
-La página inicial conserva su ruta `/` y enlaza al formulario.
+Sin sesión, `/` muestra el inicio de sesión, que enlaza al formulario (#80).
 
 ## Registro de propietarios (#11)
 
@@ -67,7 +67,7 @@ Desde la raíz del repositorio:
 ```
 
 Con la aplicación arrancada, http://localhost:8080/ muestra el inicio
-"El comienzo de un nuevo hogar." (`HomeController` → `home.html`), con acceso al
+de sesión (`iniciar-sesion.html`) y las viviendas están en `/alojamientos` (`home.html`), con acceso al
 registro. El logo permite volver al inicio. Ambas vistas comparten `registro.css`.
 `registro.js` muestra los campos del documento elegido y requiere JavaScript.
 

@@ -47,7 +47,7 @@ class PropiedadControllerTests
   @Test
   void testMostrarListadoVacioSinEnlacesDeDetalle() throws Exception
   {
-    web.perform(get("/"))
+    web.perform(get("/alojamientos"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("Aún no hay alojamientos publicados.")))
         .andExpect(content().string(not(containsString("Ver detalle"))));
@@ -63,7 +63,7 @@ class PropiedadControllerTests
     var habitacion = propiedades.save(new Propiedad(titular, "Habitación norte", "Talavera",
         "Con vistas", new BigDecimal("30.00"), "HABITACION", "CONFIRMACION"));
 
-    web.perform(get("/"))
+    web.perform(get("/alojamientos"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("href=\"/propiedades/" + casa.getId() + "\"")))
         .andExpect(content().string(containsString("href=\"/propiedades/" + habitacion.getId() + "\"")))
@@ -92,7 +92,7 @@ class PropiedadControllerTests
     web.perform(get("/propiedades/99999"))
         .andExpect(status().isNotFound())
         .andExpect(content().string(containsString("Alojamiento no encontrado")))
-        .andExpect(content().string(containsString("href=\"/#ofertas\"")));
+        .andExpect(content().string(containsString("href=\"/alojamientos\"")));
   }
 
   private MockHttpServletRequestBuilder anuncio(String tipo, String modalidad, String precio)
@@ -126,7 +126,7 @@ class PropiedadControllerTests
     assertEquals(propietario, guardada.getPropietario().getId(), "El titular debe ser el propietario autenticado");
     web.perform(post("/cerrar-sesion").session(sesion)).andExpect(redirectedUrl("/"));
     assertTrue(sesion.isInvalid(), "La sesión inválida debe quedar cerrada");
-    web.perform(get("/")).andExpect(content().string(containsString("Casa del río")))
+    web.perform(get("/alojamientos")).andExpect(content().string(containsString("Casa del río")))
         .andExpect(content().string(containsString("Toledo")))
         .andExpect(content().string(containsString("75,50 €")))
         .andExpect(content().string(containsString(alojamiento)))

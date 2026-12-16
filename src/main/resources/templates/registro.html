@@ -9,20 +9,17 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-    <a class="marca" th:href="@{/}"><span class="icono-marca" aria-hidden="true">F</span> ForjaBiteCompany</a>
-</header>
-<main id="contenido" class="contenedor">
-    <section class="presentacion" aria-labelledby="titulo-bienvenida">
-        <p class="antetitulo">TU PRÓXIMA ESTANCIA EMPIEZA AQUÍ</p>
-        <h1 id="titulo-bienvenida">Un lugar para<br>sentirte <em>en casa.</em></h1>
-        <p class="descripcion" th:text="${esPropietario} ? 'Regístrate como propietario para poder publicar tus viviendas o habitaciones.' : 'Crea tu usuario y da el primer paso para encontrar tu próximo alojamiento.'">Crea tu usuario y da el primer paso para encontrar tu próximo alojamiento.</p> <!-- Línea cambiada para #11 -->
-        <div class="ilustracion" aria-hidden="true"><div class="techo"></div><div class="casa"><span class="ventana"></span><span class="puerta"></span></div><div class="suelo"></div></div>
-        <p class="nota">Plataforma de alquiler de viviendas y habitaciones.</p>
-    </section>
-    <section class="tarjeta" aria-labelledby="titulo-registro">
+<!--Cambiado para #80: el mismo panel que en iniciar sesion, sin las frases de antes-->
+<div class="acceder" th:classappend="${esPropietario} ? 'propietario'">
+    <header class="panel">
+        <a class="marca" th:href="@{/}"><span class="icono-marca" aria-hidden="true">F</span> ForjaBiteCompany</a>
+        <p class="lema">Alquiler de viviendas y habitaciones entre particulares</p>
+        <img th:unless="${esPropietario}" th:src="@{/img/casa.svg}" alt="">
+        <img th:if="${esPropietario}" th:src="@{/img/casa-alquiler.svg}" alt="">
+    </header>
+    <main id="contenido" class="formulario">
         <p class="antetitulo" th:text="${esPropietario} ? 'REGISTRO DE PROPIETARIOS' : 'REGISTRO DE USUARIOS'">REGISTRO DE USUARIOS</p> <!-- Línea cambiada para #11 -->
-        <h2 id="titulo-registro" th:text="${esPropietario} ? 'Regístrate como propietario' : 'Crea tu usuario'">Crea tu usuario</h2> <!-- Línea cambiada para #11 -->
+        <h1 th:text="${esPropietario} ? 'Regístrate como propietario' : 'Crea tu usuario'">Crea tu usuario</h1> <!-- Línea cambiada para #11 -->
         <p class="ayuda">Completa tus datos. Todos los campos son obligatorios.</p>
         <div class="mensaje error" role="alert" th:if="${error}" th:text="${errores.isEmpty()} ? ${error} : 'Revisa los campos marcados.'"></div> <!--Cambiado para #65-->
         <form th:action="${esPropietario} ? @{/propietarios/registro} : @{/usuarios/registro}" method="post"> <!-- Línea cambiada para #11 -->
@@ -56,10 +53,10 @@
                     <p class="texto-error" role="alert" th:if="${errores['numeroDocumento']}" th:text="${errores['numeroDocumento']}"></p>
                 </div>
             </div>
-            <button type="submit"><span th:text="${esPropietario} ? 'Registrarme como propietario' : 'Crear usuario'">Crear usuario</span> <span aria-hidden="true">→</span></button> <!-- Línea cambiada para #11 -->
+            <button type="submit"><span th:text="${esPropietario} ? 'Registrarme como propietario' : 'Crear usuario'">Crear usuario</span></button> <!-- Línea cambiada para #11 -->
         </form>
-    </section>
-</main>
-<footer><span>ForjaBiteCompany</span><span>Viviendas y habitaciones · Proyecto universitario</span></footer>
+        <p class="ayuda">¿Ya tienes cuenta? <a th:href="@{/iniciar-sesion}">Inicia sesión</a></p>
+    </main>
+</div>
 </body>
 </html>

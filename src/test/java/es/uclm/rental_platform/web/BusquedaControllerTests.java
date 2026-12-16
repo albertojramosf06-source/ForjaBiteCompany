@@ -60,7 +60,7 @@ class BusquedaControllerTests
   @Test
   void testPortadaMuestraElBuscadorYTodasLasOfertas() throws Exception
   {
-    web.perform(get("/"))
+    web.perform(get("/alojamientos"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("role=\"search\"")))
         .andExpect(content().string(containsString("Últimos alojamientos")))
@@ -71,7 +71,7 @@ class BusquedaControllerTests
   @Test
   void testBuscarMuestraSoloLasCoincidenciasYConservaLosCriterios() throws Exception
   {
-    web.perform(get("/").param("destino", "toledo").param("tipo", "VIVIENDA")
+    web.perform(get("/alojamientos").param("destino", "toledo").param("tipo", "VIVIENDA")
             .param("entrada", dia(5)).param("salida", dia(7)))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("Alojamientos encontrados")))
@@ -92,7 +92,7 @@ class BusquedaControllerTests
     reservas.save(new Reserva(inquilino, casa, LocalDate.now().plusDays(5), LocalDate.now().plusDays(9),
         // #63
         new BigDecimal("302.00"), "CONFIRMADA", new Pago("PAYPAL")));
-    web.perform(get("/").param("destino", "Toledo").param("entrada", dia(6)).param("salida", dia(8)))
+    web.perform(get("/alojamientos").param("destino", "Toledo").param("entrada", dia(6)).param("salida", dia(8)))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("No hay alojamientos disponibles con esos criterios.")))
         .andExpect(content().string(not(containsString("Ver detalle"))));
@@ -101,7 +101,7 @@ class BusquedaControllerTests
   @Test
   void testFechasIncorrectasMuestranElErrorYElCatalogo() throws Exception
   {
-    web.perform(get("/").param("entrada", dia(7)).param("salida", dia(5)))
+    web.perform(get("/alojamientos").param("entrada", dia(7)).param("salida", dia(5)))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("La fecha de salida debe ser posterior a la de entrada.")))
         .andExpect(content().string(containsString("Últimos alojamientos")))

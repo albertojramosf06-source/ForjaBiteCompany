@@ -116,6 +116,7 @@ public class UsuarioController
           // Añadido nuevo para #12
           contrasena);
       redirectAttributes.addFlashAttribute("exito", "Te has registrado como propietario correctamente.");
+      redirectAttributes.addFlashAttribute("rol", "PROPIETARIO"); //Añadido nuevo para #80: sale ya elegido al entrar
       return volverAlInicio(redirectAttributes);
     }
     catch (FormularioException exception)

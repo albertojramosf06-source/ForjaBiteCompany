@@ -69,7 +69,7 @@ class UsuarioControllerTests
         .andExpect(status().isOk())
         .andExpect(request().sessionAttributeDoesNotExist("usuarioId"))
         .andExpect(content().string(containsString(mensaje)))
-        .andExpect(content().string(containsString("href=\"/iniciar-sesion\"")))
+        .andExpect(content().string(containsString("action=\"/iniciar-sesion\"")))
         .andExpect(content().string(not(containsString("href=\"/usuarios/registro\""))))
         .andExpect(content().string(not(containsString("href=\"/propietarios/registro\""))));
     mockMvc.perform(get("/").session(sesion))
