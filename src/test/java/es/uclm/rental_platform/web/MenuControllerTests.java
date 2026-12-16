@@ -37,7 +37,7 @@ class MenuControllerTests {
     @Test
     void testSinSesionSoloSaleIniciarSesion() throws Exception {
 
-        mockMvc.perform(get("/"))
+        mockMvc.perform(get("/alojamientos"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString(INICIAR)))
                 .andExpect(content().string(not(containsString(RESERVAS))))
@@ -72,9 +72,9 @@ class MenuControllerTests {
     @Test
     void testAlBuscarSeBajaALosResultados() throws Exception {
 
-        mockMvc.perform(get("/").param("destino", "talavera"))
+        mockMvc.perform(get("/alojamientos").param("destino", "talavera"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("action=\"/#ofertas\"")))
+                .andExpect(content().string(containsString("action=\"/alojamientos#ofertas\"")))
                 .andExpect(content().string(containsString("id=\"ofertas\"")));
 
     }

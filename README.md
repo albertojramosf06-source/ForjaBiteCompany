@@ -23,19 +23,19 @@ Desarrollar una plataforma para la gestión de alquiler de viviendas siguiendo u
 ## Publicar y consultar alojamientos (#5)
 
 1. Con la aplicación en marcha, abre http://localhost:8080/propietarios/registro y crea una cuenta de propietario.
-2. Al terminar el registro, la portada muestra la confirmación y el botón **Iniciar sesión**. Entra con tus credenciales y pulsa **Publicar alojamiento**.
+2. Al terminar el registro, sale iniciar sesión con la confirmación y **Propietario** ya elegido. Entra con tus credenciales y pulsa **Publicar alojamiento**.
 3. Indica título, ubicación, descripción, precio por noche en euros, tipo de alojamiento y modalidad de reserva. Al publicar, el anuncio aparece en la portada.
 4. Pulsa **Cerrar sesión**. El anuncio sigue visible para visitantes. En H2 puedes comprobar la relación con `SELECT ID, TITULO, PROPIETARIO_ID FROM PROPIEDADES;`.
 
 ### Consultar un inmueble (#14)
 
-En [Últimos alojamientos](http://localhost:8080/#ofertas), pulsa **Ver detalle**. La ficha pública en `/propiedades/{id}` muestra la descripción completa, el tipo, la ubicación, el precio por noche y la modalidad de reserva. **Todos los alojamientos** vuelve al listado. Si el anuncio no existe se muestra un aviso y se devuelve HTTP 404. El catálogo vacío sigue disponible con HTTP 200.
+En [Últimos alojamientos](http://localhost:8080/alojamientos), pulsa **Ver**. La ficha pública en `/propiedades/{id}` muestra la descripción completa, el tipo, la ubicación, el precio por noche y la modalidad de reserva. **Todos los alojamientos** vuelve al listado. Si el anuncio no existe se muestra un aviso y se devuelve HTTP 404. El catálogo vacío sigue disponible con HTTP 200.
 
 El propietario se obtiene de la sesión y se verifica en la base de datos. Cada anuncio pertenece a un usuario con rol de propietario. Los anuncios duran hasta que se detiene la aplicación. La modalidad expresa la preferencia del propietario. Desde la ficha se puede reservar con pago simulado (#60 y #63), consultar las reservas propias (#62) y guardar el alojamiento en la lista de deseos (#64). El propietario puede gestionar las solicitudes desde la portada (#61). Las fotos quedan pendientes. La búsqueda se explica a continuación.
 
 ### Buscar alojamientos (#4)
 
-Encima de [Últimos alojamientos](http://localhost:8080/#ofertas) hay un buscador con **Destino**, **Alojamiento** (todos, viviendas o habitaciones), **Entrada** y **Salida**. Todos los criterios son opcionales y se pueden combinar.
+Encima de [Últimos alojamientos](http://localhost:8080/alojamientos) hay un buscador con **Destino**, **Alojamiento** (todos, viviendas o habitaciones), **Entrada** y **Salida**. Todos los criterios son opcionales y se pueden combinar.
 
 - El destino busca dentro de la ubicación sin distinguir mayúsculas: «talavera» encuentra «Talavera de la Reina».
 - Con fechas, solo aparecen los alojamientos libres durante todo el periodo. Ocupan las reservas pendientes y confirmadas, no las rechazadas. Se puede entrar el mismo día que sale otra reserva.

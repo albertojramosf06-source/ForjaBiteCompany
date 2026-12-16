@@ -464,7 +464,7 @@ El plan debe actualizarse cuando:
 El 15/12/2026 se corrigieron las pruebas débiles de §7 (#57) y `.\mvnw.cmd clean verify` terminó con 153 pruebas y BUILD SUCCESS.
 
 - **Principales comportamientos protegidos:** registro de usuarios y propietarios, inicio de sesión, publicación, consulta y búsqueda de alojamientos, reservas, solicitudes, pago simulado y lista de deseos.
-- **Pruebas automatizadas relevantes:** 166 pruebas correctas, sin fallos, errores ni omisiones. A las 153 de la #76 se suman 13 casos de `RegistroCorreoTests` sobre límites, normalización, formato y errores simultáneos. Los nombres de §6 se han actualizado según la [tabla de equivalencias](../quality/evidencias/sonar-s10-3cf270b/nombres.tsv). Cada funcionalidad nueva tiene su apartado al final de este documento.
+- **Pruebas automatizadas relevantes:** 175 pruebas correctas, sin fallos, errores ni omisiones. A las 153 de la #76 se suman 9 de la entrada y el menú (#80) y 13 casos de `RegistroCorreoTests` sobre límites, normalización, formato y errores simultáneos. Los nombres de §6 se han actualizado según la [tabla de equivalencias](../quality/evidencias/sonar-s10-3cf270b/nombres.tsv). Cada funcionalidad nueva tiene su apartado al final de este documento.
 - **Cobertura:** JaCoCo registra 506/517 líneas (97,87 %) y 179/184 ramas (97,28 %) en esta verificación. Como referencia histórica, la medición del 14/12/2026 con 59 pruebas dio un 92,91 % de líneas (131/141) y 100 % de ramas (56/56). No incluye las funcionalidades integradas después.
 - **Carencias actuales:** las pruebas miran el contenido de las páginas, no cómo se ven, así que el diseño hay que comprobarlo en el navegador (ver #61).
 - **Sonar (S8):** La [importación de JaCoCo](../quality/evidencias/sonar-s8/README.md) quedó verificada el 12/12 en #49.
@@ -652,3 +652,22 @@ Las nueve pruebas que quedaban pendientes en §7 comprueban ahora el mensaje, pr
 - **Restauración:** `git restore` sobre `UsuarioService.java`.
 
 Verificación del 15/12/2026 (Carlos): `.\mvnw.cmd clean verify` con 153 pruebas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS.
+
+## Entrada, página principal y menú (#80)
+
+| Comportamiento | Prueba |
+|---|---|
+| Sin sesión, `/` muestra iniciar sesión y el enlace para ver alojamientos | `SesionControllerTests.testSinSesionLoPrimeroEsIniciarSesion` |
+| Con el rol que no es el de la cuenta, avisa y no entra. Al cambiarlo, entra (2 casos) | `SesionControllerTests.testNoDejaEntrarConElRolQueNoEs` |
+| Con la contraseña mal no se dice de qué es la cuenta | `SesionControllerTests.testConLaContrasenaMalNoSeDiceElRol` |
+| Tras registrarte como propietario, ya sale elegido | `SesionControllerTests.testTrasRegistrarsePropietarioYaSaleElegido` |
+| Sin sesión, en el menú solo sale «Iniciar sesión» | `MenuControllerTests.testSinSesionSoloSaleIniciarSesion` |
+| El inquilino ve «Mis reservas» y «Lista de deseos» | `MenuControllerTests.testElInquilinoVeSusReservasYSuLista` |
+| El propietario ve «Solicitudes» y «Publicar» | `MenuControllerTests.testElPropietarioVeLasSolicitudesYPublicar` |
+| Al buscar, el formulario lleva a los resultados | `MenuControllerTests.testAlBuscarSeBajaALosResultados` |
+
+**Cosas de las que me he dado cuenta al probar la web:** al buscar, la página volvía arriba y parecía que no había pasado nada. Además, al entrar no quedaba claro por dónde empezar. Las pruebas no lo veían porque solo miran el contenido.
+
+**Limitación:** el color y el dibujo según el rol los cambia el CSS, y la página marcada en el menú la pone `menu.js`. Las dos cosas se comprueban a mano en el navegador.
+
+Verificación del 16/12/2026 (Carlos): `.\mvnw.cmd clean verify` con 175 pruebas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS.

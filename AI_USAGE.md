@@ -814,3 +814,14 @@ Verificación automatizada en copia aislada de las fuentes de `8c69ea9`: 166 pru
 **Cambios realizados:** estado de las pruebas débiles y del cierre de sesión en el QUALITY_PLAN, acuerdo 3 de la retrospectiva.
 
 **Verificación humana:** pasé `.\mvnw.cmd clean verify` en la rama, con 166 pruebas correctas, 0 fallos y BUILD SUCCESS.
+
+## 16/12/2026 — Carlos — Entrada, página principal y menú (#80)
+
+**Uso de IA:** al probar la web me di cuenta de varias cosas que costaba usar. Decidí que lo primero fuera iniciar sesión, eligiendo inquilino o propietario, y que la página principal fuera para ver viviendas. Claude hizo los bocetos y preparó el código. Yo aprobé los bocetos y revisé el codigo, elegí qué pasa si el rol no es el de la cuenta, lo monté en el proyecto y lo probé en el navegador.
+
+**Cambios realizados:**
+- `/` muestra iniciar sesión si no has entrado. Los alojamientos están en `/alojamientos` y se ven sin cuenta.
+- Al entrar se elige el rol y se avisa si no es el de la cuenta.
+- Menú según el rol, búsqueda que baja a los resultados y diseño nuevo.
+
+**Verificación humana:** `.\mvnw.cmd clean verify` con 175 pruebas correctas, 0 fallos y BUILD SUCCESS, y revisión en el navegador como visitante, inquilino y propietario.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="-260 20 1000 380">
+    <circle cx="351" cy="93" r="42" fill="#fff3d6"/>
+    <path d="M-260 352 Q240 318 740 352 V400 H-260Z" fill="#c98a1c"/>
+    <path d="M102 206 L244 96 L382 206 V354 H102Z" fill="#fbf6e9"/>
+    <path d="M244 96 L382 206 V354 H244Z" fill="#e6dcc4"/>
+    <path d="M80 207 L242 80 L405 207 L388 228 L242 114 L98 228Z" fill="#12352a"/>
+    <path d="M300 108 V62 H329 V131Z" fill="#12352a"/>
+    <rect x="146" y="225" width="57" height="67" rx="3" fill="#74917a"/>
+    <path d="M174 225 V292 M146 258 H203" stroke="#fbf6e9" stroke-width="5"/>
+    <path d="M279 354 V270 A27 27 0 0 1 333 270 V354Z" fill="#12352a"/>
+    <circle cx="320" cy="304" r="3" fill="#f3b63f"/>
+    <path d="M268 354 H344 L376 400 H234Z" fill="#eee3c9"/>
+    <path d="M412 354 V290" stroke="#526b4e" stroke-width="6"/>
+    <ellipse cx="412" cy="262" rx="25" ry="50" fill="#6a9064"/>
+    <path d="M70 400 V250" stroke="#12352a" stroke-width="9"/>
+    <rect x="20" y="236" width="130" height="62" rx="6" fill="#ffffff" stroke="#12352a" stroke-width="5"/>
+    <text x="85" y="275" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#12352a">ALQUILO</text>
+</svg>
