@@ -97,7 +97,20 @@ Lo que no ha entrado en la entrega, con sus dependencias. No se ha abierto ningu
 | Revisar la expresión regular del correo | — | Acuerdo 3 de la retrospectiva S10 (Diego y Jorge) |
 | Seguimiento posterior a la exposición | Exposición | #35, con observaciones reales |
 
-## Estado del Project tras esta revisión
+## Estado del Project
+
+### Cierre del 16/12/2026
+
+Tras integrar la [PR #83](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/83), el [Project](https://github.com/users/albertojramosf06-source/projects/2) contiene 29 tarjetas. Las tres tareas que se completaron desde la revisión anterior son la planificación (#34), el refuerzo de las pruebas (#57) y la actualización de la documentación (#58).
+
+| Estado | Tarjetas | Situación al cierre |
+|---|---:|---|
+| Done | 27 | Incluye #34, #57 y #58. |
+| In progress | 0 | No hay tareas en curso. |
+| Ready | 1 | La [#15](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/15) sigue abierta a la espera de respuestas del cliente (P1, iteración 7). |
+| Backlog | 1 | La [#35](https://github.com/albertojramosf06-source/ForjaBiteCompany/issues/35) se retomará después de la exposición para registrar las observaciones recibidas (P2, sin iteración asignada). |
+
+### Revisión del 15/12/2026 (histórico)
 
 - **In progress:** #34 (Alberto).
 - **Ready:** #15, #57 y #58, todas en la iteración 7 y con prioridad P1.
