@@ -7,7 +7,8 @@ a { color: var(--verde); }
 .icono-marca { background: var(--verde); color: white; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
 .etiqueta { font-size: 13px; color: var(--gris); }
 .contenedor { max-width: 1080px; margin: 38px auto 64px; padding: 0 28px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
-.antetitulo { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; color: var(--verde); margin: 0 0 18px; }
+/* Cambiado para #80: de 11 a 13, casi no se leia */
+.antetitulo { font-size: 13px; font-weight: 700; letter-spacing: 1.8px; color: var(--verde); margin: 0 0 18px; }
 h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(40px, 4.5vw, 62px); line-height: 1.12; letter-spacing: -1.5px; margin: 0 0 24px; }
 .descripcion { font-size: 17px; line-height: 1.75; color: var(--gris); max-width: 350px; }
 .nota { font-size: 12px; color: var(--gris); }
@@ -50,23 +51,24 @@ footer > span:first-child { font-weight: 700; color: var(--tinta); }
 em { font-weight: inherit; color: var(--verde); }
 .saltar { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 12px 20px; background: white; border: 2px solid var(--verde); }
 .saltar:focus { top: 12px; }
-.inicio { width: 100%; max-width: 1240px; margin: 0 auto; padding: 36px 36px 48px; }
-.portada { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 56px; padding: 10px 0 48px; }
-.portada-texto { padding: 28px 0; }
-.portada h1 { font-size: clamp(48px, 5.6vw, 76px); line-height: 1.08; letter-spacing: -2.8px; margin-bottom: 26px; }
+/* Cambiado para #80: la portada es mas baja para que se vea el buscador sin bajar */
+.inicio { width: 100%; max-width: 1240px; margin: 0 auto; padding: 12px 36px 48px; }
+.portada { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 56px; padding: 0 0 28px; }
+.portada-texto { padding: 12px 0; }
+.portada h1 { font-size: clamp(40px, 4.4vw, 58px); line-height: 1.08; letter-spacing: -1.8px; margin-bottom: 26px; }
 .portada .descripcion { max-width: 410px; margin-bottom: 30px; }
 .punto { display: inline-block; width: 7px; height: 7px; background: var(--verde); border-radius: 50%; margin-right: 7px; }
 .boton { display: inline-flex; align-items: center; justify-content: space-between; gap: 44px; padding: 17px 24px; border-radius: 9px; color: white; background: var(--verde); text-decoration: none; font-size: 14px; font-weight: 600; }
 .boton:hover { background: #173d2f; }
-.detalle { font-size: 12px; margin-top: 16px; color: var(--gris); }
-.escena { position: relative; min-width: 0; padding: 28px 28px 23px; border: 1px solid #d5decd; background: #e6ebdf; border-radius: 160px 160px 16px 16px; }
-.escena-numero { display: block; text-align: center; margin-top: 26px; font-size: 10px; letter-spacing: 1.8px; color: #4c6550; }
-.vivienda { display: block; width: 100%; height: auto; max-height: 380px; }
-.escena-pie { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #c4cfbb; padding-top: 18px; font-family: Georgia, serif; font-style: italic; font-size: 15px; }
+.detalle { font-size: 13px; margin-top: 16px; color: var(--gris); }
+.escena { position: relative; min-width: 0; padding: 14px 28px; border: 1px solid #d5decd; background: #e6ebdf; border-radius: 110px 110px 16px 16px; }
+.escena-numero { display: block; text-align: center; margin-top: 12px; font-size: 10px; letter-spacing: 1.8px; color: #4c6550; }
+.vivienda { display: block; width: 100%; height: auto; max-height: 200px; }
+.escena-pie { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #c4cfbb; padding-top: 12px; font-family: Georgia, serif; font-style: italic; font-size: 15px; }
 .escena-pie > span { font-family: "Segoe UI", Arial, sans-serif; font-style: normal; font-size: 10px; align-self: center; }
 @media (max-width: 900px) {
     .portada { gap: 26px; }
-    .portada h1 { font-size: 56px; }
+    .portada h1 { font-size: 40px; }
 }
 @media (max-width: 760px) {
     .marca { font-size: 16px; }
@@ -74,9 +76,7 @@ em { font-weight: inherit; color: var(--verde); }
     .portada { grid-template-columns: 1fr; gap: 20px; padding-bottom: 32px; }
     .portada-texto { padding: 20px 0 0; }
     .portada h1 { font-size: clamp(44px, 10vw, 60px); letter-spacing: -1.8px; }
-    .escena { border-radius: 100px 100px 16px 16px; padding: 20px; }
-    .escena-numero { margin-top: 15px; }
-    .vivienda { max-height: 280px; }
+    .escena { display: none; } /* Cambiado para #80: en el movil el dibujo dejaba el buscador muy abajo */
     .contenedor { width: 100%; }
     footer { width: calc(100% - 44px); flex-direction: column; gap: 8px; line-height: 1.6; }
 }
@@ -85,9 +85,7 @@ em { font-weight: inherit; color: var(--verde); }
     .marca { font-size: 13px; gap: 7px; }
     .icono-marca { width: 28px; height: 28px; flex-shrink: 0; }
     .inicio { padding-right: 18px; padding-left: 18px; }
-    .antetitulo { font-size: 10px; letter-spacing: 1.2px; }
-    .escena-pie { font-size: 13px; }
-    .escena-pie > span { font-size: 9px; }
+    .antetitulo { font-size: 12px; letter-spacing: 1.2px; }
 }
 
 .cabecera { flex-wrap: wrap; }
@@ -124,7 +122,7 @@ textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; paddin
 .ficha > .enlace-ficha { margin-bottom: 36px; }
 .detalle-alojamiento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 30%); align-items: start; gap: 56px; }
 .detalle-alojamiento .resumen { margin-top: 28px; padding-top: 24px; border-top: 1px solid #dce1d5; font-size: 17px; line-height: 1.7; }
-.importe { margin: 12px 0 24px; font: 36px Georgia, serif; }
+.importe { margin: 12px 0 24px; font: 700 32px "Segoe UI", Arial, sans-serif; } /* Cambiado para #80: con Georgia los numeros salian desiguales */
 @media (max-width: 760px) {
     .detalle-alojamiento { grid-template-columns: 1fr; gap: 16px; }
     .ficha > .enlace-ficha { margin-bottom: 20px; }
@@ -149,8 +147,17 @@ textarea { width: 100%; resize: vertical; font: inherit; font-size: 14px; paddin
 .estado { padding: 6px 12px; border-radius: 18px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
 .confirmada { background: #edf6ee; color: #205437; }
 .pendiente { background: #fdf3d3; color: #6b4e00; }
-.rechazada { background: #ececec; color: #4a4a4a; }
+.rechazada { background: #fdecea; color: #8f2c20; } /* Cambiado para #80: en gris no se veia */
 
 /* Añadido nuevo para #64 */
 .deseo { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 24px; font-size: 14px; }
 .deseo button { width: auto; padding: 12px 18px; }
+
+/* Añadido nuevo para #80: el menu de arriba */
+.menu { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-left: auto; }
+.menu a { padding: 8px 0; border-bottom: 2px solid transparent; font-size: 15px; font-weight: 600; text-decoration: none; }
+.menu a:hover { border-color: #b7c9b0; }
+.menu a[aria-current="page"] { border-color: var(--verde); } /* la pagina en la que estas, lo pone menu.js */
+@media (max-width: 760px) {
+    .menu { order: 3; width: 100%; margin-left: 0; }
+}

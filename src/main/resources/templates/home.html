@@ -10,6 +10,15 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera" th:fragment="cabecera">
     <a class="marca" th:href="@{/}" aria-label="ForjaBiteCompany, inicio"><span class="icono-marca" aria-hidden="true">F</span> ForjaBiteCompany</a>
+    <!--Añadido nuevo para #80: el menu sale arriba en todas las paginas que usan esta cabecera-->
+    <nav class="menu" aria-label="Menú principal">
+        <a th:if="${session.usuarioId == null}" th:href="@{/iniciar-sesion}">Iniciar sesión</a>
+        <a th:if="${session.rol == 'INQUILINO'}" th:href="@{/reservas}">Mis reservas</a>
+        <a th:if="${session.rol == 'INQUILINO'}" th:href="@{/deseos}">Lista de deseos</a>
+        <a th:if="${session.rol == 'PROPIETARIO'}" th:href="@{/reservas/solicitudes}">Solicitudes</a>
+        <a th:if="${session.rol == 'PROPIETARIO'}" th:href="@{/propiedades/nueva}">Publicar</a>
+    </nav>
+    <script th:src="@{/js/menu.js}" defer></script>
     <div class="cuenta" th:if="${session.usuarioId != null}">
         <span th:text="${session.nombre}"></span>
         <form method="post" th:action="@{/cerrar-sesion}"><button>Cerrar sesión</button></form>
@@ -61,7 +70,8 @@
     <section id="ofertas">
         <p class="antetitulo">Viviendas y habitaciones</p>
         <!-- Buscador de #4 -->
-        <form class="buscador" method="get" th:action="@{/}" role="search" aria-label="Buscar alojamientos">
+        <!--Cambiado para #80: con #ofertas baja solo hasta los resultados, antes se quedaba arriba-->
+        <form class="buscador" method="get" action="/#ofertas" role="search" aria-label="Buscar alojamientos">
             <div class="mensaje error" role="alert" th:if="${errorBusqueda}" th:text="${errorBusqueda}"></div>
             <div class="campos-busqueda">
                 <div class="campo"><label for="destino">Destino</label>
