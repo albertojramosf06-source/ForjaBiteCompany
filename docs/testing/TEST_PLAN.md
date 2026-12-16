@@ -1,5 +1,7 @@
 # TEST_PLAN — Plan de Pruebas del Proyecto
 
+> El 16/12/2026 se verificó main en f4e07bb tras integrar las PR #79 y #81. Las 176 pruebas pasaron sin fallos, errores ni omisiones. [Evidencia de verificación](../auditoria-final-s10.md).
+
 > **Ingeniería del Software II · Laboratorio 2026-2027**  
 > Este documento recoge la estrategia global de pruebas del proyecto y se actualiza progresivamente durante las sesiones S6–S8 y el resto del desarrollo.
 >

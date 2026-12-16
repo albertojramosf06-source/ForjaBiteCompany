@@ -826,3 +826,7 @@ Verificación automatizada en copia aislada de las fuentes de `8c69ea9`: 166 pru
 - Tras la revisión de la PR: enlace «Alojamientos» en el menú, para que también se marque en la página principal y en la ficha.
 
 **Verificación humana:** `.\mvnw.cmd clean verify` con 176 pruebas correctas, 0 fallos y BUILD SUCCESS, y revisión en el navegador como visitante, inquilino y propietario.
+
+## 16/12/2026 · Jorge Martín Sánchez · Cierre S10
+
+Codex revisó la navegación de la #81, contrastó la cabecera compartida de Thymeleaf y comprobó 12 combinaciones de ruta y rol mediante un DOM simulado. Tras la integración por el equipo, ejecutó clean verify en un clon limpio de f4e07bb y contrastó las métricas de JaCoCo y el Quality Gate con el panel de SonarQube tras la ejecución de Jorge. Preparó la [auditoría](docs/auditoria-final-s10.md). La revisión documental y la decisión de publicación corresponden al equipo.
