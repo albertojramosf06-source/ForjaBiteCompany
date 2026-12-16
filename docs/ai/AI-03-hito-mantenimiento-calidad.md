@@ -359,7 +359,7 @@ docs/quality/QUALITY_PLAN.md
 - [x] Se ha indicado el commit / fecha correspondiente (`04a014b` el 12/12 y `ffe1a8a` el 13/12, §9.7, #52).
 - [x] Se han actualizado responsables o acciones, si procede (§9.6 y §9.8).
 
-Estas actualizaciones del QUALITY_PLAN llegan con la #52 (Jorge), que debe integrarse junto con esta ficha.
+Estas actualizaciones del QUALITY_PLAN quedaron integradas mediante la #52 (Jorge) el 15/12/2026, tras el cierre documental de AI-03 en la #50.
 
 ### Deuda pendiente
 
@@ -403,18 +403,20 @@ Estas actualizaciones del QUALITY_PLAN llegan con la #52 (Jorge), que debe integ
 
 ### Revisión de la PR
 
-- [ ] El problema de calidad está claramente identificado.
-- [ ] La intervención está justificada.
-- [ ] El alcance es correcto.
-- [ ] El diff es comprensible y acotado.
-- [ ] Las pruebas de regresión son suficientes.
-- [ ] Build y tests son correctos.
-- [ ] Existe evidencia Sonar antes/después.
-- [ ] El Quality Profile y Quality Gate utilizados están identificados y comprendidos.
-- [ ] Cualquier cambio de Quality Profile / Quality Gate está justificado y no busca únicamente mejorar métricas.
-- [ ] La documentación afectada está actualizada.
-- [ ] El uso de IA está declarado.
-- [ ] Las decisiones humanas relevantes son trazables.
+Comprobación documental de cierre S10 (15/12/2026). Las casillas reflejan las evidencias disponibles en #47, #50, #52 y #56, no una aprobación formal retrospectiva de #47. No se modificaron el Quality Profile ni el Quality Gate.
+
+- [x] El problema de calidad está claramente identificado.
+- [x] La intervención está justificada.
+- [x] El alcance es correcto.
+- [x] El diff es comprensible y acotado.
+- [x] Las pruebas de regresión son suficientes.
+- [x] Build y tests son correctos.
+- [x] Existe evidencia Sonar antes/después.
+- [x] El Quality Profile y Quality Gate utilizados están identificados y comprendidos.
+- [x] Cualquier cambio de Quality Profile / Quality Gate está justificado y no busca únicamente mejorar métricas.
+- [x] La documentación afectada está actualizada.
+- [x] El uso de IA está declarado.
+- [x] Las decisiones humanas relevantes son trazables.
 
 ### Observaciones del revisor
 
@@ -452,7 +454,7 @@ Estas actualizaciones del QUALITY_PLAN llegan con la #52 (Jorge), que debe integ
 - [x] Quality Gate identificado e interpretado correctamente.
 - [x] Cualquier cambio de Quality Profile / Quality Gate está justificado (no se cambió ninguno).
 - [x] Resultado interpretado, no solo capturado.
-- [ ] QUALITY_PLAN.md actualizado (pendiente de integrar la #52).
+- [x] QUALITY_PLAN.md actualizado mediante la #52, integrada el 15/12/2026.
 - [x] Evidencias completadas.
 - [x] PR revisable / integrada según corresponda (#47 integrada; esta ficha, en la #50).
 

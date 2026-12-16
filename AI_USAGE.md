@@ -183,11 +183,11 @@ Esta actividad de organización no constituye por sí sola el Hito 1 funcional.
 
 **Herramienta utilizada:** ChatGPT.
 
-**Resultado final:** [PENDIENTE: completar tras revisar y aplicar la propuesta]
+**Resultado final:** No consta un resultado específico de esta propuesta inicial. Las actuaciones posteriores se documentan en las entradas siguientes.
 
-**Verificación realizada:** [PENDIENTE]
+**Verificación realizada:** No consta una comprobación específica de esta propuesta inicial; véase el registro posterior de revisión de S1.
 
-**Qué aceptó/modificó/rechazó el equipo:** [PENDIENTE]
+**Qué aceptó/modificó/rechazó el equipo:** No consta una decisión colectiva específica de esta propuesta inicial. Se conservan las decisiones humanas documentadas en las sesiones posteriores.
 
 ## Revisión de S1 — 14 de octubre de 2026
 
@@ -566,6 +566,49 @@ ni se han ejecutado nuevas pruebas o análisis de SonarQube.
 La verificación de la versión definitiva de entrega
 continúa pendiente.
 
+## Sesión S10 - Cierre documental y auditoría (15/12/2026)
+
+**Responsable:** Alejandro Jiménez García-Oliva.
+
+**Herramienta:** ChatGPT, con acceso de lectura al repositorio GitHub.
+
+**Objetivo:** actualizar la auditoría final, revisar los tres hitos
+agénticos y completar la documentación correspondiente a la #58.
+
+**Asistencia de IA:** revisión del estado de las PR, consulta de las
+evidencias de los hitos, propuesta de comandos de verificación,
+interpretación de JaCoCo y redacción de las actualizaciones documentales.
+
+**Intervención humana:** Alejandro ha autorizado el plan, clonado el
+repositorio, creado la rama, ejecutado Maven, generado las capturas,
+aplicado los cambios documentales y realizado los commits.
+
+**Verificación real:** commit 5e25769, 150 pruebas correctas,
+0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS en 49,611 segundos.
+JaCoCo: 98 % de instrucciones, 96 % de ramas y 97,23 % de líneas.
+
+**Decisiones:** conservar los resultados históricos, no modificar
+código ni pruebas y no atribuir aprobaciones humanas inexistentes.
+Dejar el análisis definitivo de SonarQube a su responsable.
+
+### Seguimiento de las integraciones
+
+Las referencias a integraciones pendientes de las entradas anteriores
+corresponden al momento en que fueron redactadas.
+
+A fecha de la revisión del 15/12/2026 están integradas las PR
+#48, #50, #51, #52, #53 y #56, así como las funcionalidades
+incorporadas mediante #54, #66, #67, #68, #69, #70, #71, #72,
+#73 y #74.
+
+Las PR #75, #76 y #77 permanecen abiertas en el momento de la
+comprobación. Las 153 pruebas de #76 todavía corresponden a su rama.
+
+**Limitaciones:** no se ha ejecutado un nuevo análisis de SonarQube.
+Queda pendiente la verificación de la versión definitiva después
+de integrar todas las aportaciones del equipo.
+
+
 ## 14/12/2026 · Jorge Martín Sánchez · Codex · Publicar alojamientos (#5)
 
 Jorge eligió incluir título, ubicación, tipo, modalidad de reserva, precio por noche y descripción. Los campos y límites de esta primera versión son decisiones de diseño pendientes de revisión del equipo.
@@ -685,7 +728,7 @@ Pendiente de revisión por otro integrante e integración en main.
 
 **Verificación humana:** he pasado `.\mvnw.cmd clean verify` con 113 pruebas correctas, 0 fallos y BUILD SUCCESS. En el navegador puse un email repetido y un DNI incorrecto: salieron los dos errores a la vez y se conservó lo escrito, menos la contraseña.
 
-**Pendiente:** ver en el navegador el arreglo y los dos botones, que de momento están comprobados con las pruebas automáticas.
+**Nota de cierre:** la referencia a los dos botones corresponde a la #61, cuya comprobación posterior ya está documentada. La comprobación manual de la #65 figura en esta misma entrada.
 
 ## 15/12/2026 — Alberto — Buscar alojamientos (#4)
 
@@ -700,6 +743,57 @@ Pendiente de revisión por otro integrante e integración en main.
 **Verificación:** 15/12/2026, en el equipo de Alberto: `.\mvnw.cmd clean verify` con 126 pruebas, 0 fallos, 0 errores, BUILD SUCCESS en 25,5 s. Con el defecto deliberado del TEST_PLAN fallan las 3 pruebas de límite (2 fallos y 1 error); restaurado el código, 126 en verde. Tras integrar `main` con #61: 135 pruebas, 0 fallos, BUILD SUCCESS en 25,2 s. Tras la revisión de Jorge (cambios solicitados en #72): pruebas adaptadas al pago de #63, README actualizado y `main` integrada con #63, #64 y #65; 150 pruebas, 0 fallos, BUILD SUCCESS en 36,9 s.
 
 **Pendiente:** revisión de otro integrante e integración.
+
+## 15/12/2026 — Diego López Barriocanal — Documentación final (#58)
+
+Intervención humana: Diego ha incorporado los documentos, ejecutado las pruebas, realizado los commits y creado la PR #77.
+
+Uso de IA: ChatGPT como apoyo para revisar el código existente, actualizar la documentación y comprobar su coherencia con las funcionalidades implementadas.
+
+Cambios realizados:
+
+- Actualización del README.
+- Actualización del Plan de Gestión de Configuración.
+- Elaboración de los diagramas de entidades y reservas.
+- Documentación de las decisiones técnicas.
+- Actualización de los enlaces entre documentos.
+- Corrección de la documentación del cierre de sesión tras la revisión de Carlos.
+
+Verificación: ejecución de ".\mvnw.cmd clean verify" con 150 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS. JaCoCo ha analizado 17 clases.
+
+Limitaciones: no se ha modificado código Java ni se ha realizado un nuevo análisis de SonarQube.
+
+Pendiente: revisión humana e integración de la PR #77.
+
+## 15/12/2026 — Alberto — Planificación y dependencias (#34)
+
+**Herramienta:** Claude (Claude Code), con acceso al repositorio y al GitHub Project.
+
+**En qué ayudó la IA:** revisó el Project, las issues y las PR integradas; redactó `docs/planificacion.md` con las iteraciones, el grafo de dependencias, la separación de las dudas de la #15 y el siguiente incremento; y puso al día el Project (iteraciones 6 y 7, estados y responsables).
+
+**Decisiones humanas:** Alberto aprobó el enfoque y estas decisiones: tomar el Project como fuente válida para la discrepancia de la Iteration 3, no cerrar la #15 por falta de respuestas del cliente y no tocar el QUALITY_PLAN para no chocar con la actualización de calidad.
+
+**Revisión:** Carlos revisó la PR #75 y pidió tres correcciones del grafo y los desfases (sentido de la flecha #61→#63, dependencia de la #4 respecto a la #60 y desfases de #5, #14 y #4), verificadas en el código y aplicadas.
+
+**Verificación:** cambios solo de documentación; las cifras y dependencias se contrastaron con las PR y el historial de `git`.
+## 15/12/2026 — Carlos — Pruebas débiles del Plan de Pruebas (#57)
+
+**Uso de IA:** Claude preparó los cambios a partir de la lista de pruebas débiles que ya teníamos en el §7 del TEST_PLAN. Yo los monté en el proyecto y los ejecuté.
+
+**Cambios realizados:**
+- Corregidas las nueve pruebas pendientes. Dos se han dividido porque comprobaban dos cosas.
+- Una prueba nueva: el error de la base de datos al registrar un propietario.
+- No se ha tocado el código de la web.
+
+**Verificación humana:** cambié a propósito el límite de la contraseña de 72 a 73. La prueba de antes no lo detectaba y la corregida sí. Después restauré el código y pasé `.\mvnw.cmd clean verify` con 153 pruebas correctas, 0 fallos y BUILD SUCCESS.
+
+## 16/12/2026 — Alejandro — Sincronización de la PR #77
+
+ChatGPT ha asistido en la revisión y resolución del conflicto de AI_USAGE. Alejandro ha incorporado main a la rama de Diego, conservando las aportaciones de todos los integrantes y el enlace a la planificación.
+
+Verificación humana: `.\mvnw.cmd clean verify`, 153 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS en 46,099 segundos.
+
+No se ha modificado código de producción ni se ha ejecutado un nuevo análisis de SonarQube. La revisión e integración definitiva corresponde al equipo.
 
 ## 15/12/2026 · Jorge Martín Sánchez · Codex · Calidad S10
 
