@@ -15,10 +15,10 @@
 
 - **Equipo / empresa:** ForjaBiteCompany  
 - **Repositorio:** [albertojramosf06-source/ForjaBiteCompany](https://github.com/albertojramosf06-source/ForjaBiteCompany)  
-- **Versión del documento:** 0.5
+- **Versión del documento:** 1.0, para la entrega `v1.0.0`
 - **Responsable de mantener el plan:** Carlos Ramos Cabañas  
-- **Sprint / iteración actual:** Iteración 4 (propuesta en #34, pendiente de acuerdo del equipo)  
-- **Última actualización:** 15/12/2026. Corrección de las pruebas débiles de §7 (#57), por Carlos. 14/12/2026: regresión del Hito 3 (#46), por Carlos. Cierre documental de S7 tras la integración del 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
+- **Sprint / iteración actual:** Iteración 7, la del cierre ([planificación](../planificacion.md))  
+- **Última actualización:** 16/12/2026. Cierre para la entrega final (#58), por Carlos: flujos, última ejecución, cobertura y pendientes. 15/12/2026: corrección de las pruebas débiles de §7 (#57), por Carlos. 14/12/2026: regresión del Hito 3 (#46), por Carlos. Cierre documental de S7 tras la integración del 09/12/2026 (verificación S7 y nueva prueba CP-33 por Alejandro; CP-33 reforzado tras la revisión de Alberto).
 
 ---
 
@@ -29,6 +29,8 @@
 > Indicar brevemente qué pretende conseguir el equipo con las pruebas automatizadas y qué comportamientos considera prioritario proteger.
 
 Proteger los flujos integrados en `main`: registro de usuarios (#10), registro de propietarios (#11) e inicio de sesión (#12). Que un alta correcta se guarda con su rol y se recupera; que los datos vacíos, duplicados o incorrectos se rechazan con un error controlado y sin guardar nada; y que solo se accede con credenciales correctas, con la contraseña guardada cifrada.
+
+Después se añadieron los demás flujos: publicar, consultar y buscar alojamientos, reservar, pagar, contestar solicitudes, guardar en la lista de deseos y la entrada por roles. En ellos se protege sobre todo que cada rol haga solo lo suyo, que no se solapen las reservas y que el importe y la devolución sean los correctos.
 
 ### Prioridades actuales
 
@@ -44,8 +46,8 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | Tipo | Cuándo se utiliza | Ejemplos en el proyecto |
 |---|---|---|
 | Unitaria | Para comprobar una clase, método o regla de negocio de forma aislada | `UsuarioControllerErrorTests` (controlador con el servicio simulado con Mockito, sin Spring) |
-| Integración | Para comprobar la colaboración entre varios componentes o con persistencia | `UsuarioServiceTests` y `UsuarioRepositoryTests` (Spring + base H2 de prueba) |
-| Web / controlador | Para comprobar rutas, formularios o respuestas cuando aporte valor | `UsuarioControllerTests` (formularios `/usuarios/registro` y `/propietarios/registro` con MockMvc) y `SesionControllerTests` (`/iniciar-sesion`) |
+| Integración | Para comprobar la colaboración entre varios componentes o con persistencia | `UsuarioServiceTests`, `ReservaServiceTests`, `BusquedaPropiedadesTests`, `UsuarioRepositoryTests` y `ReservaRepositoryTests` (Spring + base H2 de prueba) |
+| Web / controlador | Para comprobar rutas, formularios o respuestas cuando aporte valor | `UsuarioControllerTests` (formularios `/usuarios/registro` y `/propietarios/registro` con MockMvc), `SesionControllerTests` (`/iniciar-sesion`), `PropiedadControllerTests`, `ReservaControllerTests` y `MenuControllerTests` |
 
 > El equipo no tiene que utilizar todos los tipos de prueba en todas las funcionalidades. Debe seleccionar el nivel de prueba adecuado al comportamiento que quiere proteger.
 
@@ -60,6 +62,18 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 | FP-01 | Registro de usuarios | #10 y ampliación de validaciones #36 | Primer flujo integrado en `main`; reglas de negocio, datos propensos a fallo (vacíos, duplicados, límites) y persistencia | Cubierto |
 | FP-02 | Registro de propietarios | #11 (PR #39, integrada en `main`) | Reutiliza el registro y añade el rol; no debe cambiar el registro de usuarios | Cubierto |
 | FP-03 | Inicio de sesión | #12 (PR #40, integrada en `main`) | Credenciales, mensaje de error claro y contraseña cifrada | Cubierto |
+| FP-04 | Publicar alojamientos | #5 | Solo puede el propietario; límites de los textos y del precio | Cubierto |
+| FP-05 | Consultar un alojamiento | #14 | Lo ve cualquiera, sin datos del propietario; qué pasa si no existe | Cubierto |
+| FP-06 | Buscar alojamientos | #4 | Los ocupados no pueden salir; fechas que solo se tocan | Cubierto |
+| FP-07 | Reservar un alojamiento | #59 y #60 | No puede haber dos reservas que se solapen; fechas e importe | Cubierto |
+| FP-08 | Confirmar o rechazar solicitudes | #61 | Solo contesta el propietario de ese alojamiento | Cubierto |
+| FP-09 | Mis reservas | #62 | Cada inquilino ve solo las suyas | Cubierto |
+| FP-10 | Pago simulado | #63 | Se paga al reservar y se devuelve si se rechaza | Cubierto |
+| FP-11 | Lista de deseos | #64 | No se repiten y son solo del inquilino | Cubierto |
+| FP-12 | Errores junto al campo | #65 | Que se sepa qué hay que corregir sin perder lo escrito | Cubierto |
+| FP-13 | Entrada por roles y menú | #80 | Es lo primero que se ve; no se entra con un rol que no es el de la cuenta | Cubierto, salvo lo que hacen el CSS y `menu.js` |
+
+Los casos CP del §4 son los de FP-01 a FP-03. Los de FP-04 a FP-13 están en el apartado de cada funcionalidad, al final del documento.
 
 ---
 
@@ -280,9 +294,11 @@ Antes de la mejora de §7 la prueba solo comprobaba el tipo de excepción. Con e
 
 ### Última ejecución
 
-- **Fecha:** 15/12/2026
-- **Resultado:** BUILD SUCCESS  Tests run: 153, Failures: 0, Errors: 0, Skipped: 0 (`.\mvnw.cmd clean verify` en la rama de la #57, que sale de `main` en `5e25769`)
+- **Fecha:** 16/12/2026
+- **Resultado:** BUILD SUCCESS  Tests run: 176, Failures: 0, Errors: 0, Skipped: 0 (`.\mvnw.cmd clean verify` sobre `main` en `f4e07bb`, en una copia limpia). Está en el apartado 9 de la [auditoría](../auditoria-final-s10.md)
 - **Incidencias:** Ninguna
+
+La anterior fue la de la #57, el 15/12/2026: 153 pruebas, sin fallos.
 
 Las ejecuciones anteriores se conservan debajo y en el apartado de cada funcionalidad.
 
@@ -444,6 +460,8 @@ Análisis de Sonar del 12/12/2026 sobre `04a014b` (#49), el primero con la cober
 | Verificación y mejora de cobertura S7 | JaCoCo detectó una rama sin cubrir en iniciarSesion | Alta | Alejandro | Hecho: CP-33 implementado, 59 pruebas correctas y 100 % de cobertura de ramas |
 | Regresión del Hito 3 (#46) | S9: comprobar que la refactorización de `registrar()` conserva el comportamiento | Alta | Carlos | Hecho (14/12/2026): 59 pruebas y defecto deliberado detectado (§9) |
 | Probar el error de integridad del registro de propietarios | Sonar y JaCoCo (S8): son 2 de las 10 líneas sin cubrir; en usuarios sí está probado (CP-08) | Baja | Carlos | Hecho (15/12/2026, #57): CP-34 |
+| Repetir Sonar y JaCoCo sobre la versión final | Las cifras anteriores eran de antes de la #80 | Alta | Jorge | Hecho (16/12/2026, #82) |
+| Probar en un navegador lo que hacen `menu.js`, `reserva.js` y el cambio de rol al entrar | MockMvc no ejecuta JavaScript ni CSS; ahora se comprueba a mano | Media | Equipo | Pendiente |
 
 El plan debe actualizarse cuando:
 
@@ -461,16 +479,17 @@ El plan debe actualizarse cuando:
 
 ## 12. Resumen del estado de pruebas
 
-> Verificación local del 16/12/2026 en la rama de calidad, con main en d986519 y fuentes en 8c69ea9. La auditoría de entrega se repetirá sobre la versión elegida.
+> Cifras del 16/12/2026 sobre `main` en `f4e07bb`, con las #79 y #81 integradas. Desde entonces solo ha cambiado documentación.
 
 El 15/12/2026 se corrigieron las pruebas débiles de §7 (#57) y `.\mvnw.cmd clean verify` terminó con 153 pruebas y BUILD SUCCESS.
 
-- **Principales comportamientos protegidos:** registro de usuarios y propietarios, inicio de sesión, publicación, consulta y búsqueda de alojamientos, reservas, solicitudes, pago simulado y lista de deseos.
+- **Principales comportamientos protegidos:** registro de usuarios y propietarios, inicio de sesión, publicación, consulta y búsqueda de alojamientos, reservas, solicitudes, pago simulado, lista de deseos, entrada por roles y menú.
 - **Pruebas automatizadas relevantes:** 176 pruebas correctas, sin fallos, errores ni omisiones. A las 153 de la #76 se suman 10 de la entrada y el menú (#80) y 13 casos de `RegistroCorreoTests` sobre límites, normalización, formato y errores simultáneos. Los nombres de §6 se han actualizado según la [tabla de equivalencias](../quality/evidencias/sonar-s10-3cf270b/nombres.tsv). Cada funcionalidad nueva tiene su apartado al final de este documento.
-- **Cobertura:** JaCoCo registra 506/517 líneas (97,87 %) y 179/184 ramas (97,28 %) en esta verificación. Como referencia histórica, la medición del 14/12/2026 con 59 pruebas dio un 92,91 % de líneas (131/141) y 100 % de ramas (56/56). No incluye las funcionalidades integradas después.
-- **Carencias actuales:** las pruebas miran el contenido de las páginas, no cómo se ven, así que el diseño hay que comprobarlo en el navegador (ver #61).
+- **Cobertura:** JaCoCo registra 515/526 líneas (97,91 %) y 185/190 ramas (97,37 %). Antes de la #80 eran 506/517 (97,87 %) y 179/184 (97,28 %). Como referencia histórica, la medición del 14/12/2026 con 59 pruebas dio un 92,91 % de líneas (131/141) y 100 % de ramas (56/56). No incluye las funcionalidades integradas después.
+- **Carencias actuales:** las pruebas miran el contenido de las páginas, no cómo se ven, así que el diseño y lo que hace JavaScript hay que comprobarlos en el navegador (ver #61 y #80).
 - **Sonar (S8):** La [importación de JaCoCo](../quality/evidencias/sonar-s8/README.md) quedó verificada el 12/12 en #49.
-- **Próxima prioridad de pruebas:** repetir el análisis de Sonar y la medición de JaCoCo sobre la versión final.
+- **Sonar (S10):** cobertura global del 97,8 % y del 98,8 % en código nuevo. El Quality Gate falla por 352 incidencias nuevas de mantenibilidad, 7 de ellas bloqueantes. No hay ninguna de seguridad ni de fiabilidad. La causa y la decisión están en el [Plan de Calidad](../quality/QUALITY_PLAN.md).
+- **Próxima prioridad de pruebas:** probar en un navegador lo que hacen JavaScript y el CSS.
 - **Estado general:** El 09/12/2026 se integraron en `main` el plan inicial y las pruebas de #41 mediante la [PR #42](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/42) (`e71ed9b`) y la ampliación de #43 con JaCoCo mediante la [PR #44](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/44) (`edb89fe`). El 12/12/2026 se integró la refactorización del Hito 3 (#47); su regresión está en el §9.
 
 ### Ampliación local #43 del 08/12/2026
@@ -631,7 +650,7 @@ Casos de `BusquedaPropiedadesTests` (servicio con H2 aislada) y `BusquedaControl
 | Fechas con destino y tipo | Vivienda de Talavera reservada | No aparece en las fechas ocupadas y sí en otras. |
 | Portada | Búsqueda por destino, tipo y fechas | Título «Alojamientos encontrados», número de resultados y criterios conservados en el formulario. |
 
-**Defecto deliberado (acuerdo 1 de la retrospectiva S10).** En `ReservaService.estaLibre`, cambiar `salida, entrada` por `salida.plusDays(1), entrada.minusDays(1)`, de modo que tocarse cuente como solape. Resultado (Alberto, 15/12/2026): 126 pruebas, 2 fallos y 1 error, todos en los límites: los dos casos de `incluirAlojamientoCuandoLasFechasSoloSeTocan` y `ReservaServiceTests.sePuedeReservarJustoDespuesDeOtraOEnOtroAlojamiento`, lo que confirma que búsqueda y reserva comparten la regla. Restaurado el código, 126 en verde.
+**Defecto deliberado (acuerdo 1 de la retrospectiva S10).** En `ReservaService.estaLibre`, cambiar `salida, entrada` por `salida.plusDays(1), entrada.minusDays(1)`, de modo que tocarse cuente como solape. Resultado (Alberto, 15/12/2026): 126 pruebas, 2 fallos y 1 error, todos en los límites: los dos casos de `incluirAlojamientoCuandoLasFechasSoloSeTocan` y `ReservaServiceTests.sePuedeReservarJustoDespuesDeOtraOEnOtroAlojamiento` (desde la #79, `testSePuedeReservarJustoDespuesDeOtraOEnOtroAlojamiento`), lo que confirma que búsqueda y reserva comparten la regla. Restaurado el código, 126 en verde.
 
 **Limitación.** Las propiedades no tienen periodos de disponibilidad propios; «disponible» significa sin reservas pendientes o confirmadas que coincidan con el periodo.
 

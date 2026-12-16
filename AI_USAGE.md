@@ -830,3 +830,14 @@ Verificación automatizada en copia aislada de las fuentes de `8c69ea9`: 166 pru
 ## 16/12/2026 · Jorge Martín Sánchez · Cierre S10
 
 Codex revisó la navegación de la #81, contrastó la cabecera compartida de Thymeleaf y comprobó 12 combinaciones de ruta y rol mediante un DOM simulado. Tras la integración por el equipo, ejecutó clean verify en un clon limpio de f4e07bb y contrastó las métricas de JaCoCo y el Quality Gate con el panel de SonarQube tras la ejecución de Jorge. Preparó la [auditoría](docs/auditoria-final-s10.md). La revisión documental y la decisión de publicación corresponden al equipo.
+
+## 16/12/2026 — Carlos — Cierre del plan de pruebas (#58)
+
+**Uso de IA:** le pedí a Claude que revisara el repositorio y las presentaciones para ver qué faltaba antes de la entrega. Encontró datos antiguos en el TEST_PLAN y preparó los cambios. También me ayudó a revisar la #82. Yo leí los cambios y los subí.
+
+**Cambios realizados:**
+- Flujos de la #4 a la #80 que faltaban en el apartado 3.
+- Última ejecución, cobertura y resultado de Sonar de la versión final.
+- Pendientes: queda probar en un navegador lo que hacen JavaScript y el CSS.
+
+**Verificación:** solo cambia documentación. Las cifras son las de la auditoría de la #82 sobre `f4e07bb`: 176 pruebas, 0 fallos y BUILD SUCCESS.
