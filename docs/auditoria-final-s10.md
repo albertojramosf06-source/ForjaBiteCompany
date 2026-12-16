@@ -1,6 +1,8 @@
 # Auditoría final del proyecto — S10
 
-**Última verificación (15/12/2026):** 150 pruebas correctas sobre el commit 5e25769. Véase el apartado 8. Los apartados anteriores conservan las evidencias históricas.
+El 16/12/2026 se verificó main en f4e07bb tras integrar las PR #79 y #81. Las 176 pruebas pasaron sin fallos, errores ni omisiones. Véase el apartado 9.
+
+**Verificación histórica (15/12/2026):** 150 pruebas correctas sobre el commit 5e25769. Véase el apartado 8. Los apartados anteriores conservan las evidencias históricas.
 
 ## 1. Identificación
 
@@ -362,3 +364,26 @@ integracion y verificacion de la version de entrega.
 Se han obtenido capturas del commit auditado, resultado
 de Maven, informe JaCoCo y comprobacion de limpieza del
 repositorio, que se adjuntaran a la PR de cierre.
+
+## 9. Verificación de main tras la #81
+
+El 16/12/2026 se verificó main en f4e07bb tras integrar las PR #79 y #81. Las 176 pruebas pasaron sin fallos, errores ni omisiones.
+
+En un clon nuevo de GitHub, Maven terminó con BUILD SUCCESS a las 10:05 CET en 1 min 11 s. Para reproducirlo desde el repositorio en una copia limpia de la [revisión verificada](https://github.com/albertojramosf06-source/ForjaBiteCompany/commit/f4e07bbef0782daa6055951cdf45503584a76205), ejecutar `./mvnw.cmd clean verify` en PowerShell.
+
+JaCoCo analizó 18 clases y cubrió 515 de 526 líneas (97,91 %) y 185 de 190 ramas (97,37 %). El informe se genera en `target/site/jacoco/index.html`. Estas cifras corresponden al código Java. Las pruebas MVC verifican la composición del menú. La comprobación de la selección activa en JavaScript se hizo con un DOM simulado sobre d3080df, cuyo árbol coincide con f4e07bb.
+
+### Resultado de SonarQube
+
+El 16/12/2026 a las 10:06 CET, el servidor procesó la [tarea de main](http://172.20.48.132:9000/api/ce/task?id=15b50603-c242-4fd4-bdc7-a68b733b75a8) con estado SUCCESS y cero avisos. El análisis `17e48004-9e28-4c89-88cc-3cb936ea5f0d` obtuvo **Quality Gate Failed**.
+
+| Métrica | Resultado | Umbral | Evaluación |
+|---|---:|---:|---|
+| Incidencias nuevas desde el 18/11 | 352 | 0 | Incumple |
+| Bloqueantes incluidas en las nuevas | 7 | 0 | Incumple |
+| Cobertura del código nuevo | 98,8 % | ≥ 80 % | Cumple |
+| Duplicación del código nuevo | 0,0 % | ≤ 3 % | Cumple |
+
+En el conjunto del código, Sonar registró 97,8 % de cobertura, 0,0 % de duplicación, 451 incidencias de mantenibilidad, ninguna de seguridad o fiabilidad y cero puntos sensibles de seguridad. Sonar combina líneas y condiciones en su cobertura global. JaCoCo las presenta por separado.
+
+Respecto a f81384e, la cobertura global aumentó 0,1 puntos y el recuento de incidencias nuevas pasó de 341 a 352. Las siete bloqueantes corresponden a cabeceras. El [Plan de Calidad](quality/QUALITY_PLAN.md) recoge los archivos y el tratamiento propuesto. La etiqueta de entrega queda pendiente.

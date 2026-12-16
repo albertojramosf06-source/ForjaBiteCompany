@@ -1,5 +1,15 @@
 # Plan de Calidad
 
+> El 16/12/2026 se verificó main en f4e07bb tras integrar las PR #79 y #81. Las 176 pruebas pasaron sin fallos, errores ni omisiones. [Evidencia de verificación](../auditoria-final-s10.md).
+
+### Deuda de entrega del 16/12/2026
+
+SonarQube registró una cobertura global del 97,8 % y un Quality Gate **Failed** por 352 incidencias nuevas, incluidas 7 bloqueantes. La etiqueta de entrega queda pendiente. El panel muestra 451 incidencias de mantenibilidad y ninguna de seguridad o fiabilidad. Conservar este diagnóstico junto con las limitaciones funcionales del README.
+
+Las [siete bloqueantes](http://172.20.48.132:9000/project/issues?issueStatuses=OPEN%2CCONFIRMED&inNewCodePeriod=true&severities=BLOCKER&id=ForjaByte-Company) corresponden a la regla de cabeceras Java S1451. Afectan a los cinco package-info.java del paquete raíz, domain, repository, service y web, además de HomeController.java y SesionController.java. Los primeros comienzan con Javadoc. Ambos controladores ya incluyen un comentario identificativo que Sonar sigue señalando. Falta contrastar el patrón exigido por el perfil antes de normalizar las cabeceras.
+
+Se propone mantener esta deuda visible y tratarla en una revisión posterior sin modificar licencias ni relajar el Gate. Estos avisos documentales no indican un fallo funcional. Corregir solo los siete dejaría 345 incidencias nuevas si lo demás se mantiene. Para validar una futura corrección, ejecutar clean verify y repetir el análisis con el mismo perfil.
+
 > **16/12/2026 · S10.** Tras incorporar main (`d986519`), la copia aislada de las fuentes de `8c69ea9` superó `.\mvnw.cmd clean verify` con Java 17 y 166 pruebas sin fallos, errores ni omisiones. JaCoCo registró 506/517 líneas (97,87 %) y 179/184 ramas (97,28 %). Se compararon los 57 archivos de fuentes, recursos, POM y wrapper con los de la rama. La medición final de Sonar queda pendiente.
 >
 > El [primer ajuste](evidencias/sonar-s10-3cf270b/README.md) eliminó el aviso de fiabilidad en el análisis observado. Tras la [segunda revisión](evidencias/sonar-s10-d38cbe1/README.md) la duplicación era del 1,5 % y en [e09a509](evidencias/sonar-s10-e09a509/README.md) volvió al 0 %. El Gate de esa última medición falló por 435 incidencias nuevas desde el 18/11. El perfil Java cambió entre ejecuciones. No se puede atribuir la variación de avisos solo al código ni extrapolar el resultado a la versión conjunta. Se priorizaron la validación del correo, la trazabilidad de los errores y la legibilidad de las pruebas. Las decisiones pendientes se revisarán sobre la versión de entrega.
