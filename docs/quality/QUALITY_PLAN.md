@@ -1,5 +1,11 @@
 # Plan de Calidad
 
+> **16/12/2026 · S10.** Tras incorporar main (`d986519`), la copia aislada de las fuentes de `8c69ea9` superó `.\mvnw.cmd clean verify` con Java 17 y 166 pruebas sin fallos, errores ni omisiones. JaCoCo registró 506/517 líneas (97,87 %) y 179/184 ramas (97,28 %). Se compararon los 57 archivos de fuentes, recursos, POM y wrapper con los de la rama. La medición final de Sonar queda pendiente.
+>
+> El [primer ajuste](evidencias/sonar-s10-3cf270b/README.md) eliminó el aviso de fiabilidad en el análisis observado. Tras la [segunda revisión](evidencias/sonar-s10-d38cbe1/README.md) la duplicación era del 1,5 % y en [e09a509](evidencias/sonar-s10-e09a509/README.md) volvió al 0 %. El Gate de esa última medición falló por 435 incidencias nuevas desde el 18/11. El perfil Java cambió entre ejecuciones. No se puede atribuir la variación de avisos solo al código ni extrapolar el resultado a la versión conjunta. Se priorizaron la validación del correo, la trazabilidad de los errores y la legibilidad de las pruebas. Las decisiones pendientes se revisarán sobre la versión de entrega.
+
+> **15/12/2026 · S10, línea base.** [Medición de 5e25769 y verificación local de 676f072](evidencias/sonar-s10-5e25769/README.md). El último Gate medido falló con 27 incidencias nuevas, un bug y 39 code smells. El servidor mostró un máximo de cinco code smells. Los valores de S8 y S9 se conservan como históricos. En ese momento aún no se había analizado la rama de calidad.
+
 > **Actualización del 14/12/2026.** El [resultado del Hito 3](#97-resultado-del-hito-3)
 > recoge la verificación posterior al mantenimiento. Los apartados iniciales
 > conservan los objetivos y las decisiones de la entrega intermedia.
@@ -156,9 +162,9 @@ Criterios actuales:
 | Se solicita y almacena un documento de identidad, cuya necesidad no ha confirmado el cliente | Seguridad básica | Confirmar con el cliente (#15) si es necesario el documento; la validación pedida por Jorge no sustituye esa respuesta | Equipo | Pendiente |
 | Adaptación de AI-01 a la plantilla oficial (carencia detectada el 17/10) | Documentación | Completar `docs/ai/AI-01-hito-funcional.md` con la plantilla | Jorge (Carlos aporta Verificación y Revisión) | Resuelto: [#28](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/28), integrada el 20/10 |
 | README con estado "Sprint 0" (carencia detectada el 17/10) | Documentación | Actualizar el estado y revisar las instrucciones antes de la entrega | Diego | Estado corregido en [#30](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/30), integrada el 20/10; estilos y validaciones integrados en #36; reconciliación documental integrada en #37 |
-| `main` sin protección técnica (`protected: false`); las normas se aplican mediante revisión humana | Configuración | Activar la protección si el plan de GitHub lo permite o documentar la limitación | Alberto | Pendiente |
+| Riesgo inicial de cambios sin revisión en `main` (`protected: false`) | Configuración | GitHub confirmó `protected: true` el 16/12/2026. Se mantiene la revisión humana según el [Plan de Configuración](../plan-gestion-configuracion.md). | Alberto | Protección activa |
 | Construcción de `main` tras cada integración | Integración | Ejecutar `.\mvnw.cmd clean verify` antes y después de cada merge | Todo el equipo | Agente: clean verify en main `1258bb7`, 20/10, 22 pruebas correctas; se conserva la comprobación humana del 17/10. Carlos: clean verify en main `877f0e1`, 06/12, 55 pruebas correctas (el primer intento dio 15 errores porque VS Code compilaba a la vez en `target`; repetido sin tocar archivos, correcto) |
-| Pruebas débiles detectadas en la revisión de S6: solo comprueban el tipo de excepción o mezclan objetivos ([TEST_PLAN §7](../testing/TEST_PLAN.md)) | Pruebas | Corregirlas para que fallen por la razón correcta. `rechazarCadaCampoObligatorioVacio` ya comprueba el mensaje y se ha comprobado con el defecto deliberado | Carlos | En progreso |
+| Pruebas débiles detectadas en la revisión de S6: solo comprueban el tipo de excepción o mezclan objetivos ([TEST_PLAN §7](../testing/TEST_PLAN.md)) | Pruebas | Corregirlas para que fallen por la razón correcta. Las nueve que quedaban ya comprueban el mensaje, prueban una sola cosa o preparan antes los datos, y se ha comprobado con un defecto deliberado | Carlos | Resuelto: [#76](https://github.com/albertojramosf06-source/ForjaBiteCompany/pull/76), integrada el 16/12/2026 (issue #57) |
 | Información sensible en el repositorio | Configuración | Revisar `.gitignore` y el diff antes de cada commit; `application.properties` solo contiene la configuración H2 de laboratorio | Todo el equipo | Revisado 17/10 |
 
 ---
@@ -176,7 +182,7 @@ Registrar únicamente deuda que el equipo conoce y ha decidido posponer de forma
 | Sin migración para una BD antigua persistente | H2 actual es temporal y el nuevo esquema se crea al arrancar | Baja | Preparar migración antes de utilizar datos duraderos de un esquema anterior |
 | Base de datos H2 en memoria: los datos se pierden al parar la aplicación | Es la base de datos de laboratorio de S4 y basta para demostrar la persistencia | Baja | Valorar una base de datos persistente cuando el proyecto lo necesite |
 | `ddl-auto=update`, `show-sql=true` y consola H2 activados | Facilitan el desarrollo; no son configuración de producción (S4 diap. 15) | Baja | Mantenerlos solo para desarrollo y revisarlos antes de la entrega final |
-| Inicio de sesión básico (#12): sin cerrar sesión, sin protección CSRF y sin renovar el identificador de sesión | Se cubre solo lo que pide #12, sin Spring Security completo | Media | Valorar Spring Security completo cuando haya rutas que proteger (#5) |
+| Inicio de sesión básico (#12): sin protección CSRF y sin renovar el identificador de sesión. El cierre de sesión está implementado desde la #5 | Se cubre lo que pide #12, sin Spring Security completo. Los servicios comprueban en cada operación el usuario y su rol | Media | Valorar Spring Security completo para la protección CSRF y la renovación de la sesión |
 | Un email solo puede tener un rol: sin doble rol (provisional, #11) | Depende de la respuesta de #15 | Media | Revisar el rol si el cliente permite el doble rol |
 
 > La deuda técnica no es un error oculto. Debe ser visible, justificada y planificada.

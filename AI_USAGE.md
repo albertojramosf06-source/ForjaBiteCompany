@@ -794,3 +794,23 @@ ChatGPT ha asistido en la revisión y resolución del conflicto de AI_USAGE. Ale
 Verificación humana: `.\mvnw.cmd clean verify`, 153 pruebas correctas, 0 fallos, 0 errores y 0 omitidas. BUILD SUCCESS en 46,099 segundos.
 
 No se ha modificado código de producción ni se ha ejecutado un nuevo análisis de SonarQube. La revisión e integración definitiva corresponde al equipo.
+
+## 15/12/2026 · Jorge Martín Sánchez · Codex · Calidad S10
+
+Jorge pidió conservar el análisis inicial y abordar la calidad de producción en una rama separada, dejando la #57 a su responsable. Codex registró las métricas de Sonar, separó la validación del correo, agrupó los datos del documento, extrajo constantes y concretó las importaciones. Se mantuvo @Controller para conservar Thymeleaf y se usó ResponseEntity solo para los errores de autorización. Se adaptaron los datos de dos clases de pruebas de repositorio al constructor de Usuario sin cambiar sus aserciones.
+
+Codex ejecutó las 163 pruebas en local y comprobó los flujos por HTTP. [Resultados y límites de la verificación](docs/quality/evidencias/sonar-s10-5e25769/README.md). Pendientes la revisión humana y la nueva medición en Sonar.
+
+## 16/12/2026 · Jorge Martín Sánchez · Codex · Sincronización de calidad S10
+
+Codex adaptó el formato, documentó los paquetes, añadió mensajes a las aserciones y ajustó la validación y el manejo de errores. Tras incorporar main en la rama de calidad, conservó las entradas del equipo y las dos clases de pruebas de la #76. Actualizó las referencias de §6 del TEST_PLAN y distinguió los análisis históricos de Sonar de la verificación conjunta.
+
+Verificación automatizada en copia aislada de las fuentes de `8c69ea9`: 166 pruebas correctas. [Resultados y limitaciones](docs/quality/QUALITY_PLAN.md). Quedan pendientes la revisión humana del conjunto, la integración y la medición de la versión final.
+
+## 16/12/2026 — Carlos — Revisión de la PR #79
+
+**Uso de IA:** Claude comparó el código de la #79 con el de `main` en una copia de prueba: separó el formato de los cambios de comportamiento, comparó las dos validaciones del correo con casos generados y repitió el mismo recorrido por la web con las dos versiones. No encontró diferencias. También redactó los cambios de documentación.
+
+**Cambios realizados:** estado de las pruebas débiles y del cierre de sesión en el QUALITY_PLAN, acuerdo 3 de la retrospectiva.
+
+**Verificación humana:** pasé `.\mvnw.cmd clean verify` en la rama, con 166 pruebas correctas, 0 fallos y BUILD SUCCESS.

@@ -76,12 +76,15 @@ Los cinco integrantes han participado en la [conversación de la PR #53](https:/
 |---|---|---|
 | 1. Comprobar las pruebas de límites con un defecto deliberado. | Aceptada | Carlos y Alberto |
 | 2. Revisar el último commit de las PR que hayan recibido observaciones. | Aceptada | Todo el equipo |
-| 3. Revisar la expresión regular del correo. | Aplazada hasta la próxima iteración | Diego y Jorge |
+| 3. Revisar la expresión regular del correo. | Aplazada en un primer momento; hecha al final en la #79 | Diego y Jorge |
 
 ### Seguimiento de los acuerdos
 
 1. **Pruebas de límites.** Carlos y Alberto repetirán la comprobación de CP-33 en los casos de límite relevantes. Cambiarán temporalmente la condición, comprobarán que la prueba detecta el defecto y restaurarán el código. Adjuntarán a la PR el fallo esperado y el resultado tras restaurar la condición.
 2. **Revisión del último commit.** Quien haya corregido una PR indicará qué commit responde a las observaciones. Otro integrante comprobará esa versión antes de integrarla y dejará constancia de la revisión en GitHub.
 3. **Validación del correo.** Cambiar el patrón justo antes de la entrega podría alterar qué direcciones acepta la aplicación. El límite de 255 caracteres acota el riesgo y el aviso de Sonar sigue abierto. En la próxima iteración, Diego y Jorge revisarán la expresión, probarán direcciones válidas, inválidas y largas y repetirán el análisis de Sonar tras el cambio.
+
+
+**Actualización del 16/12/2026.** Jorge hizo el cambio en la #79. El correo se valida por partes y se añadieron 13 casos con direcciones válidas, inválidas y largas. Las pruebas anteriores siguen pasando. Falta repetir el análisis de Sonar.
 
 **Uso de IA.** A petición de Jorge, Codex preparó el documento a partir de las evidencias del repositorio y las diapositivas 14 y 15 de S10. El 15/12 resumió las aportaciones de la PR #53 e incorporó la fecha, los asistentes, las decisiones y el reparto confirmados por Jorge.

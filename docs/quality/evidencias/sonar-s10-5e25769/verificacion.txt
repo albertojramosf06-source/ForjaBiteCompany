@@ -1,0 +1,20 @@
+Código 676f072 · Java 17 · .\mvnw.cmd -o clean verify
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.46 s -- in es.uclm.rental_platform.RentalPlatformApplicationTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.527 s -- in es.uclm.rental_platform.repository.ReservaRepositoryTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.239 s -- in es.uclm.rental_platform.repository.UsuarioRepositoryTests
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.184 s -- in es.uclm.rental_platform.service.BusquedaPropiedadesTests
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.477 s -- in es.uclm.rental_platform.service.RegistroCorreoTests
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.901 s -- in es.uclm.rental_platform.service.ReservaServiceTests
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.036 s -- in es.uclm.rental_platform.service.UsuarioServiceTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.637 s -- in es.uclm.rental_platform.web.BusquedaControllerTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.846 s -- in es.uclm.rental_platform.web.DeseoControllerTests
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.092 s -- in es.uclm.rental_platform.web.PropiedadControllerTests
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.545 s -- in es.uclm.rental_platform.web.ReservaControllerTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.070 s -- in es.uclm.rental_platform.web.SesionControllerTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.582 s -- in es.uclm.rental_platform.web.UsuarioControllerErrorTests
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.848 s -- in es.uclm.rental_platform.web.UsuarioControllerTests
+[INFO] Tests run: 163, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Analyzed bundle '' with 18 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:07 min
+[INFO] Finished at: 2026-12-15T19:32:56+01:00
