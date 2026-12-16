@@ -146,36 +146,36 @@ Proteger los flujos integrados en `main`: registro de usuarios (#10), registro d
 
 | ID caso | Clase / método JUnit | Tipo | Comportamiento protegido | Estado |
 |---|---|---|---|---|
-| CP-01 | `UsuarioServiceTests.registrarUsuarioConDatosCorrectos`, `UsuarioRepositoryTests.guardarYRecuperarUsuario` | Integración | Alta correcta guardada y recuperada | Implementada |
-| CP-02 | `UsuarioControllerTests.registrarDesdeFormularioYMostrarConfirmacion` | Web | Alta desde el formulario con confirmación | Implementada |
-| CP-03 | `UsuarioServiceTests.pasaporteNormalizadoYUnicoPorPais`, `UsuarioControllerTests.registrarPasaporteDesdeFormulario` | Integración y Web | Alta con pasaporte | Implementada |
+| CP-01 | `UsuarioServiceTests.registrarUsuarioConDatosCorrectos`, `UsuarioRepositoryTests.testGuardarYRecuperarUsuario` | Integración | Alta correcta guardada y recuperada | Implementada |
+| CP-02 | `UsuarioControllerTests.testRegistrarDesdeFormularioYMostrarConfirmacion` | Web | Alta desde el formulario con confirmación | Implementada |
+| CP-03 | `UsuarioServiceTests.pasaporteNormalizadoYUnicoPorPais`, `UsuarioControllerTests.testRegistrarPasaporteDesdeFormulario` | Integración y Web | Alta con pasaporte | Implementada |
 | CP-04 | `UsuarioServiceTests.normalizarEmailNombreYDocumento` | Integración | Normalización de email, nombre y documento | Implementada |
 | CP-05 | `UsuarioServiceTests.conservarCerosInicialesDelDni` | Integración | DNI sin perder ceros | Implementada |
-| CP-06 | `UsuarioServiceTests.rechazarCadaCampoObligatorioVacio`, `UsuarioControllerTests.rechazarCamposVaciosYConservarDatos`, `UsuarioControllerTests.rechazarPeticionSinDocumento` | Integración y Web | Obligatorios vacíos rechazados sin guardar | Implementada |
-| CP-07 | `UsuarioServiceTests.rechazarEmailDuplicado`, `UsuarioServiceTests.normalizarEmailNombreYDocumento`, `UsuarioControllerTests.rechazarEmailRepetidoDesdeFormulario`, `UsuarioRepositoryTests.baseDeDatosImpideEmailRepetido` | Integración y Web | Email duplicado rechazado | Implementada |
-| CP-08 | `UsuarioControllerTests.dosRegistrosSimultaneosConMismoEmailCreanUnaSolaFila`, `UsuarioControllerErrorTests.errorDeIntegridadConservaLosDatosYSoloMuestraError` | Web y Unitaria | Duplicado simultáneo con error controlado | Implementada |
-| CP-09 | `UsuarioServiceTests.rechazarEmailsMalFormados`, `UsuarioControllerTests.peticionDirectaRechazaEmailIncorrectoYLongitudExcesiva` | Integración y Web | Email mal formado rechazado | Implementada |
-| CP-10 | `UsuarioServiceTests.rechazarDniIncorrecto`, `UsuarioControllerTests.validarDniEnServidorYConservarDocumento` | Integración y Web | DNI incorrecto rechazado | Implementada |
-| CP-11 | `UsuarioServiceTests.rechazarDniDuplicado`, `UsuarioRepositoryTests.baseDeDatosImpideDniRepetido` | Integración | DNI duplicado rechazado | Implementada |
+| CP-06 | `UsuarioServiceTests.rechazarCadaCampoObligatorioVacio`, `UsuarioControllerTests.testRechazarCamposVaciosYConservarDatos`, `UsuarioControllerTests.testRechazarPeticionSinDocumento` | Integración y Web | Obligatorios vacíos rechazados sin guardar | Implementada |
+| CP-07 | `UsuarioServiceTests.rechazarEmailDuplicado`, `UsuarioServiceTests.normalizarEmailNombreYDocumento`, `UsuarioControllerTests.testRechazarEmailRepetidoDesdeFormulario`, `UsuarioRepositoryTests.testBaseDeDatosImpideEmailRepetido` | Integración y Web | Email duplicado rechazado | Implementada |
+| CP-08 | `UsuarioControllerTests.testDosRegistrosSimultaneosConMismoEmailCreanUnaSolaFila`, `UsuarioControllerErrorTests.errorDeIntegridadConservaLosDatosYSoloMuestraError` | Web y Unitaria | Duplicado simultáneo con error controlado | Implementada |
+| CP-09 | `UsuarioServiceTests.rechazarEmailsMalFormados`, `UsuarioControllerTests.testPeticionDirectaRechazaEmailIncorrectoYLongitudExcesiva` | Integración y Web | Email mal formado rechazado | Implementada |
+| CP-10 | `UsuarioServiceTests.rechazarDniIncorrecto`, `UsuarioControllerTests.testValidarDniEnServidorYConservarDocumento` | Integración y Web | DNI incorrecto rechazado | Implementada |
+| CP-11 | `UsuarioServiceTests.rechazarDniDuplicado`, `UsuarioRepositoryTests.testBaseDeDatosImpideDniRepetido` | Integración | DNI duplicado rechazado | Implementada |
 | CP-12 | `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Integración | Pasaporte incompleto o mal formado rechazado | Implementada |
-| CP-13 | `UsuarioServiceTests.pasaporteNormalizadoYUnicoPorPais`, `UsuarioRepositoryTests.baseDeDatosImpideDocumentoRepetido` | Integración | Pasaporte duplicado en el mismo país rechazado | Implementada |
+| CP-13 | `UsuarioServiceTests.pasaporteNormalizadoYUnicoPorPais`, `UsuarioRepositoryTests.testBaseDeDatosImpideDocumentoRepetido` | Integración | Pasaporte duplicado en el mismo país rechazado | Implementada |
 | CP-14 | `UsuarioServiceTests.rechazarTipoDeDocumentoAusente`, `UsuarioServiceTests.rechazarTipoDeDocumentoDesconocido` | Integración | Tipo de documento obligatorio y conocido | Implementada |
 | CP-15 | `UsuarioServiceTests.respetarLimitesDeNombreYApellidos` | Integración | Límite de nombre y apellidos | Implementada |
 | CP-16 | `UsuarioServiceTests.aceptarEmailEnLimiteYRechazarElSiguienteCaracter` | Integración | Límite del email | Implementada |
 | CP-17 | `UsuarioServiceTests.aceptarEmailEnLimiteYRechazarElSiguienteCaracter`, `UsuarioServiceTests.rechazarEmailDemasiadoLargo` | Integración | Límite de la parte local del email | Implementada |
 | CP-18 | `UsuarioServiceTests.aceptarLimitesDePasaporte`, `UsuarioServiceTests.rechazarPasaporteSinPaisOConCaracteresInvalidos` | Integración | Límite del pasaporte | Implementada |
-| CP-19 | `UsuarioServiceTests.registrarPropietarioConDatosCorrectos`, `UsuarioRepositoryTests.guardarYRecuperarPropietarioConSuRol` | Integración | Alta de propietario guardada con su rol y recuperada | Implementada |
-| CP-20 | `UsuarioControllerTests.registrarPropietarioDesdeFormularioYMostrarConfirmacion`, `UsuarioControllerTests.mostrarFormularioDePropietario` | Web | Alta de propietario desde el formulario con confirmación | Implementada |
-| CP-21 | `UsuarioServiceTests.registrarUsuarioGuardaRolInquilino`, `UsuarioControllerTests.formularioDeUsuariosNoCambia` | Integración y Web | El registro de usuarios sigue guardando `INQUILINO` | Implementada |
-| CP-22 | `UsuarioServiceTests.rechazarPropietarioConCampoObligatorioVacio`, `UsuarioControllerTests.rechazarCamposVaciosDePropietarioYConservarDatos` | Integración y Web | Obligatorios vacíos de propietario rechazados sin guardar | Implementada |
+| CP-19 | `UsuarioServiceTests.registrarPropietarioConDatosCorrectos`, `UsuarioRepositoryTests.testGuardarYRecuperarPropietarioConSuRol` | Integración | Alta de propietario guardada con su rol y recuperada | Implementada |
+| CP-20 | `UsuarioControllerTests.testRegistrarPropietarioDesdeFormularioYMostrarConfirmacion`, `UsuarioControllerTests.testMostrarFormularioDePropietario` | Web | Alta de propietario desde el formulario con confirmación | Implementada |
+| CP-21 | `UsuarioServiceTests.registrarUsuarioGuardaRolInquilino`, `UsuarioControllerTests.testFormularioDeUsuariosNoCambia` | Integración y Web | El registro de usuarios sigue guardando `INQUILINO` | Implementada |
+| CP-22 | `UsuarioServiceTests.rechazarPropietarioConCampoObligatorioVacio`, `UsuarioControllerTests.testRechazarCamposVaciosDePropietarioYConservarDatos` | Integración y Web | Obligatorios vacíos de propietario rechazados sin guardar | Implementada |
 | CP-23 | `UsuarioServiceTests.rechazarPropietarioConEmailRepetido` | Integración | Email de propietario repetido rechazado | Implementada |
 | CP-24 | `UsuarioServiceTests.rechazarPropietarioConEmailDeInquilino` | Integración | Sin doble rol con el mismo email | Implementada |
-| CP-25 | `UsuarioServiceTests.iniciarSesionConCredencialesCorrectas`, `UsuarioServiceTests.propietarioIniciaSesionConSuRol`, `UsuarioRepositoryTests.buscarUsuarioPorEmailSinDistinguirMayusculas` | Integración | Acceso con credenciales correctas y rol del usuario | Implementada |
-| CP-26 | `SesionControllerTests.iniciarSesionCorrectaGuardaUsuarioYRolEnLaSesion`, `SesionControllerTests.mostrarFormularioDeInicioSesion`, `SesionControllerTests.inicioEnlazaAlInicioDeSesion` | Web | Inicio de sesión desde el formulario con el rol en la sesión | Implementada |
-| CP-27 | `UsuarioServiceTests.rechazarContrasenaIncorrecta`, `SesionControllerTests.rechazarContrasenaIncorrectaYConservarEmail` | Integración y Web | Contraseña incorrecta rechazada con mensaje genérico | Implementada |
-| CP-28 | `UsuarioServiceTests.rechazarUsuarioNoRegistrado`, `SesionControllerTests.rechazarUsuarioNoRegistrado` | Integración y Web | Usuario no registrado rechazado | Implementada |
+| CP-25 | `UsuarioServiceTests.iniciarSesionConCredencialesCorrectas`, `UsuarioServiceTests.propietarioIniciaSesionConSuRol`, `UsuarioRepositoryTests.testBuscarUsuarioPorEmailSinDistinguirMayusculas` | Integración | Acceso con credenciales correctas y rol del usuario | Implementada |
+| CP-26 | `SesionControllerTests.testIniciarSesionCorrectaGuardaUsuarioYRolEnLaSesion`, `SesionControllerTests.testMostrarFormularioDeInicioSesion`, `SesionControllerTests.testInicioEnlazaAlInicioDeSesion` | Web | Inicio de sesión desde el formulario con el rol en la sesión | Implementada |
+| CP-27 | `UsuarioServiceTests.rechazarContrasenaIncorrecta`, `SesionControllerTests.testRechazarContrasenaIncorrectaYConservarEmail` | Integración y Web | Contraseña incorrecta rechazada con mensaje genérico | Implementada |
+| CP-28 | `UsuarioServiceTests.rechazarUsuarioNoRegistrado`, `SesionControllerTests.testRechazarUsuarioNoRegistrado` | Integración y Web | Usuario no registrado rechazado | Implementada |
 | CP-29 | `UsuarioServiceTests.rechazarCredencialesVacias` | Integración | Credenciales vacías rechazadas | Implementada |
-| CP-30 | `UsuarioServiceTests.guardarContrasenaCifrada`, `UsuarioControllerTests.noDevolverLaContrasenaTrasUnError`, `UsuarioControllerTests.formularioDeRegistroPideContrasena` | Integración y Web | Contraseña guardada cifrada y no devuelta en el formulario | Implementada |
+| CP-30 | `UsuarioServiceTests.guardarContrasenaCifrada`, `UsuarioControllerTests.testNoDevolverLaContrasenaTrasUnError`, `UsuarioControllerTests.testFormularioDeRegistroPideContrasena` | Integración y Web | Contraseña guardada cifrada y no devuelta en el formulario | Implementada |
 | CP-31 | `UsuarioServiceTests.rechazarContrasenaNoValidaAlRegistrar` | Integración | Contraseña no válida rechazada sin guardar | Implementada |
 | CP-32 | `UsuarioServiceTests.aceptarContrasenaEnLosLimites`, `rechazarContrasenaNoValidaAlRegistrar`, `rechazarContrasenaDeSieteCaracteresSinGuardarUsuario`, `aceptarContrasenaDeOchoCaracteresYRecuperarUsuario`, `aceptarContrasenaDeNueveCaracteresYRecuperarUsuario` | Integración | Límites de la contraseña; 7 con mensaje exacto y cero filas; 8 y 9 con recuperación y rol | Ampliación de #43 integrada en #44 |
 | CP-33 | `UsuarioServiceTests.rechazarContrasenaDemasiadoLargaAlIniciarSesion` | Integración | Rechazo de contraseñas superiores a 72 bytes durante el inicio de sesión | Implementada |
@@ -459,13 +459,13 @@ El plan debe actualizarse cuando:
 
 ## 12. Resumen del estado de pruebas
 
-> Completar en 3–5 líneas y mantenerlo actualizado.
+> Verificación local del 16/12/2026 en la rama de calidad, con main en d986519 y fuentes en 8c69ea9. La auditoría de entrega se repetirá sobre la versión elegida.
 
 El 15/12/2026 se corrigieron las pruebas débiles de §7 (#57) y `.\mvnw.cmd clean verify` terminó con 153 pruebas y BUILD SUCCESS.
 
 - **Principales comportamientos protegidos:** registro de usuarios y propietarios, inicio de sesión, publicación, consulta y búsqueda de alojamientos, reservas, solicitudes, pago simulado y lista de deseos.
-- **Pruebas automatizadas relevantes:** 153 pruebas correctas. Cada funcionalidad nueva tiene su apartado al final de este documento.
-- **Cobertura:** la última medida recogida aquí es la del 14/12/2026, con 59 pruebas: 92,91 % de líneas (131/141) y 100 % de ramas (56/56). No incluye las funcionalidades integradas después.
+- **Pruebas automatizadas relevantes:** 166 pruebas correctas, sin fallos, errores ni omisiones. A las 153 de la #76 se suman 13 casos de `RegistroCorreoTests` sobre límites, normalización, formato y errores simultáneos. Los nombres de §6 se han actualizado según la [tabla de equivalencias](../quality/evidencias/sonar-s10-3cf270b/nombres.tsv). Cada funcionalidad nueva tiene su apartado al final de este documento.
+- **Cobertura:** JaCoCo registra 506/517 líneas (97,87 %) y 179/184 ramas (97,28 %) en esta verificación. Como referencia histórica, la medición del 14/12/2026 con 59 pruebas dio un 92,91 % de líneas (131/141) y 100 % de ramas (56/56). No incluye las funcionalidades integradas después.
 - **Carencias actuales:** las pruebas miran el contenido de las páginas, no cómo se ven, así que el diseño hay que comprobarlo en el navegador (ver #61).
 - **Sonar (S8):** La [importación de JaCoCo](../quality/evidencias/sonar-s8/README.md) quedó verificada el 12/12 en #49.
 - **Próxima prioridad de pruebas:** repetir el análisis de Sonar y la medición de JaCoCo sobre la versión final.
